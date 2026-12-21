@@ -10,3 +10,4 @@ playwright-report
 
 # Case study media lives in file storage, never in the repo. See README.
 /public/media
+.vercel
