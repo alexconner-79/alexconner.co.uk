@@ -27,9 +27,10 @@ You won't have the case study images and videos, so you'll see a ghost in their 
 
 ## Media
 
-Images and videos are kept in file storage, not in this repo. Many of them belong to clients.
+Images and videos are kept in Vercel Blob, not in this repo. Many of them belong to clients.
 
 - `NEXT_PUBLIC_MEDIA_BASE` is the storage address. Leave it unset to use `public/media`, which Git ignores.
+- `npm run media:push` uploads `public/media` to the Blob store. Run `vercel env pull` first.
 - `npm run media:check` lists any files that can't be found.
 
 ## Checks

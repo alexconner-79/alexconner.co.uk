@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "media:check": "node scripts/check-media.mjs",
+    "media:push": "node --env-file=.env.local scripts/push-media.mjs",
     "test": "playwright test"
   },
   "dependencies": {
@@ -28,6 +29,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@vercel/blob": "^3.0.1",
     "typescript": "^7.1.2"
   },
   "private": true
