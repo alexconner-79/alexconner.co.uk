@@ -1,0 +1,89 @@
+/* Page frame shared by case studies, experiments and About. */
+.page { display: flex; flex-direction: column; gap: var(--section); max-width: calc(var(--width-page) + 2 * var(--gutter)); margin: 0 auto; padding: 20px var(--gutter) 28px; }
+.main { display: flex; flex-direction: column; gap: var(--section); }
+.hero { display: flex; flex-direction: column; gap: 20px; padding-bottom: 27px; border-bottom: 1px solid var(--line-facts); }
+.title { text-align: center; }
+.title p { margin-top: 8px; }
+.wideTitle p { margin-top: 12px; }
+
+.facts { display: grid; gap: 8px; }
+.facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
+.facts dd { white-space: pre-line; }
+
+/* Written content. Text sits in a narrow column; media can break out of it. */
+.section { display: flow-root; }
+.section > * { width: 100%; max-width: var(--width-text); margin-inline: auto; }
+.section > [data-wide] { max-width: none; }
+.section h2 { text-align: center; }
+.section h2 + * { margin-top: var(--head); }
+.section h3 { margin-top: var(--sub); }
+.section > h3:first-child { margin-top: 0; }
+.section h3 + * { margin-top: 12px; }
+.section p + p { margin-top: 22.4px; }
+.section :is(p, ul) + ul, .section ul + p { margin-top: 12px; }
+.section ul { padding-left: 22px; }
+.section [data-media] + p { margin-top: 12px; }
+.section h2 + h3 { margin-top: var(--head); }
+.compact h3 { margin-top: var(--head); }
+.compact h3 + * { margin-top: 5px; }
+
+/* Lab experiments have a slightly wider column and heavier subheadings. */
+.lab { --width-text: var(--width-text-lab); }
+.lab h2 + *, .lab h2 + h3 { margin-top: var(--head-lab); }
+.lab h3 + p { margin-top: 5.4px; }
+.lab h3 + [data-media] { margin-top: 19.4px; }
+.lab [data-media] + p, .lab p + [data-media] { margin-top: 24px; }
+.lab > [data-media] + h3 { margin-top: var(--sub); }
+.lab p + ul { margin-top: 0; }
+.lab ul + p { margin-top: 22.4px; }
+.lab h2 + [data-media] + p { margin-top: var(--head-lab); }
+.overview { --width-text: 690px; }
+.overview h2 + p { margin-top: 12px; }
+.overview p + [data-media] { margin-top: var(--head-lab); }
+.overview > [data-media] + h3 { margin-top: 28px; }
+.overview h3 + p { margin-top: 13px; }
+.section > [data-size='large'] { max-width: 1000px; }
+.section > [data-size='diagram'] { max-width: 1120px; }
+.lab:not(.overview) h3, .about h2 { font-size: 20px; line-height: 28px; font-weight: 900; letter-spacing: 0; }
+.quote { color: var(--amber-text); }
+.section .quote, .section .quote + p { margin-top: 19px; }
+
+.about h2 { text-align: left; }
+.about h2 + * { margin-top: 7.4px; }
+.about * + h2 { margin-top: 44px; }
+.about h2 + h3 { margin-top: 15.4px; }
+.about h3 + * { margin-top: 9px; }
+.about li + li { margin-top: 8px; }
+
+.frame { display: flex; justify-content: center; padding: var(--frame); border-radius: var(--r-media); background: var(--media); }
+.frame > * { max-width: var(--frame-width, 921px); }
+
+.stats { display: grid; gap: 8px; margin-top: 28px; }
+.section > .stats { margin-top: 28px; }
+.stats > div { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; align-items: center; padding: 12px 14px; border: 1px solid var(--line-card); border-radius: 8px; }
+.stats dt { order: 2; }
+
+.section h2 + [data-wide] { margin-top: var(--sub); }
+.wideOnly { display: none; }
+
+@media (--tablet) {
+  .page { padding-block: 40px; }
+  .hero { gap: 28px; padding-bottom: 39px; }
+  .facts { grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr)); gap: 10px; }
+  .facts > div { display: block; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .section > .stats { margin-top: 36px; }
+  .stats > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 15px; }
+  .lab:not(.overview) h3, .about h2 { font-size: 22px; line-height: 30.8px; }
+  .wideOnly { display: block; }
+  .stackedOnly { display: none; }
+  .columns ul { columns: 2; }
+  .columns li { break-inside: avoid; }
+}
+@media (--tablet) and (--below-desktop) { .facts { --columns: 3; row-gap: 20px; } }
+@media (--desktop) {
+  .lab:not(.overview) h3, .about h2 { font-size: 24px; line-height: 33.6px; }
+  .hero { gap: 44px; padding-bottom: 43px; }
+  .section > .stats { margin-top: 44px; }
+  .wideTitle p { margin-top: 24px; }
+}

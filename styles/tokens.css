@@ -1,0 +1,75 @@
+/* Phone first. Type, spacing and corners all change at each breakpoint, not only layout. */
+:root {
+  --page: #fff;
+  --ink: #000;
+  --ink-soft: #111;
+  --muted: #5e5a52;
+  --line: #dcdcdc;
+  --line-card: #ebebeb;
+  --line-facts: #e0e0e0;
+  --thumb: #d9d9d9;
+  --media: #f4f4f4;
+  --amber: #e7a343;
+  --amber-light: #e7b943;
+  --amber-text: #8f5a0c;
+
+  --width-page: 1280px;
+  --width-home: 1200px;
+  --width-text: 690px;
+  --width-text-lab: 720px;
+
+  --gutter: 20px;
+  --section: 56px;
+  --section-home: 56px;
+  --stack: 20px;
+  --sub: 36px;
+  --head: 20px;
+  --head-lab: 24px;
+  --row: 16px;
+  --row-lg: 18px;
+  --frame: 12px;
+
+  --r-media: 12px;
+  --r-screen: 6px;
+  --r-video: 6px;
+  --r-inset: 8px;
+  --shadow-screen: 0 0 10px rgb(0 0 0 / 0.2);
+}
+
+@media (--tablet) {
+  :root {
+    --gutter: 40px;
+    --section: 72px;
+    --section-home: 72px;
+    --stack: 28px;
+    --sub: 40px;
+    --head: 24px;
+    --head-lab: 36px;
+    --row: 18px;
+    --row-lg: 22px;
+    --frame: 40px;
+    --r-media: 16px;
+    --r-screen: 8px;
+    --r-video: 8px;
+    --r-inset: 12px;
+    --shadow-screen: 0 0 14px rgb(0 0 0 / 0.22);
+  }
+}
+
+@media (--desktop) {
+  :root {
+    --section: 90px;
+    --section-home: 100px;
+    --stack: 40px;
+    --sub: 48px;
+    --head-lab: 48px;
+    --row: 20px;
+    --row-lg: 28px;
+    --frame: 72px;
+    --r-media: 20px;
+    --r-screen: 12px;
+    --r-video: 12px;
+    --r-inset: 16px;
+    --shadow-screen: 0 0 20px rgb(0 0 0 / 0.25);
+  }
+}

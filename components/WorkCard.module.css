@@ -1,0 +1,7 @@
+.card { display: flex; flex-direction: column; gap: 14px; color: var(--ink); text-decoration: none; }
+.card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.cover { display: grid; place-items: center; width: 100%; aspect-ratio: 580 / 406.9; border-radius: var(--r-media); background: linear-gradient(180deg, var(--amber-light), var(--amber)); }
+.cover .screen { width: 84%; border-radius: var(--r-screen); box-shadow: var(--shadow-screen); }
+.text { display: flex; flex-direction: column; gap: 4px; }
+@media (--tablet) { .card { gap: 16px; } .text { gap: 6px; } .cover .screen { width: 80%; } }
+@media (--desktop) { .card { gap: 20px; } .text { gap: 12px; } .cover .screen { width: 78.7%; } }

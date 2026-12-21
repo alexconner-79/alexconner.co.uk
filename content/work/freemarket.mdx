@@ -1,0 +1,276 @@
+import { ProcessDiagram } from '@/components/diagrams/ProcessDiagram';
+import { WorkflowDiagram } from '@/components/diagrams/WorkflowDiagram';
+
+export const metadata = {
+  title: 'Freemarket',
+  description: 'Designing in the repo with AI, for a regulated payments platform.',
+};
+
+<Article
+  title={metadata.title}
+  summary={metadata.description}
+  hero={{
+    name: 'freemarket/hero.webp',
+    alt: 'Freemarket bank accounts screen beside the Claude Code session that built it',
+  }}
+  facts={[
+    { label: 'Client', value: 'Freemarket (via G&F)' },
+    { label: 'My Role', value: 'Principal Product Designer' },
+    {
+      label: 'Contribution',
+      value: 'Claude Code\nClaude Design\nStorybook\nMock Service Worker\nReact, TypeScript, Tailwind\nGitHub Actions',
+    },
+    { label: 'Date', value: 'Q2 2026 - Q4 2026' },
+  ]}
+>
+
+<Section variant="compact">
+
+## Why I moved design into the repo
+
+Freemarket is an FX and payments company. I joined the Renaissance Programme in April 2026 to redesign its admin and client portals.
+
+### The problem
+
+Freemarket had never had a design function, and the old platform was built by engineers. The redesign started from a designer's work, but its design system matured faster in the build than in Figma. Within a month of starting a Figma system, we were playing catch-up with engineering's React version, which was already in Storybook and in production. The two didn't match, so there was work either way: align our system to the repo, or the repo to ours. And once the contractors left, nobody at Freemarket would have been able to use the Figma files.
+
+### Decision
+
+Design directly in the code, using the actual React component library instead of Figma. Designers, BAs and the product owners could build screens from the real production library, in the repo.
+
+### What I built
+
+A design-in-code workflow, from brief to handover. Features are designed with Claude Code against the production components. Every design PR gets a live preview, which the business reviews and signs off in Resolver. Three Claude skills then turn a signed-off PR into an engineering handover.
+
+### Result
+
+Handover became a pull request instead of a Figma file, and 8 features went to production straight from design PRs.
+
+<Stats
+  items={[
+    { value: '19', label: 'Feature areas designed in code' },
+    { value: '8', label: 'Features engineering built straight from the design' },
+    { value: '23', label: 'Engineering PRs naming a design PR as the spec' },
+  ]}
+/>
+
+</Section>
+
+<Picture name="freemarket/collage.webp" alt="Freemarket logo and brand pattern, the Header Bar component in Storybook, and the platform on a laptop" radius="var(--r-media)" />
+
+<Section>
+
+## Setting up the workflow
+
+### Getting buy-in
+
+When I got to Freemarket, the FE and BE teams were already using Claude heavily, so it felt like a wider adoption into the product team would be totally feasible.
+
+I had to pitch the idea to product, FE and management. The only pushback came from FE and we needed them on side the most. They were crucial to getting things set up and to the day-to-day relationship the process depended on.
+
+It took a few smaller sessions with the lead FEs to explain the intention of the process, and how much it could take off their hands: the granular FE UI work, with design essentially owning Storybook.
+
+</Section>
+
+<Diagram name="freemarket/workflow.webp" alt="Workflow diagram: design in code, live preview with comments in Resolver, sign-off, then a design review, Storybook catalogue and journeys doc go to engineering to build">
+  <WorkflowDiagram />
+</Diagram>
+
+<Section>
+
+### Getting the repo running
+
+A backend engineer had created a sandbox repo for the BAs in May. FE helped connect it to their component library, and one of their engineers built the pipeline that creates a preview link for every design PR.
+
+### Working in a regulated business
+
+Freemarket is a regulated financial services business, so it was essential guardrails were put in place to protect the business from rogue AI: the design repo had the same controls as the rest of engineering, every PR was scanned by CodeQL, and every Claude skill, mine included, was scanned for prompt injection and data exfiltration. Claude worked to engineering's own rules, so every commit named the model that helped write it and was tied to a ticket.
+
+### Code is the source of truth
+
+Every screen in the design repo uses engineering's component library, imported the same way the production apps import it. A bot copies the latest components from engineering's repo every weekday morning, so designers are always working with the current version.
+
+The review skill checks every design branch against a few rules:
+
+- Use the real components. If nothing fits, ask the BA instead of building a new one.
+- If Figma and the real component disagree, the component is right.
+- There's no backend, so the mock data has to cover empty, error and permission states, not just the happy path.
+- New components should be ready to move into the library.
+- Don't add anything that wasn't agreed.
+
+</Section>
+
+<Frame>
+  <Video
+    name="freemarket/payments.mp4"
+    poster="freemarket/payments.webp"
+    label="Making payments from the bank accounts screen in the design repo"
+    description="The bank accounts screen in the design repo. The UAE Dirham account is opened, withdrawals are selected and paid, and the payments move from pending to completed. One is flagged for review."
+  />
+</Frame>
+
+<Section>
+
+## The design process
+
+<Diagram name="freemarket/process.webp" alt="Process diagram: the brief, three ways to start the feature, designing in the repo with the canvas and Storybook, raising the PR, comments from BAs and stakeholders, sign-off and handover">
+  <ProcessDiagram />
+</Diagram>
+
+</Section>
+
+<Section>
+
+### The brief
+
+A feature brief came from the BAs, usually as a run-through of what the platform does today and what changes between the old world and the new. None of it was written down. It was up to me to absorb the business requirements and carry them into the design.
+
+### Starting the feature
+
+I created a new branch for the feature in the design repo and ran it locally. This is where I decided how to start: build on an area that already existed, sketch some ideas on the canvas first, or write a prompt and get going.
+
+### Designing it with Claude Code
+
+This is where I fleshed out the detail of the flow, jumping out to the canvas to try ideas and back into the repo. The canvas changed over the project, from Figma to Claude Design to Claude artifacts, but the design itself always happened in the repo.
+
+- I stay in control of the craft. It took time to get the working relationship with Claude right, but every design decision is still mine.
+- I tweak as much as I would in Figma. I do it by prompt instead of moving pixels: a back-and-forth dialogue in Claude Code, sometimes moving into the Claude desktop app to flesh out some ideas on the canvas, then back into Claude Code.
+- The design system I work against is the real React library surfaced in Storybook. Every component and every state is real, not a copy of it in a design tool.
+- When I need to see a whole flow laid out, I put the screens on a canvas in Claude Design, or send them to Figma via the MCP bridge.
+
+</Section>
+
+<Frame>
+  <Video
+    name="freemarket/payout-groups.mp4"
+    poster="freemarket/payout-groups.webp"
+    label="Assigning a client account to payout groups in the prototype"
+    description="A client’s virtual accounts, then their payout groups. A main payout group and a supporting group are chosen in a dialog, and the list updates."
+  />
+</Frame>
+
+<Frame width={950}>
+  <Video
+    name="freemarket/storybook.mp4"
+    poster="freemarket/storybook.webp"
+    label="Browsing component states in Storybook"
+    description="The Freemarket Storybook. Component pages are opened in turn, including alert, empty state, status pill, dropdown menu and header bar."
+    radius="var(--r-inset)"
+  />
+</Frame>
+
+<Section>
+
+### Raising the PR
+
+Once the feature was in a good place and I was broadly happy with it, I committed and pushed it to the design repo and opened a new PR. That created a link the BAs could open to view the feature, and the feature was wrapped in Resolver so they could mark up comments directly on it. The review went back and forth between the BAs and the wider stakeholders. Once it was signed off, the PR went into the handover process.
+
+</Section>
+
+<Section>
+
+## The handover
+
+PRs aren't designed for a design handover; in engineering a PR is a small change that gets merged quickly. We used them to hand over features because a PR could hold the screens, the preview link and the discussion in one place. The downside was that each PR held a whole feature, and engineers needed help finding their way around it. To improve this part of the process, I wrote 3 Claude skills:
+
+### 1\. design-review
+
+<Media>
+<Picture name="freemarket/design-review.webp" alt="Output of the design-review skill in Claude Code" sizes="690px" radius="var(--r-inset)" />
+</Media>
+
+Every design built in the repo had to follow the design rules we set out. This skill checks each branch against them before a PR goes up: correct components and tokens, the states each screen needs, accessibility and code quality. Problems get caught by the designer, not by an engineer later.
+
+### 2\. pr-storybook-handover
+
+<Media>
+  <Video
+  name="freemarket/design-pr.mp4"
+  poster="freemarket/design-pr.webp"
+  label="A design PR listing its Storybook screens and flows"
+  description="A design pull request on GitHub. The recording moves between the live preview, the PR description, Storybook and the test plan."
+  radius="0"
+/>
+</Media>
+
+Prepares a branch for engineering. It rebases onto main to get the latest components, builds a Storybook catalogue of the feature with every screen and every state of each dialog and sheet, runs the pre-PR checks, links the Jira ticket, and writes the PR description with the preview link and a list of screens and flows.
+
+### 3\. ux-flows-handover-doc
+
+<Media>
+<Video
+  name="freemarket/journeys.mp4"
+  poster="freemarket/journeys.webp"
+  label="The Beneficiaries journeys doc in a GitHub pull request"
+  description="The Beneficiaries journeys doc in a GitHub pull request, scrolled through from the contents to the journeys and open questions."
+  radius="0"
+/>
+</Media>
+
+Writes a one-page document of every journey in the feature, from entry point to edge cases, so engineering can scope the build without working it out from the code. The Beneficiaries doc covers eight journeys and lists open questions for engineering, such as a filter the API didn't support yet.
+
+With these, each PR included the preview link, the Storybook catalogue and the journeys doc. When engineers referenced a design PR as their spec, they were referencing all of that.
+
+</Section>
+
+<Section>
+
+## What didn't work
+
+### The sync broke main
+
+The daily copy of engineering's components went straight to main without running the build. When engineering added a dependency, the design repo broke. I was fixing it most weeks from June to late November.
+
+### Design PRs stay open
+
+Normally PRs merge within days. Ours stayed open as a reference for engineering until the feature was built and synced back, which could take weeks. Branches went out of date, previews stopped building, and some PRs had to be reopened. One was 136 commits behind main. That's why the handover skill rebases first.
+
+### Big PRs
+
+A whole feature in one PR is a lot for an engineer to read. The Storybook catalogue and the journeys doc gave them a structured way into it.
+
+</Section>
+
+<Section>
+
+## Team adoption
+
+The whole product team worked this way: the three designers, the BAs and the FE engineers.
+
+The other two designers moved over from Figma and designed their features in code. The BAs reviewed every feature on its preview link, and some of them built prototypes in the repo themselves. FE built from the PRs, using the preview links, the handover docs and Storybook.
+
+</Section>
+
+<Section>
+
+## What we shipped
+
+Engineering built eight features directly from the design work. Engineers referenced a design PR as the spec in 23 of their own pull requests.
+
+**Funds Activity:** Shell and interaction patterns ported from the design repo
+
+**Onboarding Applications:** Rebuilt against real APIs, starting from the design screens
+
+**Onboarding Configurator:** Built UI-first from the design PR
+
+**Onboarding stages 1 and 2:** Restyled to match the design, including details not in the ticket
+
+**Re-verification:** Admin queue and client journey built to the approved design
+
+**Cashflows and reconciliation:** Previews checked against the design PR before release
+
+**Beneficiaries:** Redesign shipped from the design PR, with one search rule dropped
+
+### Checking against the design
+
+Engineers also checked their work against the design. One PR fixed a screen that "had drifted from design PR #72". Another included a filter "that no acceptance criterion mentions" because the prototype had it. When a build needed a question the design didn't have, the engineer asked for product sign-off against "the approved design".
+
+It also worked the other way. On Beneficiaries, engineering removed search by ID because the design was wrong, and noted it in the review.
+
+### Components that went into production
+
+All components, tokens and styling went from design through Storybook into production. New components built in the design repo, such as AdminSidebar, AdminCalendar, AdminDateRangeFilter, AdminStatusHistory and FileDropZone, were moved into engineering's library.
+
+</Section>
+
+</Article>

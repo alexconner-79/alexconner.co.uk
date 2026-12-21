@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+test-results
+playwright-report
+
+# Case study media lives in file storage, never in the repo. See README.
+/public/media

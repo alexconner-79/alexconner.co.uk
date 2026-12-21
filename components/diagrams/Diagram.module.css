@@ -1,0 +1,18 @@
+/* Below 768 only: Figure swaps the wide image for this. */
+.d{display:block;list-style:none;margin:0;padding:24px 16px;border-radius:var(--r-media);background:#00246B;color:#fff}
+.d ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.dStep{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;max-width:420px;margin:0 auto}
+.dArt{display:flex;justify-content:center}
+.d svg{display:block;height:auto}
+.dText{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:19.6px;color:#C9D8F5}
+.dText strong{font-size:16px;line-height:22.4px;color:#fff}
+.dArrow{display:flex;align-items:center;gap:12px;box-sizing:border-box;max-width:420px;margin:8px auto;padding-left:45px;font-size:14px;line-height:19.6px;font-weight:700}
+.dLoop{padding-left:33px}.dLoop span{padding-left:37px}
+.dGroup{box-sizing:border-box;max-width:420px;margin:0 auto;padding:16px 0;border:1px solid #3C5FA8;border-radius:12px}
+.dGroup .dStep{max-width:none;margin:0;padding:0 12px 0 0}
+.dGroup .dArrow{margin:-6px 0;padding-left:45px}.dGroup .dTwo{padding-left:33px}
+.dGroup>.dText{align-items:center;text-align:center}
+.dPills{display:grid;gap:8px;margin:14px 16px 0}
+.dPills span{padding:9px 12px;border:1px solid #3C5FA8;border-radius:20px;background:#0B3486;font-size:14px;line-height:19.6px;font-weight:700;text-align:center}
+.dEnd{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;color:#00246B;font-size:15px;line-height:20px;font-weight:700;text-align:center}
+.dLast strong{font-weight:400;font-size:14px;line-height:19.6px;color:#C9D8F5}

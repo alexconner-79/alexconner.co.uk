@@ -1,0 +1,38 @@
+# alexconner.co.uk
+
+My portfolio. Next.js, TypeScript, MDX and CSS Modules.
+
+## Run it
+
+```
+npm install
+npm run dev
+```
+
+You won't have the case study images and videos, so you'll see a ghost in their place. That's expected.
+
+## Where things are
+
+- `content/`: the words. One MDX file per case study or experiment, plus the homepage lists
+- `components/`: shared parts, each with its own CSS
+- `styles/`: design tokens, type styles and the two breakpoints
+- `app/`: the pages and their addresses
+
+## Add a case study
+
+1. Add its images and videos to `public/media/<name>/` and to `content/media.json`, with their sizes.
+2. Write `content/work/<name>.mdx`. Copy `freemarket.mdx` for the structure.
+3. Add `app/work/<name>/page.tsx`, and a redirect from the old address in `next.config.mjs`.
+4. Give every image alt text, and every recording a label and a description.
+
+## Media
+
+Images and videos are kept in file storage, not in this repo. Many of them belong to clients.
+
+- `NEXT_PUBLIC_MEDIA_BASE` is the storage address. Leave it unset to use `public/media`, which Git ignores.
+- `npm run media:check` lists any files that can't be found.
+
+## Checks
+
+- `npm run typecheck`
+- `npm test`: accessibility (WCAG 2.2 AA) at three sizes, layout from 320 to 1920, keyboard use, video controls and old addresses. The first time, run `npx playwright install chromium`.

@@ -1,0 +1,6 @@
+.page { display: flex; flex-direction: column; justify-content: space-between; gap: var(--section); min-height: calc(100svh - 81px); max-width: 1320px; margin: 0 auto; padding: 40px var(--gutter); }
+.page h1 { margin-bottom: 48px; font-size: clamp(52px, 13.4vw, 96px); line-height: 1; font-weight: 400; }
+.page main a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 0; text-decoration: none; }
+.page main a:hover { color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.page main p + p { margin-top: 10px; }
+@media (--desktop) { .page { padding-top: 80px; } .page h1 { margin-bottom: 88px; } .page main p + p { margin-top: 49px; } }
