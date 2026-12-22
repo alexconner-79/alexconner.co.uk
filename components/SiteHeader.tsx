@@ -3,18 +3,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { Ghost } from './Ghost';
+import { LogoGhost } from './LogoGhost';
 import styles from './SiteHeader.module.css';
 
-// Work and Lab point at the homepage previews until their landing pages are built.
-// The header lines up with the content below it.
-const widths: Record<string, string> = { '/': '1280px', '/contact': '1320px' };
-
 const links = [
-  { label: 'Work', href: '/#work', section: '/work' },
-  { label: 'Lab', href: '/#lab', section: '/lab' },
-  { label: 'About', href: '/about', section: '/about' },
-  { label: 'Contact', href: '/contact', section: '/contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Work', href: '/work' },
+  { label: 'Lab', href: '/lab' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export function SiteHeader() {
@@ -29,9 +26,9 @@ export function SiteHeader() {
   }
 
   return (
-    <header className={styles.header} style={{ maxWidth: widths[pathname] }} onKeyDown={closeOnEscape}>
+    <header className={styles.header} onKeyDown={closeOnEscape}>
       <Link className={styles.logo} href="/" aria-label="Alex Conner, home">
-        <Ghost />
+        <LogoGhost />
       </Link>
       <button
         ref={button}
@@ -47,8 +44,8 @@ export function SiteHeader() {
         </svg>
       </button>
       <nav id="site-nav" className={styles.nav} data-open={open || undefined} aria-label="Main">
-        {links.map(({ label, href, section }) => {
-          const current = pathname === section ? 'page' : pathname.startsWith(`${section}/`) ? 'true' : undefined;
+        {links.map(({ label, href }) => {
+          const current = pathname === href ? 'page' : pathname.startsWith(`${href}/`) ? 'true' : undefined;
           return (
             <Link key={label} href={href} aria-current={current} onClick={() => setOpen(false)}>
               {label}
@@ -56,6 +53,7 @@ export function SiteHeader() {
           );
         })}
       </nav>
+      {/^\/(work|lab)\/.+/.test(pathname) && <span className={styles.progress} aria-hidden="true" />}
     </header>
   );
 }

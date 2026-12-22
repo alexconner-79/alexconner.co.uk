@@ -8,7 +8,7 @@ export const metadata = {
   title="Project: Xtal"
   summary={metadata.description}
   hero={{
-    name: 'xtal/hero.png',
+    name: 'xtal/hero.webp',
     alt: 'The Xtal editor over an orange sunset sea. This page is open on the canvas, with layers on the left and design controls on the right',
   }}
   facts={[
@@ -78,7 +78,7 @@ The source of truth for every screen is a JSON spec. The visual editor reads fro
 ## The golden triangle
 
 <Media>
-  <Picture name="xtal/triangle.png" sizes="720px" alt="Triangle diagram: the design system (rules and components), AI (accelerator and assistant) and production code (repo-native output) feed each other. In the middle: intent stays aligned" />
+  <Picture name="xtal/triangle.webp" sizes="720px" alt="Triangle diagram: the design system (rules and components), AI (accelerator and assistant) and production code (repo-native output) feed each other. In the middle: intent stays aligned" />
 </Media>
 
 One of the core ideas behind Xtal is what I describe as the golden triangle between design systems, AI and production code.
@@ -100,7 +100,7 @@ The goal is not AI replacing designers or developers. The goal is a workflow whe
 ## Background
 
 <Media size="diagram">
-  <Picture name="xtal/background.png" sizes="(min-width: 1200px) 1120px, 100vw" alt="Figma with loose dashed links to handoff, specs, exports and rebuilt code. Beside it, Xtal inside the repo, connected to components, tokens, React, AI, layouts, states and Storybook" />
+  <Picture name="xtal/background.webp" sizes="(min-width: 1200px) 1120px, 100vw" alt="Figma with loose dashed links to handoff, specs, exports and rebuilt code. Beside it, Xtal inside the repo, connected to components, tokens, React, AI, layouts, states and Storybook" />
 </Media>
 
 ### The Figma critique
@@ -162,13 +162,13 @@ The goal was to make the canvas itself structurally aware of the system it was d
 ### The compiler
 
 <Media>
-  <Picture name="xtal/pipeline.png" sizes="720px" alt="Pipeline: spec, validate, emit, format, write to disk and Git, then hot reload or a pull request" />
+  <Picture name="xtal/pipeline.webp" sizes="720px" alt="Pipeline: spec, validate, emit, format, write to disk and Git, then hot reload or a pull request" />
 </Media>
 
 A discovery, validate, emit pipeline. It finds every \*.screen.json file, runs Ajv schema validation plus prop type-checking, and produces two files per screen: a page file at the route, and a component file under components/generated/. Output is Prettier-formatted and deterministic. Same spec in, same code out, every time.
 
 <Media>
-  <Picture name="xtal/compiler.png" sizes="720px" alt="A screen spec in JSON beside the React file the compiler generated from it" />
+  <Picture name="xtal/compiler.webp" sizes="720px" alt="A screen spec in JSON beside the React file the compiler generated from it" />
 </Media>
 
 ### Multi-framework emitters
@@ -188,7 +188,7 @@ A NodePlugin interface lets project teams register their own node types with pro
 ### Token pipeline
 
 <Media>
-  <Picture name="xtal/tokens.png" sizes="720px" alt="The studio config file beside the CSS custom properties generated from its tokens" />
+  <Picture name="xtal/tokens.webp" sizes="720px" alt="The studio config file beside the CSS custom properties generated from its tokens" />
 </Media>
 
 Style Dictionary JSON imports for spacing, sizing, colour, typography and border radius. Tokens applied in the editor compile through to CSS custom properties so the design system stays the system of record at runtime too.
@@ -200,7 +200,7 @@ The publish pipeline never writes to main. A dry-run shows the colourised diff o
 ### Visual editor
 
 <Media>
-  <Picture name="xtal/editor.png" sizes="720px" alt="The Xtal editor: design system colours on the left, a page on the canvas, and heading settings on the right" />
+  <Picture name="xtal/editor.webp" sizes="720px" alt="The Xtal editor: design system colours on the left, a page on the canvas, and heading settings on the right" />
 </Media>
 
 The browser-based editor at /studio has a drag-and-drop canvas, component palette, property panel, undo/redo, and a save-and-compile loop. Edit a spec, see the rendered page update instantly via Next.js HMR. 14 built-in node types covering layout, content and shipped components.

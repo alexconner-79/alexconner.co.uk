@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-import type { ReactNode } from 'react';
+import { ViewTransition, type ReactNode } from 'react';
+import { ConsoleGhost } from '@/components/ConsoleGhost';
+import { Motion, landingScript } from '@/components/Motion';
 import { SiteHeader } from '@/components/SiteHeader';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
+import '@/styles/motion.css';
 
 const dmSans = localFont({
   src: [
@@ -21,11 +24,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={dmSans.variable}>
+    <html lang="en-GB" className={dmSans.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: landingScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">Skip to main content</a>
         <SiteHeader />
-        {children}
+        <ViewTransition default="page">
+          <div>{children}</div>
+        </ViewTransition>
+        <ConsoleGhost />
+        <Motion />
       </body>
     </html>
   );

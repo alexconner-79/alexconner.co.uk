@@ -1,10 +1,19 @@
-.header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; max-width: 1360px; margin: 0 auto; padding: 25px 20px 23px; }
-.logo { padding: 8px 10px; margin: -8px -10px; color: var(--ink); }
+.header { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; max-width: calc(var(--width-page) + 2 * var(--gutter)); margin: 0 auto; padding: 25px 20px 23px; }
+/* Frosted glass, full width: a hint of the page shows as it scrolls under. It sits on its own layer so the ghost and links stay sharp. */
+.header::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; background: var(--page); transform: translateX(-50%); pointer-events: none; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header::before { background: rgb(255 255 255 / 0.76); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .header::before { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* A full-width rule under the header, whatever the header's own width. */
+.header::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 1px; background: var(--rule); transform: translateX(-50%); pointer-events: none; }
+.logo { padding: 8px 10px; margin: -8px -10px; color: #000; }
 .menu { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .nav { display: none; gap: 32px; }
 .nav[data-open] { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; padding: 13px 0; }
 .nav a { padding: 11px 16px; color: var(--ink); text-decoration: none; }
-.nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (--tablet) {
   .header { height: 81px; padding: 0 40px; }
@@ -12,3 +21,17 @@
   .nav, .nav[data-open] { display: flex; flex-direction: row; gap: 32px; width: auto; padding: 0; }
   .nav a { margin: -11px 0; padding: 11px 0; }
 }
+
+/* Stays at the top as you scroll. Not on very short screens or at high zoom, where it would cover too much of the page
+   and the bottom of the open menu would be out of reach. global.css leaves room for it under anything scrolled to. */
+.header { z-index: 1; }
+@media (min-height: 480px) {
+  .header { position: sticky; top: 0; }
+}
+
+/* Reading progress on case studies and Lab pages: a 2px line under the header that fills as you read. */
+.progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress { display: block; position: absolute; left: 50%; bottom: -1px; width: 100vw; height: 2px; background: var(--ink-soft); translate: -50% 0; transform-origin: left; scale: 0 1; animation: read linear both; animation-timeline: scroll(root block); pointer-events: none; }
+}
+@keyframes read { to { scale: 1 1; } }

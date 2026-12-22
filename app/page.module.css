@@ -1,26 +1,49 @@
-.home { max-width: calc(var(--width-home) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) 40px; color: var(--ink-soft); }
+.home { max-width: calc(var(--width-home) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.home h1, .home h2 { color: var(--ink-soft); }
 .section { display: flex; flex-direction: column; gap: var(--stack); padding-bottom: var(--section-home); scroll-margin-top: 24px; }
+.home > footer { padding: 8px 0 40px; }
 .section ul { padding: 0; list-style: none; }
-.intro { gap: 12px; padding: 40px 0 56px; }
-.intro br { display: none; }
-.intro em { white-space: nowrap; }
-.list { gap: 8px; }
-.about { align-items: flex-start; gap: 16px; }
-.about p { max-width: 780px; text-wrap: pretty; }
+.intro { gap: 12px; padding: 40px 0 var(--section-home); }
+.intro em, .whole { white-space: nowrap; }
+.about { display: grid; justify-items: start; gap: 24px; max-width: 850px; margin-top: 12px; font-size: 16px; line-height: 24px; color: var(--ink-soft); text-wrap: pretty; }
+.about a { text-underline-offset: 3px; }
+.head { display: contents; }
+.more { display: inline-flex; flex: none; gap: 4px; white-space: nowrap; padding: 12px 0; margin: -12px 0; color: var(--ink-soft); font-size: 14px; line-height: 18px; text-decoration: none; }
+.more span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+/* On phones the link sits under the list, after everything else in the section. */
+.head .more { order: 1; align-self: flex-start; }
+.landing { gap: var(--stack); padding-top: 24px; }
+/* Rows have their own padding, so these gaps leave the same visible space under the heading as .work. */
+.skills { gap: 2px; }
 .cards { display: grid; gap: 36px; }
 @media (--tablet) {
-  .home { padding-bottom: 56px; }
-  .intro { padding: 72px 0; }
-  .intro br { display: inline; }
-  .list { gap: 14px; }
-  .about { gap: 20px; }
+  .home > footer { padding: 16px 0 56px; }
+  .intro { padding: 72px 0 var(--section-home); }
+  .about { margin-top: 16px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .head .more { order: 0; align-self: auto; margin: -6px 0 0; padding: 12px 0; }
+  /* The "View all" link makes the heading row 5 to 8px taller than the heading, so the visible gap is that much bigger than the value here. */
+  .work { gap: 20px; }
+  .skills { gap: 6px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  .cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (--desktop) {
-  .home { max-width: var(--width-home); padding: 0 0 88px; }
-  .intro { padding: 100px 0; }
-  .list { gap: 24px; }
-  .about { gap: 32px; }
+  .home { max-width: var(--width-home); padding: 0; }
+  .home > footer { padding: 0 0 68px; }
+  .intro { padding: 100px 0 var(--section-home); }
+  .about { margin-top: 20px; font-size: 18px; line-height: 28px; }
+  .work { gap: 28px; }
+  .skills { gap: 5px; }
+  .landing { padding-top: 40px; }
   .cards { gap: 56px 40px; }
 }
 @media (--desktop) and (max-width: 1279.98px) { .home { padding-inline: var(--gutter); } }
+/* The arrow in "View all" links nudges towards where it goes. */
+.more { transition: scale 150ms var(--ease-soft); }
+.more:active { scale: .98; }
+@media (hover: hover) and (pointer: fine) {
+  .more span:last-child { transition: transform 500ms var(--spring); }
+  .more:hover span:last-child { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) { .more, .more span:last-child { transition: none; } .more:active { scale: none; } .more:hover span:last-child { transform: none; } }

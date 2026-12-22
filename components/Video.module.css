@@ -1,5 +1,5 @@
 .video { position: relative; width: 100%; }
-.video video { width: 100%; border-radius: inherit; }
+.video :is(video, canvas) { display: block; width: 100%; border-radius: inherit; background: var(--media); }
 .button { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--ink); color: #fff; cursor: pointer; }
 .button:focus-visible { border-radius: 50%; }
 @media (--tablet) { .button { right: 12px; bottom: 12px; } }

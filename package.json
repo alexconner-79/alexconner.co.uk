@@ -9,18 +9,23 @@
     "typecheck": "next typegen && tsc --noEmit",
     "media:check": "node scripts/check-media.mjs",
     "media:push": "node --env-file=.env.local scripts/push-media.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "ghost": "node scripts/ghost.mjs",
+    "prebuild": "node -e \"fs.mkdirSync('public/rive',{recursive:true});fs.copyFileSync('node_modules/@rive-app/canvas/rive.wasm','public/rive/rive.wasm')\"",
+    "predev": "node -e \"fs.mkdirSync('public/rive',{recursive:true});fs.copyFileSync('node_modules/@rive-app/canvas/rive.wasm','public/rive/rive.wasm')\""
   },
   "dependencies": {
     "@csstools/postcss-global-data": "^4.0.0",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^16.5.3",
+    "@rive-app/canvas": "^2.61.0",
     "next": "^16.5.3",
     "postcss": "^8.5.35",
     "postcss-custom-media": "^12.0.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "sugar-high": "^2.8.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

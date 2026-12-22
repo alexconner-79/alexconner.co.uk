@@ -1,19 +1,17 @@
 import Link from 'next/link';
 import styles from './ListRow.module.css';
 
-type Props = { title: string; summary: string; href: string; action: string; thumb?: boolean };
+type Props = { title: string; summary: string; href: string; action: string };
 
-export function ListRow({ title, summary, href, action, thumb }: Props) {
+/** A row on the same two columns as the cards: name on the left, description and action on the right. */
+export function ListRow({ title, summary, href, action }: Props) {
   return (
-    <li>
-      <Link href={href} className={styles.row} data-large={!thumb || undefined}>
-        <span className={styles.main}>
-          {thumb && <span className={styles.thumb} />}
-          <span className={styles.label}>
-            <span className={`heading-2 ${styles.title}`}>{title}</span> <span className={styles.note}>{summary}</span>
-          </span>
+    <li data-reveal>
+      <Link href={href} className={styles.row}>
+        <span className="heading-2">{title}</span>{' '}
+        <span className={styles.detail}>
+          <span>{summary}</span> <span className={styles.action}>{action}</span>
         </span>
-        <span className={styles.action}>{action}</span>
       </Link>
     </li>
   );

@@ -1,0 +1,31 @@
+/* Without motion this is the finished mark: rings in line, tangerine, dot in the middle. */
+.mark { display: block; width: 100%; height: auto; }
+.ring { stroke: #f26a1b; }
+.pulse { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* One turn of the 8s loop, stopped at 92% on the finished mark. All movement is over in 4.8s, so it needs no pause button (WCAG 2.2.2). */
+  .ring, .dot, .pulse {
+    transform-origin: 110px 110px;
+    animation-duration: 8s;
+    animation-timing-function: cubic-bezier(.6, 0, .2, 1);
+    animation-iteration-count: .92;
+    animation-fill-mode: both;
+    animation-play-state: paused;
+  }
+  .dot, .pulse { animation-timing-function: ease-out; }
+  g:nth-of-type(1) > .ring { animation-name: outer; }
+  g:nth-of-type(2) > .ring { animation-name: middle; }
+  g:nth-of-type(3) > .ring { animation-name: inner; }
+  .dot { animation-name: dot; }
+  .pulse { animation-name: pulse; }
+  .mark[data-play] :is(.ring, .dot, .pulse) { animation-play-state: running; }
+  /* Again: starts from the finished mark, so the rings unwind first instead of jumping. */
+  .mark[data-play='again'] :is(.ring, .dot, .pulse) { animation-delay: -7.36s; animation-iteration-count: 1.92; }
+}
+
+@keyframes outer { 0%, 6% { transform: rotate(-90deg); stroke: #f1eee6; } 30%, 40% { transform: rotate(0deg); stroke: #f1eee6; } 43%, 92% { transform: rotate(0deg); stroke: #f26a1b; } 100% { transform: rotate(-90deg); stroke: #f1eee6; } }
+@keyframes middle { 0%, 12% { transform: rotate(-50deg); stroke: #f1eee6; } 34%, 41% { transform: rotate(0deg); stroke: #f1eee6; } 44%, 92% { transform: rotate(0deg); stroke: #f26a1b; } 100% { transform: rotate(-50deg); stroke: #f1eee6; } }
+@keyframes inner { 0%, 18% { transform: rotate(-130deg); stroke: #f1eee6; } 38%, 42% { transform: rotate(0deg); stroke: #f1eee6; } 45%, 92% { transform: rotate(0deg); stroke: #f26a1b; } 100% { transform: rotate(-130deg); stroke: #f1eee6; } }
+@keyframes dot { 0%, 45% { transform: scale(0); } 50% { transform: scale(1.3); } 53%, 92% { transform: scale(1); } 99%, 100% { transform: scale(0); } }
+@keyframes pulse { 0%, 46% { transform: scale(1); opacity: 0; } 47% { opacity: 1; } 60%, 100% { transform: scale(4.5); opacity: 0; } }

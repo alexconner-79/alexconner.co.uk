@@ -1,7 +1,28 @@
 .card { display: flex; flex-direction: column; gap: 14px; color: var(--ink); text-decoration: none; }
-.card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .cover { display: grid; place-items: center; width: 100%; aspect-ratio: 580 / 406.9; border-radius: var(--r-media); background: linear-gradient(180deg, var(--amber-light), var(--amber)); }
 .cover .screen { width: 84%; border-radius: var(--r-screen); box-shadow: var(--shadow-screen); }
+.cover[data-full] { aspect-ratio: auto; background: none; }
+.full { border-radius: var(--r-media); }
+/* A list of names instead of a picture, in the same shape as the covers beside it. */
+.cover[data-names] { place-content: center start; place-items: start; aspect-ratio: 1240 / 870; padding: 28px; background: var(--media); color: var(--ink-soft); font-size: 18px; line-height: 28px; font-weight: 500; }
+@media (--tablet) { .cover[data-names] { padding: 16px; font-size: 14px; line-height: 22px; } }
+@media (--desktop) { .cover[data-names] { padding: 28px; font-size: 18px; line-height: 28px; } }
 .text { display: flex; flex-direction: column; gap: 4px; }
 @media (--tablet) { .card { gap: 16px; } .text { gap: 6px; } .cover .screen { width: 80%; } }
 @media (--desktop) { .card { gap: 20px; } .text { gap: 12px; } .cover .screen { width: 78.7%; } }
+
+/* Homepage cards: smaller corners, grey summary, tighter text. */
+.card[data-compact] .cover, .card[data-compact] .full { border-radius: 8px; }
+.card[data-compact] .text p { color: var(--muted); }
+@media (--tablet) { .card[data-compact] .cover, .card[data-compact] .full { border-radius: 10px; } }
+@media (--desktop) { .card[data-compact] .cover, .card[data-compact] .full { border-radius: 12px; } .card[data-compact] .text { gap: 8px; } }
+
+/* Hover and press. Pointers only, so touch screens never get stuck in a hover state. */
+.cover { overflow: hidden; }
+.card { transition: scale 150ms var(--ease-soft); }
+.card:active { scale: .98; }
+@media (hover: hover) and (pointer: fine) {
+  .cover img { transition: transform 600ms var(--spring); }
+  .card:hover .cover img { transform: scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) { .card, .cover img { transition: none; } .card:active { scale: none; } }

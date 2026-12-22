@@ -45,6 +45,39 @@
 .section > [data-size='large'] { max-width: 1000px; }
 .section > [data-size='diagram'] { max-width: 1120px; }
 .lab:not(.overview) h3, .about h2 { font-size: 20px; line-height: 28px; font-weight: 900; letter-spacing: 0; }
+/* The remaining case studies. Headings are styled by how they look, because their level depends on the page. */
+.story { --width-text: 690px; }
+.labStory { --width-text: var(--width-text-lab); }
+.story > * + * { margin-top: 22.4px; }
+.story [data-look='heading'], .story h3 { margin-top: var(--sub); text-align: left; }
+.story [data-look='heading'][data-center] { text-align: center; }
+.story [data-look='subtitle'] { margin-top: var(--sub); text-align: center; }
+.story [data-look='subtitle'][data-left] { text-align: left; }
+.section.story > :first-child { margin-top: 0; }
+.section.story :is([data-look], h3) + * { margin-top: 12px; }
+.section.story :is([data-look], h2, h3) + [data-media], .section.story [data-media], .section.story [data-media] + :is(p, ul) { margin-top: var(--head-media); }
+.section.story [data-media] + :is([data-look], h3) { margin-top: var(--sub); }
+.section.story p + ul { margin-top: 12px; }
+.section.story ul + p { margin-top: 22.4px; }
+.section.story h2 + :is([data-look], h3) { margin-top: var(--head); }
+.section.story > pre { margin-top: var(--head-media); }
+
+.panel { padding: 28px 16px; border-radius: var(--r-media); background: #faf7f8; }
+.panel[data-tone='light'] { background: #fdfdfd; }
+.panel[data-tone='cool'] { background: #f6f9fb; }
+.panel[data-tone='grey'] { background: #f8f8f8; }
+.pills ul { display: grid; gap: 10px; padding: 0; list-style: none; }
+.pills li { padding: 14px 20px; border-radius: 24px; background: var(--panel); text-align: center; text-wrap: balance; }
+.section.story > .pills { margin-top: 20px; }
+.section.story > .pills + p { margin-top: var(--head); }
+.split { display: grid; gap: 24px; align-items: center; padding: 16px 16px 24px; border-radius: var(--r-media); background: #f6f9fb; }
+.split > :last-child { order: -1; }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 278px)); justify-content: center; gap: 16px; text-align: center; }
+.compare figcaption { margin-top: 10px; }
+.action { display: inline-block; margin-top: 16px; padding: 11px 20px; border-radius: 24px; background: var(--ink); color: var(--page); text-decoration: none; }
+.action:hover { text-decoration: underline; text-underline-offset: 4px; }
+.frame[data-tone='forever-giving'] { background: linear-gradient(135deg, #d14891, #4f2464); }
+
 .quote { color: var(--amber-text); }
 .section .quote, .section .quote + p { margin-top: 19px; }
 
@@ -68,6 +101,10 @@
 
 @media (--tablet) {
   .page { padding-block: 40px; }
+  .panel { padding: 40px; }
+  .pills li { padding: 20px 40px; border-radius: 48px; }
+  .compare { gap: 32px; }
+  .split { padding: 32px; }
   .hero { gap: 28px; padding-bottom: 39px; }
   .facts { grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr)); gap: 10px; }
   .facts > div { display: block; }
@@ -83,6 +120,10 @@
 @media (--tablet) and (--below-desktop) { .facts { --columns: 3; row-gap: 20px; } }
 @media (--desktop) {
   .lab:not(.overview) h3, .about h2 { font-size: 24px; line-height: 33.6px; }
+  .panel { padding: 48px; }
+  .compare { gap: 64px; }
+  .split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; padding: 40px; }
+  .split > :last-child { order: 0; }
   .hero { gap: 44px; padding-bottom: 43px; }
   .section > .stats { margin-top: 44px; }
   .wideTitle p { margin-top: 24px; }

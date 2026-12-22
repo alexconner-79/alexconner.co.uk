@@ -1,0 +1,378 @@
+export const metadata = {
+  title: 'Super Cashback App',
+  description: 'A cashback app that builds a customer base for a new way to pay.',
+};
+
+<Article
+  title={metadata.title}
+  summary="App Creation"
+  hero={{
+    name: 'super-cashback/01.webp',
+    alt: 'Three Super app screens: shopping categories, the start screen and the wallet',
+  }}
+  facts={[
+    { label: 'Client', value: 'Super Payments' },
+    { label: 'My Role', value: 'Principal UX & Product Designer' },
+    { label: 'Contribution', value: 'UX Design\nUI Design\nDesign System' },
+    { label: 'Date', value: 'Q4 2022' },
+  ]}
+>
+
+<Section variant="story">
+
+<Heading as="h2">Background</Heading>
+
+Super Payments was a new business idea to make online payments free for both merchants and consumers by using open banking. Passing on those savings would attract more consumers to the merchant’s site, giving them more sales.
+
+The consumer would choose to check out with “Super Payments” on a merchant’s website - like PayPal or Apple Pay. One of the key challenges for the proposition was how to initially build a large customer base to attract merchants to add Super Payments as a checkout option on their website.
+
+To solve this, a cashback app was created to attract consumers - giving them access to cashback deals from top merchants - and the user base of the cashback app was used to allow merchants direct access to the consumers and drive more traffic to their website.
+
+The merchant portal is also intended to be used as a loyalty dashboard, to target users of the Super payment method. This mobile advertising segment to the product was descoped for this initial piece of work. The business was not fully ready to move ahead with it and it was not deemed essential for Day 1 release.
+
+<Stats
+  items={[
+    { value: '1,000+', label: 'Merchants signed up' },
+    { value: '500,000+', label: 'Active users' },
+    { value: '5 Stars', label: 'On the App store' },
+  ]}
+/>
+
+</Section>
+
+<Section variant="story">
+
+<Heading as="h2">Kick-off session</Heading>
+
+A kick-off session was conducted, using Miro, to get an understanding of the product from the view of the business. The areas included in the session were:
+
+<Media width={690}>
+  <Picture
+    name="super-cashback/02.webp"
+    alt="Project background notes from the kick-off: the problem to solve, and what success looks like for merchants and consumers"
+    sizes="(min-width: 770px) 690px, 100vw"
+  />
+</Media>
+
+<Media width={690}>
+  <Picture
+    name="super-cashback/03.webp"
+    alt="Scope notes from the kick-off: UX scope for merchants and consumers, and the limitations"
+    sizes="(min-width: 770px) 690px, 100vw"
+  />
+</Media>
+
+<Media width={690}>
+  <Picture
+    name="super-cashback/04.webp"
+    alt="Insight notes from the kick-off: competitors, target users and research questions"
+    sizes="(min-width: 770px) 690px, 100vw"
+  />
+</Media>
+
+The information gathered from the session was then arranged into groups that started to form features within 6 key sections of the cashback app. A prioritisation exercise was conducted with the same audience from the business to vote on - which features should be focused on to develop into a concept to test and validate and understand consumer appetite.
+
+<Media width={690}>
+  <Picture
+    name="super-cashback/05.webp"
+    alt="Features in six groups: trust and onboarding, frictionless setup, deal discoverability, off-app deal behaviour, the fastest cashback, and getting your cash out"
+    sizes="(min-width: 770px) 690px, 100vw"
+  />
+</Media>
+
+</Section>
+
+<Section variant="story">
+
+## Concept Test
+
+The prioritised features were then developed into a detailed storyboard that consisted of the feature card, a “How might we?” statement, a representation of the stimulus to be created, user story and some possible inspiration from other competitors (both direct and indirect). The story board was validated with the business and the name “Superks” was agreed on as a mock product name for the concept test.
+
+</Section>
+
+<Panel tone="grey">
+
+<Subtitle as="h3">Detailed storyboard</Subtitle>
+
+<Media width={1184}>
+  <Picture
+    name="super-cashback/06.webp"
+    alt="Storyboard with a row for each feature, showing its question, stimulus, user story and inspiration"
+    sizes="(min-width: 1264px) 1184px, 100vw"
+  />
+</Media>
+
+The detailed wireframe screens were developed based on the storyboard and developed into a prototype for user testing.
+
+</Panel>
+
+<Panel>
+
+<Subtitle as="h3">Onboarding / sign up</Subtitle>
+
+For the initial concept test we wanted to see how far users would be willing to go in handing over personal details for a product they hadn’t used before. We included things like categories of interest within the app, age range, gender and even monthly household income.
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/07.webp"
+    alt="Ten concept screens for signing up, asking for a phone number, interests, age, gender and spending"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+<Subtitle as="h3">Browsing the deals</Subtitle>
+
+The bulk of the app consists of the cashback deals, the wireframes were created to show how this may look and what sort of categories and merchant types could be included. There was also the ability to search by product, category or merchant.
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/08.webp"
+    alt="Five concept screens for browsing deals, by category and by search"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+<Subtitle as="h3">Checking out with Open Banking within the app</Subtitle>
+
+A flow was included to allow the user to pick a merchant, find a product and then check out through the app. It shows how the user must accept cookies on the merchant’s site in order to claim their cashback and then pay using open banking.
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/09.webp"
+    alt="Ten concept screens for paying by Open Banking, from the merchant site to the bank and back"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+</Panel>
+
+<Section variant="story">
+
+The concept test was conducted by a UX researcher at the UX Agency. He created the discussion guide for the sessions, ran the sessions and fed back his findings, including recommendations for the next iteration of the design. The goal of the concept test was to get a good understanding of the following:
+
+<Pills>
+
+- How appealing is the proposition
+- Would a user be willing to use the Superks cashback app to pay for an item online to receive cashback
+- How much personal information is a user willing to give when signing up for the app
+- Do users understand the process they must follow in order to receive the cashback
+- Are users comfortable using open banking as a way to complete a payment
+- Are the deals available appealing
+
+</Pills>
+
+</Section>
+
+<Section variant="story">
+
+<Subtitle as="h3">Insights from concept test</Subtitle>
+
+Some of the key iterations included from the concept testing insights were:
+
+**Onboarding data capture**<br />
+Reducing the data requested at onboarding to just adding your phone number for speedy non-intrusive onboarding.
+
+**Education screens**<br />
+The onboarding flow now included a set of “Education screens” to help users understand the cashback percentages available and when you are likely to get the cash, and how they know they have received the cashback.
+
+**Search**<br />
+Being able to search by brand, and also by category and product type is a massive bonus that is not found in the competition.
+
+**Instant cashback**<br />
+The original USP of the product was that instant cashback would be offered, rather than the user having to wait the standard 30-90 day period, found in other products. The research showed that this USP was not something that resonated with any of the users and due to the high business risk involved in fulfilling the USP, should be removed from the product.
+
+</Section>
+
+<Section variant="story">
+
+## Pilot release
+
+From the results of the concept test, further iterations were made to the app to progress the concept into a pilot release with a small group of real users. The UI design and branding was progressed to a more refined level and the name changed to Super.
+
+A story mapping process was taken to develop the app and include all journeys, apart from the user wallet.
+
+</Section>
+
+<Panel>
+
+<Media width={1184}>
+  <Picture
+    name="super-cashback/10.webp"
+    alt="Story map for the pilot app, branching from the deals browser"
+    radius="var(--r-media)"
+    sizes="(min-width: 1264px) 1184px, 100vw"
+  />
+</Media>
+
+</Panel>
+
+<Panel>
+
+<Subtitle as="h3">Onboarding / sign up</Subtitle>
+
+A much shortened onboarding flow was created, including 3 educational screens to explain the app and its key features and then just the requirement of adding your phone number, with a validation code step to confirm the number.
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/11.webp"
+    alt="Six pilot screens: the start screen, three education screens, and phone number verification"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+<Subtitle as="h3">Browsing the deals</Subtitle>
+
+The deal browsing section was largely kept the same as it tested very well, it was refreshed with the progressed UI and a content section was added from social media influencers recommending their top deals in the app.
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/12.webp"
+    alt="Six pilot screens for browsing and searching deals"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+<Subtitle as="h3">Claiming your cashback / wallet</Subtitle>
+
+A new section was added to the pilot that allowed the user to claim their cashback through a wallet section within the app. It showed all their current activities and cashback history. Adding this section completed the end-to-end journey a user would take from downloading the app to claiming their cashback.
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/13.webp"
+    alt="Six pilot screens for the wallet, from a cashback notification to the transaction history"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+</Panel>
+
+<Section variant="story">
+
+## MVP release
+
+Once the pilot release period was complete, and further data and user feedback was collected, the MVP stage was developed. This would be an app released into the App Store and available to all members of the public.
+
+</Section>
+
+<Panel>
+
+<Subtitle as="h3">Design system</Subtitle>
+
+A new brand was created by a branding agency and this was now to be applied as part of the final UI development. I developed all the components used into a design system for speed and consistency of the next round and for future designs. It reached a v2.0 stage before being implemented into the UI designs.
+
+<Media width={1184}>
+  <Picture
+    name="super-cashback/14.webp"
+    alt="Super design system: type, colour, buttons, forms, cards and icons"
+    radius="var(--r-media)"
+    sizes="(min-width: 1264px) 1184px, 100vw"
+  />
+</Media>
+
+The story mapping process was again used to develop this into a final MVP version, including the user wallet.
+
+<Media width={1184}>
+  <Picture
+    name="super-cashback/15.webp"
+    alt="Story map for the MVP, now including the wallet"
+    radius="var(--r-media)"
+    sizes="(min-width: 1264px) 1184px, 100vw"
+  />
+</Media>
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/16.webp"
+    alt="Eight MVP onboarding screens in the new orange branding"
+    radius="var(--r-media)"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+<Subtitle as="h3">Browsing the deals</Subtitle>
+
+A step was added in the deals browsing flow that gave a take over modal explaining to the user that they had to accept the merchant website cookies to claim their cashback. This approach was taken as user testing sessions highlighted it was not clear to a user.
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/17.webp"
+    alt="Four MVP screens for browsing deals, ending with a message about accepting cookies"
+    radius="var(--r-media)"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+<Subtitle as="h3">Claiming your cashback / wallet</Subtitle>
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/18.webp"
+    alt="Eight MVP screens for claiming cashback, from the notification to cash on the way"
+    radius="var(--r-media)"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+<Subtitle as="h3">Payment processing flow</Subtitle>
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/19.webp"
+    alt="Payment flow for a withdrawal, including what happens when the bank details match, nearly match or don’t match"
+    radius="var(--r-media)"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+</Panel>
+
+<Panel>
+
+Once the initial MVP was released, further iterations were worked on using a more product design approach. These included:
+
+<Subtitle as="h3">Phase 2 onboarding - conversational sign-up</Subtitle>
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/20.webp"
+    alt="Ten screens for the conversational sign-up, asking one question at a time"
+    radius="var(--r-media)"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+<Subtitle as="h3">Making users aware of variable cashback rates</Subtitle>
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/21.webp"
+    alt="Cashback rate messages for fixed rate and variable rate merchants"
+    radius="var(--r-media)"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+<Subtitle as="h3">Using the Super browsers “back” button</Subtitle>
+
+<Media width={930}>
+  <Picture
+    name="super-cashback/22.webp"
+    alt="Three browser screens showing how the back button changes as you move between pages"
+    radius="var(--r-media)"
+    sizes="(min-width: 1010px) 930px, 100vw"
+  />
+</Media>
+
+</Panel>
+
+<Section variant="story">
+
+## Summary
+
+Using rapid iteration to design multiple phases of the cashback app allowed us to feed the development team and launch the MVP product within 4 months - a super fast turnaround from the initial research.
+
+One of the real successes of the process used to create the product, was using research to prove the validity of the initial business hypothesis. The business initially put themselves at a high financial fulfilment risk of giving a user instant cashback and it was shown in the testing that a user would rather have higher cashback percentages than instant cashback.
+
+</Section>
+
+</Article>

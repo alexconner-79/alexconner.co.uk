@@ -1,0 +1,12 @@
+.ghost { overflow: visible; }
+
+/* Keep him out of sight until the script is ready, so he doesn't appear, vanish and float in.
+   If the script is slow or never arrives, he turns up on his own after three seconds. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .ghost:not([data-ready]) { animation: wait 3s step-end; }
+}
+
+@keyframes wait {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}

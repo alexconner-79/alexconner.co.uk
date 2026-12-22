@@ -1,0 +1,49 @@
+/*
+ * Motion. Everything ends at the design. Scroll effects are tied to scroll position by the browser,
+ * so nothing is ever hidden waiting for a script; browsers without these features show the page as it is.
+ * Reduced motion turns movement off.
+ */
+:root {
+  --ease-soft: cubic-bezier(.2, .7, .2, 1);
+  --ease-snap: cubic-bezier(.2, .8, .2, 1);
+  /* A slight spring: overshoots by about 10% and settles. */
+  --spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.104, 1.088 30.2%, 1.035 36.5%, 1.008 41.7%, .993 47.9%, .991 54.6%, 1.001 75%, 1);
+}
+
+/* Headline: the three lines rise in, one after another. Only on the first page someone lands on. */
+.hero-line { display: inline; }
+@media (--tablet) {
+  .hero-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+  .hero-line > span { display: block; }
+}
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: no-preference) {
+  html.landing .hero-greeting { animation: arrive 700ms var(--ease-soft) both; }
+  html.landing .hero-about { animation: arrive 700ms var(--ease-soft) 550ms both; }
+  html.landing .hero-line > span { animation: rise 900ms var(--ease-snap) both; animation-delay: calc(150ms + var(--i) * 130ms); }
+}
+@media (prefers-reduced-motion: no-preference) and (--below-tablet) {
+  html.landing .hero-title { animation: arrive 900ms var(--ease-snap) 150ms both; }
+  html.landing .hero-line > span { animation: none; }
+}
+
+/* Scroll reveal: fades up as it comes into view, over its first 160px of scrolling, and reverses on the way back up. */
+@keyframes reveal { from { opacity: 0; transform: translateY(12px); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0px entry 160px; }
+  }
+}
+
+/* Page changes: the page fades across. A card's cover grows into its case study's hero (see WorkCard and HeroTransition). */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(.page) { animation: 150ms ease-out both fade-out; }
+::view-transition-new(.page) { animation: 250ms ease-in 100ms both fade-in; }
+::view-transition-group(.morph) { animation-duration: 400ms; animation-timing-function: var(--ease-snap); }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+}

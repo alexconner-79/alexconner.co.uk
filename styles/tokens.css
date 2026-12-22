@@ -1,29 +1,34 @@
 /* Phone first. Type, spacing and corners all change at each breakpoint, not only layout. */
 :root {
   --page: #fff;
-  --ink: #000;
-  --ink-soft: #111;
+  --ink: #222;
+  --ink-soft: #222;
+  /* Body copy: a touch lighter than regular. DM Sans is variable, so any weight works. */
+  --weight-body: 350;
+  --rule: #eee;
   --muted: #5e5a52;
   --line: #dcdcdc;
   --line-card: #ebebeb;
   --line-facts: #e0e0e0;
+  --panel: #faf8f8;
   --thumb: #d9d9d9;
   --media: #f4f4f4;
   --amber: #e7a343;
   --amber-light: #e7b943;
   --amber-text: #8f5a0c;
 
-  --width-page: 1280px;
+  --width-page: 1200px;
   --width-home: 1200px;
   --width-text: 690px;
   --width-text-lab: 720px;
 
   --gutter: 20px;
   --section: 56px;
-  --section-home: 56px;
+  --section-home: 64px;
   --stack: 20px;
   --sub: 36px;
   --head: 20px;
+  --head-media: 24px;
   --head-lab: 24px;
   --row: 16px;
   --row-lg: 18px;
@@ -40,10 +45,11 @@
   :root {
     --gutter: 40px;
     --section: 72px;
-    --section-home: 72px;
+    --section-home: 88px;
     --stack: 28px;
     --sub: 40px;
     --head: 24px;
+    --head-media: 32px;
     --head-lab: 36px;
     --row: 18px;
     --row-lg: 22px;
@@ -59,9 +65,10 @@
 @media (--desktop) {
   :root {
     --section: 90px;
-    --section-home: 100px;
+    --section-home: 120px;
     --stack: 40px;
     --sub: 48px;
+    --head-media: 44px;
     --head-lab: 48px;
     --row: 20px;
     --row-lg: 28px;

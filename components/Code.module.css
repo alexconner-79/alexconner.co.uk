@@ -1,0 +1,24 @@
+.code {
+  --sh-class: #ffc799;
+  --sh-identifier: #f1f1f1;
+  --sh-sign: #a8b0c0;
+  --sh-string: #7ee0bd;
+  --sh-keyword: #c5a5ff;
+  --sh-comment: #9aa3b5;
+  --sh-jsxliterals: #f1f1f1;
+  --sh-property: #8cc8ff;
+  --sh-entity: #ffc799;
+  --sh-break: transparent;
+  --sh-space: transparent;
+  margin-block: 0;
+  padding: 20px;
+  overflow-x: auto;
+  border-radius: var(--r-inset);
+  background: #161820;
+  color: #f1f1f1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 21px;
+  tab-size: 2;
+}
+@media (--tablet) { .code { padding: 24px; font-size: 14px; line-height: 23px; } }

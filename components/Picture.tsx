@@ -9,14 +9,14 @@ import styles from './Picture.module.css';
 type Props = { name: MediaName; alt: string; sizes?: string; priority?: boolean; className?: string; radius?: string };
 
 /** An image from storage, never cropped. Shows the ghost if the file isn't there. */
-export function Picture({ name, alt, sizes = '(min-width: 1360px) 1280px, 100vw', priority, className = '', radius }: Props) {
+export function Picture({ name, alt, sizes = '(min-width: 1280px) 1200px, 100vw', priority, className = '', radius }: Props) {
   const [missing, setMissing] = useState(false);
   const { src, width, height } = media(name);
   const style = { aspectRatio: `${width} / ${height}`, borderRadius: radius };
 
   if (missing) {
     return (
-      <div className={`${styles.missing} ${className}`} style={style} role="img" aria-label={alt}>
+      <div className={`${styles.missing} ${className}`} style={style} {...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true })}>
         <Ghost width={40} />
       </div>
     );
@@ -29,7 +29,6 @@ export function Picture({ name, alt, sizes = '(min-width: 1360px) 1280px, 100vw'
       width={width}
       height={height}
       sizes={sizes}
-      quality={90}
       preload={priority}
       alt={alt}
       onError={() => setMissing(true)}

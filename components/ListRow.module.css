@@ -1,15 +1,17 @@
-.row { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: var(--row) 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); text-decoration: none; }
-.row[data-large] { padding: var(--row-lg) 0; }
-.row:hover .title { text-decoration: underline; text-underline-offset: 4px; }
-.main { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.thumb { flex: none; width: 44px; height: 44px; border-radius: 4px; background: var(--thumb); }
-.label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.note { color: var(--muted); font-size: 14px; line-height: 19.6px; }
-.action { display: none; flex: none; color: var(--muted); }
-@media (--tablet) {
-  .main { gap: 16px; }
-  .thumb { width: 48px; height: 48px; }
-  .note { font-size: 16px; line-height: 22.4px; }
-  .action { display: inline; }
+.row { display: grid; gap: 4px; padding: var(--row-lg) 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); text-decoration: none; }
+.detail { display: flex; justify-content: space-between; gap: 24px; color: var(--muted); text-wrap: pretty; }
+.action { display: none; flex: none; }
+/* Columns and gaps match the cards, so the descriptions line up with the second card. */
+@media (--tablet) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: baseline; gap: 24px; } .action { display: inline; } }
+@media (--desktop) { .row { gap: 40px; } }
+
+/* Hover and press. The name slides a little and the action darkens. Pointers only. */
+.row { transition: scale 150ms var(--ease-soft); }
+.row:active { scale: .98; }
+@media (hover: hover) and (pointer: fine) {
+  .row > :first-child { transition: transform 500ms var(--spring); }
+  .action { transition: color 200ms var(--ease-soft); }
+  .row:hover > :first-child { transform: translateX(4px); }
+  .row:hover .action { color: var(--ink-soft); }
 }
-@media (--desktop) { .main { gap: 20px; } .label { flex-flow: row wrap; align-items: center; gap: 0 20px; } }
+@media (prefers-reduced-motion: reduce) { .row, .row > :first-child, .action { transition: none; } .row:active { scale: none; } .row:hover > :first-child { transform: none; } }

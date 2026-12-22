@@ -1,13 +1,31 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-const pages = ['/', '/work/freemarket', '/lab/xtal', '/about', '/contact'];
+/** Scrolls through the page, then waits for timed motion to finish. Scroll-linked motion follows the scroll, so it's never waited on. */
+async function settle(page: Page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
+      scrollTo(0, y);
+      await new Promise((done) => setTimeout(done, 60));
+    }
+    scrollTo(0, 0);
+  });
+  await page.waitForFunction(() => document.getAnimations().every((a) => !(a.timeline instanceof DocumentTimeline) || a.playState !== 'running'));
+}
+
+const pages = [
+  '/', '/work', '/lab', '/about', '/contact', '/lab/xtal', '/lab/resolver',
+  ...['freemarket', 'forever-giving', 'go-discover', 'aviva-score', 'xertilox-mobile-app', 'super-cashback-app', 'super-merchant-portal', 'homebook'].map((name) => `/work/${name}`),
+];
 
 for (const path of pages) {
   for (const width of [390, 768, 1440]) {
     test(`${path} meets WCAG 2.2 AA at ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
+      // Contrast is checked on the finished design: with motion off, nothing is caught halfway through a fade.
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(path);
+      await settle(page);
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
         .analyze();
@@ -60,15 +78,33 @@ test('a paused recording stays paused', async ({ page }) => {
   await expect(play).toBeVisible();
 });
 
+test('the Resolver mark plays once, and not at all with reduced motion on', async ({ page }) => {
+  const running = () => page.locator('a[href="/lab/resolver"] svg').first().evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/lab');
+  expect(await running()).toBe(0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.reload();
+  await expect.poll(running).toBeGreaterThan(0);
+  await expect.poll(running, { timeout: 10_000 }).toBe(0);
+});
+
 test('the ghost stands in for missing media', async ({ page }) => {
-  await page.route(/hero\.png|_next\/image/, (route) => route.abort());
+  await page.route(/about\/hero\.webp/, (route) => route.abort());
   await page.goto('/about');
   await expect(page.getByRole('img', { name: 'A grid of my travel and street photos' })).toHaveJSProperty('tagName', 'DIV');
 });
 
-for (const [from, to] of [['/freemarket', '/work/freemarket'], ['/xtal', '/lab/xtal'], ['/Contact', '/contact']]) {
+for (const [from, to] of [['/freemarket', '/work/freemarket'], ['/forevergiving', '/work/forever-giving'], ['/godiscover', '/work/go-discover'], ['/homebook', '/work/homebook'], ['/resolver', '/lab/resolver'], ['/xtal', '/lab/xtal'], ['/Contact', '/contact']]) {
   test(`old address ${from} goes to ${to}`, async ({ page }) => {
     await page.goto(from);
     expect(new URL(page.url()).pathname).toBe(to);
   });
 }
+
+test('only the real domain can be found in search', async ({ request }) => {
+  const preview = await request.get('/', { headers: { host: 'alexconnercouk.vercel.app' } });
+  const live = await request.get('/', { headers: { host: 'www.alexconner.co.uk' } });
+  expect(preview.headers()['x-robots-tag']).toBe('noindex');
+  expect(live.headers()['x-robots-tag']).toBeUndefined();
+});

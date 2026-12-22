@@ -10,4 +10,7 @@ playwright-report
 
 # Case study media lives in file storage, never in the repo. See README.
 /public/media
+
+# Copied from the Rive package before every build.
+/public/rive
 .vercel

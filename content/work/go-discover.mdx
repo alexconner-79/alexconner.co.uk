@@ -1,0 +1,227 @@
+export const metadata = {
+  title: 'Go Discover',
+  description: 'A generative AI analytics platform.',
+};
+
+<Article
+  title={metadata.title}
+  summary="A generative AI analytics platform."
+  intro="Ask plain-English questions of your organisational data, get grounded answers."
+  action={{ label: 'Try the prototype', href: 'https://nit-buzz-27400220.figma.site/' }}
+  hero={
+    <Animation
+      name="go-discover/1.riv"
+      label="Go Discover answering a question"
+      description="Someone asks Go Discover a question and the app works on an answer."
+      width={1280}
+      height={611}
+    />
+  }
+  facts={[
+    { label: 'Client', value: 'Go 360 (Xerox)' },
+    { label: 'My Role', value: 'Principal UX & Product Designer' },
+    { label: 'Contribution', value: 'Research\nUX Design\nUI Design\nDesign System\nPrototype' },
+    { label: 'Date', value: 'Q1 2025' },
+  ]}
+>
+
+<Section variant="story">
+
+<Heading as="h2">Background</Heading>
+
+Go Discover is an AI analytics platform built on Xerox's data pipelines, where users ask plain-English questions about organisational performance and get grounded answers.
+
+When I joined, the AI capability existed but the product didn't. Engineering had proven the data pipeline and LLM integration through early wireframes, but what they had wasn't something Xerox could put in front of paying customers. My role was that transformation: taking working technology and shaping it into a shippable product. That meant designing the user-facing experience from the ground up.
+
+The ask → answer → refine flow had to be front and centre. Key actions had to be unambiguous. The navigation had to align with user tasks, not system structure. The guided question interface, which has since been positioned as the platform's market differentiator, emerged from that work.
+
+<Heading as="h2">Approach</Heading>
+
+I began with a UX audit to surface the most important issues and set direction. Findings were prioritised from high to low with clear effort and impact notes, then played back to the client to agree the plan. I ran a focused competitor analysis of conversational tools such as ChatGPT, Claude and Gemini to benchmark the ask → answer → refine model, and adapted the strongest patterns to the Go Discover context.
+
+I then produced high-fidelity screens for all key journeys and linked them into a clickable prototype to validate flow and copy. Once the client was happy with the approach, I created the design system with tokenised variables ready for production handover in Next.js and Tailwind.
+
+<Heading as="h2">Outcome</Heading>
+
+- A clear chat-style experience that makes asking, understanding and iterating faster, with unambiguous actions and states.
+- Reduced cognitive load through consistent interaction design patterns, colour roles, simplified control sets and visible clear navigation.
+- Accessible foundations baked in (contrast, typography, motion/hover behaviour) and a reusable design system with principles that scale to other Go360 products.
+- The product shipped. Go Discover is now sold commercially through Go Inspire.
+
+</Section>
+
+<Section variant="story">
+
+<Media width={1280}>
+  <Animation
+    name="go-discover/2.riv"
+    label="Asking an open question"
+    description="Someone types a question about their customers. Go Discover asks what they mean by it, then offers related questions."
+    width={1280}
+    height={816}
+  />
+</Media>
+
+<Media width={1280}>
+  <Picture
+    name="go-discover/01.webp"
+    alt="Go Discover: a panel for building a guided question, with a list of options such as focus, breakdown and timeframe"
+    radius="var(--r-media)"
+    sizes="(min-width: 1360px) 1280px, 100vw"
+  />
+</Media>
+
+<Media width={1280}>
+  <Animation
+    name="go-discover/3.riv"
+    label="An answer as a table"
+    description="Go Discover answers with a table of figures for each region, month by month."
+    width={1280}
+    height={816}
+  />
+</Media>
+
+</Section>
+
+<Section variant="story">
+
+<Heading as="h2">Reflection</Heading>
+
+This project delivered measurable improvements: clearer hierarchy, consistent interaction patterns, accessible foundations, and a scalable design system that reduced cognitive load across the platform. The redesign made asking questions and iterating on answers significantly faster and less frustrating for users.
+
+The guided questions feature was a smart attempt to solve the "blank prompt" problem, offering users scaffolding to help them construct better queries. It recognises that people struggle with knowing what to ask and provides helpful structure to get them started.
+
+However, working deeply with Go Discover surfaced a more fundamental tension: **even with guided questions, the prompt-based interaction model itself may be the underlying constraint.**
+
+While guided questions help users construct better prompts, they still require users to:
+
+- Understand enough about their data to choose relevant guidance
+- Translate their fuzzy business goal into a specific query structure
+- Get the question "right" before seeing any value
+
+The core challenge remains: conversational AI platforms assume people arrive with articulable questions. In reality, most users have unclear goals, limited context about what's possible, and often don't know what they're looking for until they see it. During competitor analysis of GoDiscover, looking at ChatGPT, Claude, and Gemini, this pattern emerged repeatedly, even sophisticated platforms with prompt assistance can't entirely eliminate the cognitive burden of formulating the right question upfront.
+
+<Heading as="h2">The next evolution might involve:</Heading>
+
+- Interfaces that start with user context rather than queries
+- Systems that ask clarifying questions before demanding specificity
+- Task-based workflows that hide prompt construction entirely
+- Progressive disclosure that reveals capabilities through exploration
+
+This project succeeded in making Go Discover's existing model significantly more usable, and guided questions represent genuine progress toward reducing prompt friction. But the most valuable insight wasn't about visual hierarchy or interaction patterns, it was recognising that guided questions, while helpful, are still addressing symptoms rather than the root cause.
+
+The real design challenge isn't making better prompts or better prompt helpers. It's reimagining how people interact with AI systems when they don't yet know what they need to ask.
+
+</Section>
+
+<Section variant="story">
+
+## UX Audit
+
+A UX review of the platform was conducted using a heuristic evaluation. The framework used was ‘Heuristics for Modern Web Application Development’ devised by Andy Budd. It was used to identify any glaring problems in the interface.
+
+A number of issues were identified that could be addressed to simplify and improve the user experience. These findings gave a clear set of focus areas for the redesign to make the product easier, faster, and more enjoyable to use for all users.
+
+The key findings were:
+
+<Pills>
+
+- A general primitive UI design has been used, lacking visual hierarchy, clear layout and defined interaction patterns.
+- Some design elements (like colour and button placement) create confusion for users and don’t always follow common patterns people expect.
+- Information can feel cluttered or unclear in places, making it harder for users to read and quickly understand what’s on screen.
+- Some important navigation and product information is hidden, which may cause frustration or extra effort for new users.
+- Certain screens use technical language or formatting that slows down reading or makes information harder to process.
+- There were several accessibility concerns, where some users with visual impairments may find elements difficult to see or use.
+
+</Pills>
+
+Below are some more details of specific areas from the UX audit showing the issues found alongside the screenshots of the current version of the platform before the redesign was applied:
+
+</Section>
+
+<Split
+  image={{ name: 'go-discover/02.webp', alt: 'Contrast checker showing the original pink on dark blue failing every WCAG test, at 2.18 to 1' }}
+>
+
+<Subtitle as="h3" left>Accessibility</Subtitle>
+
+- Repeated colour contrast failures on interactive elements prevented AA or AAA compliance.
+- Focus states were inconsistent or missing on key controls.
+- Small touch targets and tight spacing reduced usability on trackpad and touch.
+- Keyboard navigation order did not always follow the visual layout.
+- Error and success states relied on colour alone, with limited iconography or text support.
+
+</Split>
+
+<Split
+  image={{ name: 'go-discover/03.webp', alt: 'The original Go Discover home screen, with headings and labels in capitals' }}
+>
+
+<Subtitle as="h3" left>Use of caps and long sentences</Subtitle>
+
+- Heavy use of all caps reduced word shape recognition and slowed scanning.
+- Long, technical sentences increased cognitive load and hid the primary action.
+- Screen readers can interpret all caps unpredictably, which harms assistive technology support.
+- Plain English alternatives improved comprehension without losing precision
+
+</Split>
+
+<Split
+  image={{ name: 'go-discover/04.webp', alt: 'The original navigation, hidden in a side panel opened from the profile menu' }}
+>
+
+<Subtitle as="h3" left>Navigation</Subtitle>
+
+- Primary navigation was placed away from core task areas, forcing unnecessary pointer travel.
+- Account management items were surfaced more clearly than product tasks, which diverted attention.
+- Labels mirrored internal structures rather than user goals.
+- Important routes were only available from a single entry point, limiting discoverability.
+
+</Split>
+
+<Split
+  image={{ name: 'go-discover/05.webp', alt: 'The original guided questions form, with a column of unlabelled dropdowns' }}
+>
+
+<Subtitle as="h3" left>Interaction patterns</Subtitle>
+
+Unusual interaction design is unclear on how to use and causes high cognitive load to user:
+
+- Similar-looking controls performed different actions, while different-looking controls performed the same action.
+- Users were asked to make multiple decisions before seeing any meaningful output.
+- Validation was late and feedback was subtle, leading to hidden errors.
+- Destructive actions were not clearly distinguished from neutral or secondary actions.
+- Progress was easy to lose due to unclear save behaviour and the placement of Clear actions near primary actions.
+
+</Split>
+
+<Section variant="story">
+
+## Design system
+
+The design system was created with tokenised variables and Tailwind alignment for seamless Next.js handover. The following screens outline the tokens, components and usage guidelines.
+
+</Section>
+
+<Panel tone="cool">
+
+<Media width={1184}>
+  <Picture
+    name="go-discover/06.webp"
+    alt="Go Discover design system: cards, progress, skeletons, buttons, badges, modals, alerts, accordions, navigation, avatars and data tables, each with usage notes"
+    radius="var(--r-media)"
+    sizes="(min-width: 1264px) 1184px, 100vw"
+  />
+</Media>
+
+</Panel>
+
+<Section variant="story">
+
+Go Discover ships as a usable, accessible enterprise AI product. But the lasting contribution from this project is the question it left open: how do you design AI products for users who don't yet know what to ask?
+
+That question continues to shape how I approach AI product work.
+
+</Section>
+
+</Article>
