@@ -1,0 +1,29 @@
+.message { margin: 32px 0 36px; color: var(--ink-soft); font-size: 25px; line-height: 1.8; font-weight: 400; letter-spacing: -0.4px; font-optical-sizing: auto; font-variation-settings: normal; }
+
+/* The hidden text and the field share one grid cell, so the field grows as you type and never past the column. */
+.field { --room: max(10px, 0.24em); position: relative; display: inline-grid; max-width: calc(100% - 0.5em); border-bottom: 2px solid var(--ink-soft); font-weight: 600; line-height: 1.3; vertical-align: baseline; }
+.size, .field input, .field select { grid-area: 1 / 1; min-width: 0; padding: 5px var(--room); }
+.size { overflow: hidden; visibility: hidden; white-space: pre; }
+.field input, .field select { width: 100%; margin: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; font-optical-sizing: inherit; font-variation-settings: inherit; letter-spacing: inherit; }
+.field input::placeholder { color: inherit; opacity: 1; }
+/* The outline sits inside the field's own space, clear of its words and the ones either side. */
+.field input:focus-visible { outline: none; }
+.field:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: -3px; }
+/* The list opens at the size of the select's own text, so the select is small and unseen, and the big words come from the copy. */
+.choice .size { padding-right: calc(var(--room) + 26px); visibility: visible; }
+.choice select { position: absolute; inset: 0; height: 100%; font-size: 16px; font-weight: 400; letter-spacing: normal; opacity: 0; cursor: pointer; }
+.choice svg { position: absolute; right: var(--room); top: 50%; translate: 0 -40%; pointer-events: none; }
+/* Keeps the full stop with the word before it. */
+.end { white-space: nowrap; }
+.end .field { margin-right: 0.1em; }
+
+.copy { display: inline-flex; align-items: center; justify-content: center; min-width: 158px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: var(--ink-soft); color: var(--page); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 200ms var(--ease-soft), scale 150ms var(--ease-soft); }
+.copy:active { scale: .98; }
+@media (hover: hover) and (pointer: fine) { .copy:hover { background: #000; } }
+
+.send { margin-top: 20px; }
+.send a { display: inline-block; padding: 11px 0; text-underline-offset: 4px; }
+
+@media (--tablet) { .message { margin: 44px 0; font-size: 36px; line-height: 1.7; } }
+@media (--desktop) { .message { margin: 56px 0; font-size: min(3.7vw, 54px); line-height: 1.6; } }
+@media (prefers-reduced-motion: reduce) { .copy { transition: none; } .copy:active { scale: none; } }
