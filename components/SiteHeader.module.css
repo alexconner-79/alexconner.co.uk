@@ -7,11 +7,6 @@
 @media (prefers-reduced-transparency: reduce) {
   .header::before { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-/* iPhones and iPads only. Safari shows the page above the header, behind its own bar, unless the header itself is a solid colour. */
-@supports (-webkit-touch-callout: none) {
-  .header { background: var(--page); }
-  .header::before { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; }
-}
 /* A full-width rule under the header, whatever the header's own width. */
 .header::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 1px; background: var(--rule); transform: translateX(-50%); pointer-events: none; }
 .logo { padding: 8px 10px; margin: -8px -10px; color: #000; }
@@ -33,6 +28,15 @@
 @media (min-height: 480px) {
   .header { position: sticky; top: 0; }
 }
+
+/* iPhones and iPads only. See BarCover.tsx. */
+.barCover { display: none; }
+@supports (-webkit-touch-callout: none) {
+  @media (min-height: 480px) {
+    .barCover { display: block; position: absolute; z-index: 1; left: 0; right: 0; top: -240px; height: 240px; background: var(--page); pointer-events: none; }
+  }
+}
+:global([data-lab='code']) .barCover { background: linear-gradient(to right, var(--page) calc(50% + var(--cut-x) - 1px), var(--acid) 0 calc(50% + var(--cut-x) + 1px), var(--ink) 0); }
 
 /* Reading progress on case studies and Lab pages: a 2px line under the header that fills as you read. */
 .progress { display: none; }
