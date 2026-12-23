@@ -1,5 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* There's no dark version yet, so this stops browsers from making up their own. */
+html { color-scheme: only light; -webkit-text-size-adjust: 100%; }
 /* Room for the fixed header, so links and keyboard focus never land underneath it. */
 @media (min-height: 480px) {
   html { scroll-padding-top: 97px; }
