@@ -49,6 +49,32 @@ export function Eleven({ mode, run, band, from, dial, onLeave, onGone }: ElevenP
     };
   }, []);
 
+  // Safari on iPhone shows the page behind its toolbar, where this can't reach.
+  // So the page is cut off at the edge of the stage, and the gap takes the stage's colour.
+  const surround = leaving ? null
+    : mode === 'falls-apart' ? (dark ? '#222' : '#fff')
+    : mode === 'gig' ? (dark ? '#08080a' : null)
+    : world && `color-mix(in srgb, ${cast.find(({ project }) => project.id === world.id)!.colour}, #000 35%)`;
+  useLayoutEffect(() => {
+    if (!surround) return;
+    const others = [...document.body.children].filter((el): el is HTMLElement => el instanceof HTMLElement && el !== cover.current);
+    const cut = () => {
+      const edge = cover.current!.getBoundingClientRect();
+      for (const el of others) {
+        const box = el.getBoundingClientRect();
+        el.style.clipPath = `inset(${Math.max(0, edge.top - box.top)}px 0 ${Math.max(0, box.bottom - edge.bottom)}px)`;
+      }
+    };
+    cut();
+    document.body.style.background = surround;
+    addEventListener('resize', cut);
+    return () => {
+      removeEventListener('resize', cut);
+      others.forEach((el) => { el.style.clipPath = ''; });
+      document.body.style.background = '';
+    };
+  }, [surround]);
+
   useEffect(() => {
     band.ready();
     less.current?.focus({ preventScroll: true });

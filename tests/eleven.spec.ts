@@ -65,6 +65,25 @@ test('the page is out of reach during 11, and comes back as it was', async ({ pa
   expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
 });
 
+test('the page never shows below the stage, as it would behind the toolbar on an iPhone', async ({ page }) => {
+  await startAt(page, 0);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/lab');
+  // Stands in for the toolbar.
+  await page.addStyleTag({ content: '[data-eleven] { bottom: 100px !important; }' });
+  await turnUp(page);
+  await page.waitForTimeout(1000);
+  const cut = () => page.locator('main').evaluate((el) => {
+    let part = el as HTMLElement;
+    while (part.parentElement !== document.body) part = part.parentElement!;
+    return [part.style.clipPath, document.body.style.background];
+  });
+  expect((await cut())[0]).toMatch(/^inset\(.*[1-9]\d*px\)$/);
+  expect((await cut())[1]).toBe('rgb(255, 255, 255)');
+  await turnDown(page);
+  expect(await cut()).toEqual(['', '']);
+});
+
 test('turning the dial straight to another lab goes there', async ({ page }) => {
   await startAt(page, 1);
   await page.setViewportSize({ width: 900, height: 600 });
