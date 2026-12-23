@@ -15,8 +15,8 @@ export class Band extends Synth {
   private heard: [due: number, step: number][] = [];
   private show: (step: number) => void = () => {};
 
-  override wake(bpm: number) {
-    super.wake(bpm);
+  override wake(bpm: number, opened?: AudioContext | null) {
+    super.wake(bpm, opened);
     if (!this.ctx || this.amp) return;
     const curve = Float32Array.from({ length: 1024 }, (_, i) => Math.tanh((i / 512 - 1) * 9));
     const amp = (this.amp = this.ctx.createWaveShaper());

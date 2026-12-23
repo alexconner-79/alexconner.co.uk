@@ -3,6 +3,17 @@ import type { ProjectId } from '@/content/lab';
 /** Notes are semitones above a low A. */
 const hz = (note: number) => 110 * 2 ** (note / 12);
 
+/** Call this straight from a tap, click or key press. iPhones won't start sound any later than that. */
+export function openAudio() {
+  if (typeof AudioContext === 'undefined') return null;
+  // Without this, an iPhone in silent mode mutes it.
+  const { audioSession } = navigator as Navigator & { audioSession?: { type: string } };
+  if (audioSession) audioSession.type = 'playback';
+  const ctx = new AudioContext();
+  void ctx.resume();
+  return ctx;
+}
+
 /** Makes the Lab's six sounds from scratch, so there are no audio files to load. */
 export class Synth {
   protected ctx: AudioContext | null = null;
@@ -11,14 +22,14 @@ export class Synth {
   private delay!: DelayNode;
   protected hiss!: AudioBuffer;
 
-  /** Browsers only allow sound after a click or key press, so call this from one. */
-  wake(bpm: number) {
+  /** Browsers only allow sound after a click or key press, so call this from one, or pass in audio that was opened by one. */
+  wake(bpm: number, opened?: AudioContext | null) {
     if (this.ctx) {
       void this.ctx.resume();
       return;
     }
-    if (typeof AudioContext === 'undefined') return;
-    const ctx = (this.ctx = new AudioContext());
+    const ctx = (this.ctx = opened ?? openAudio());
+    if (!ctx) return;
     const squash = ctx.createDynamicsCompressor();
     this.out = ctx.createGain();
     this.out.gain.value = 0.6;
@@ -38,7 +49,6 @@ export class Synth {
     this.hiss = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const data = this.hiss.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-    void ctx.resume();
   }
 
   get awake() {

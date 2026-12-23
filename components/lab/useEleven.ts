@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Band } from '@/lib/eleven/band';
 import { modes, played, upNext } from '@/lib/eleven/modes';
+import { openAudio } from '@/lib/synth';
 import type { ElevenProps } from './Eleven';
 
 /** Nothing for 11 is in the page's own download. This fetches the next one when someone reaches for the dial. */
@@ -31,12 +32,16 @@ export function useEleven() {
   }, []);
 
   const turnUp = useCallback(async () => {
+    // The sound has to start with the tap, not once the download is done.
+    const audio = band.current ? null : openAudio();
+    band.current?.wake(120);
     prepare();
-    const { Eleven, Band, run, index, mode } = await coming.current!;
-    if (!here.current) return;
+    const next = await coming.current!.catch(() => null);
+    if (!next || !here.current) return void audio?.close();
+    const { Eleven, Band, run, index, mode } = next;
     coming.current = null;
     band.current ??= new Band();
-    band.current.wake(120);
+    band.current.wake(120, audio);
     played(index);
     const { left, top } = document.querySelector('main [data-dial]')!.getBoundingClientRect();
     setLoud({ Eleven, run, mode, band: band.current, dial: { left, top } });

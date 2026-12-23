@@ -91,9 +91,15 @@ export function Eleven({ mode, run, band, from, dial, onLeave, onGone }: ElevenP
   });
   useEffect(() => {
     const listen = (event: KeyboardEvent) => keys.current(event);
+    // Turning the dial with a finger doesn't count as a tap, so on a phone the sound may have to wait for the next one.
+    const wake = () => { if (!band.awake) band.wake(120); };
     addEventListener('keydown', listen);
-    return () => removeEventListener('keydown', listen);
-  }, []);
+    addEventListener('pointerup', wake);
+    return () => {
+      removeEventListener('keydown', listen);
+      removeEventListener('pointerup', wake);
+    };
+  }, [band]);
 
   return createPortal(
     <div

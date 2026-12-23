@@ -122,6 +122,14 @@ test('the beat plays, and stops when you leave', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('the sound plays on an iPhone in silent mode', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } }));
+  await page.goto('/lab');
+  await page.getByRole('button', { name: 'Sound', exact: true }).click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  expect(await page.evaluate(() => (navigator as unknown as { audioSession: { type: string } }).audioSession.type)).toBe('playback');
+});
+
 test('nothing plays by itself with reduced motion on', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/lab');
