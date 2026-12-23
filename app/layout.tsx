@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { ViewTransition, type ReactNode } from 'react';
-import { BarCover } from '@/components/BarCover';
 import { ConsoleGhost } from '@/components/ConsoleGhost';
 import { Motion, landingScript } from '@/components/Motion';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -31,8 +30,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <a className="skip-link" href="#main">Skip to main content</a>
-        {/* Before the header, so the header is always on top. */}
-        <BarCover />
         <SiteHeader />
         <ViewTransition default="page">
           <div>{children}</div>

@@ -29,13 +29,16 @@
   .header { position: sticky; top: 0; }
 }
 
-/* iPhones and iPads only. See BarCover.tsx. */
+/* iPhones and iPads only. Safari shows the page behind its own bar, above our header, and won't draw anything fixed or sticky there.
+   Ordinary page content does show, so this strip sits just above the header and moves down a pixel for every pixel scrolled.
+   The browser ties it to the scroll itself, because a script is always a moment behind. */
 .barCover { display: none; }
-@supports (-webkit-touch-callout: none) {
+@supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
   @media (min-height: 480px) {
-    .barCover { display: block; position: absolute; z-index: 1; left: 0; right: 0; top: -240px; height: 240px; background: var(--page); pointer-events: none; }
+    .barCover { display: block; position: absolute; z-index: 1; left: 0; right: 0; top: -240px; height: 240px; background: var(--page); pointer-events: none; animation: keep-up linear both; animation-timeline: scroll(root block); animation-range: 0px 60000px; }
   }
 }
+@keyframes keep-up { from { transform: translateY(0); } to { transform: translateY(60000px); } }
 :global([data-lab='code']) .barCover { background: linear-gradient(to right, var(--page) calc(50% + var(--cut-x) - 1px), var(--acid) 0 calc(50% + var(--cut-x) + 1px), var(--ink) 0); }
 
 /* Reading progress on case studies and Lab pages: a 2px line under the header that fills as you read. */
