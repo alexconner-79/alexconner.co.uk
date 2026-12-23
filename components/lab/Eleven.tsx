@@ -138,7 +138,7 @@ export function Eleven({ mode, run, band, from, dial, onLeave, onGone }: ElevenP
       data-mode={mode}
       data-dark={dark || undefined}
       data-leaving={leaving || undefined}
-      style={{ '--dial-x': `${dial.left}px`, '--dial-y': `${dial.top}px` } as CSSProperties}
+      style={{ '--dial-x': `${dial.left}px`, '--dial-y': `${dial.top}px`, background: surround || undefined } as CSSProperties}
     >
       <div ref={stage} className={styles.stage} />
       {mode !== 'falls-apart' && <div className={styles.dial}><Dial at={at} onPick={turnDown} /></div>}

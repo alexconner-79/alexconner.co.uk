@@ -7,6 +7,11 @@
 @media (prefers-reduced-transparency: reduce) {
   .header::before { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+/* iPhones and iPads only. Safari shows the page above the header, behind its own bar, unless the header itself is a solid colour. */
+@supports (-webkit-touch-callout: none) {
+  .header { background: var(--page); }
+  .header::before { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 /* A full-width rule under the header, whatever the header's own width. */
 .header::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 1px; background: var(--rule); transform: translateX(-50%); pointer-events: none; }
 .logo { padding: 8px 10px; margin: -8px -10px; color: #000; }
