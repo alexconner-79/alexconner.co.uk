@@ -113,7 +113,7 @@ function Row({ project, opens }: { project: LabProject; opens: boolean }) {
                       return (
                         <span key={n} className={styles.letter} data-letter={letter} data-pinned={(pose?.pin && n === 3) || undefined}>
                           <span style={{ transform: pose?.letter?.(n) }}>{letter}</span>
-                          {pose?.pin && n === 3 && <span className={styles.pin} style={{ background: pose.pin.colour, transform: `scale(${pose.pin.scale})` }}>{pose.pin.text}</span>}
+                          {pose?.pin && n === 3 && <span className={styles.pin} data-bubble style={{ background: pose.pin.colour, transform: `scale(${pose.pin.scale})` }}>{pose.pin.text}</span>}
                         </span>
                       );
                     })}
@@ -129,7 +129,7 @@ function Row({ project, opens }: { project: LabProject; opens: boolean }) {
                 )}
               </span>
             </h2>
-            {pose?.note && <span className={styles.note} data-code={pose.note.code || undefined} style={{ background: pose.note.colour, transform: `scale(${pose.note.scale})` }} aria-hidden="true">{pose.note.text}</span>}
+            {pose?.note && <span className={styles.note} data-bubble data-code={pose.note.code || undefined} style={{ background: pose.note.colour, transform: `scale(${pose.note.scale})` }} aria-hidden="true">{pose.note.text}</span>}
           </div>{' '}
           <span className={styles.detail}>
             <span>{summary}</span> <span className={styles.action}>{action}</span>

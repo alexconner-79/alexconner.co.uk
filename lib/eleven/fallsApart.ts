@@ -41,7 +41,8 @@ const piece = (look: Look, width: number, height: number, home: Vector, rest: Pa
 /** Takes the page to bits: big type a letter at a time, small type by the word, and every picture. */
 function takeApart(): Piece[] {
   const pen = document.createElement('canvas').getContext('2d')!;
-  const skip = '[data-dial], .sr-only, .skip-link, script, style, pre, [aria-label="The code for this page"], [role="slider"]';
+  // Bubbles only make sense while a title is playing.
+  const skip = '[data-dial], [data-bubble], .sr-only, .skip-link, script, style, pre, [aria-label="The code for this page"], [role="slider"]';
   const pieces: Piece[] = [];
   const onPage = [...document.querySelectorAll('body > header, main, footer')].filter((el) => !el.closest('[data-eleven]'));
 
