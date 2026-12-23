@@ -1,0 +1,58 @@
+/* The page and its code are two layers with the same grid, so everything lines up across the cut. Text blocks have set heights for the same reason. */
+.stage { --gap: 20px; --about: 118px; --skill: 164px; position: relative; }
+.side { max-width: calc(var(--width-home) + 2 * var(--gutter)); margin: 0 auto; padding: 1px var(--gutter) 24px; }
+.cards, .skills { display: grid; column-gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.cards { row-gap: max(24px, var(--gap)); }
+.about { display: block; height: var(--about); padding-top: 20px; text-wrap: pretty; }
+.heading { height: 84px; padding-top: 28px; }
+.skill { display: block; height: var(--skill); padding-top: 24px; border-top: 1px solid var(--line); text-decoration: none; }
+
+/* The page */
+.card { position: relative; display: block; text-decoration: none; }
+.cover { position: relative; display: block; border-radius: var(--radius); overflow: hidden; }
+.cover > svg { width: 100%; aspect-ratio: 1240 / 870; }
+.about h2, .skill h3 { margin-bottom: 8px; width: fit-content; }
+.action { display: block; margin-top: 8px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+/* He hides behind the covers until haunted is true. */
+.ghost { position: absolute; right: 14%; top: 0; transform: translateY(6px); transition: transform 500ms var(--spring); }
+.stage[data-haunted] .ghost { transform: translateY(-44px); }
+
+/* The code */
+.code { position: absolute; inset: 0; z-index: 1; clip-path: inset(0 0 0 var(--cut)); background: var(--ink); color: #fff; font: 400 12px/1.75 var(--font-code); font-variation-settings: normal; }
+.code pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code .about { padding-top: 16px; }
+.code .skill { padding-top: 20px; border-top: 1px dashed #8a8a8a; }
+.code .next { display: none; color: #bdbdbd; }
+.code :is(button, [role='spinbutton']) { display: inline-block; min-height: 28px; margin: 0; padding: 0 3px; border: 0; border-bottom: 2px solid var(--acid); background: none; color: var(--acid); font: inherit; line-height: 1.4; cursor: pointer; }
+.code [role='spinbutton'] { cursor: ew-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+.code :is(button, [role='spinbutton']):focus-visible { outline-color: #fff; }
+.frame { position: relative; aspect-ratio: 1240 / 870; border: 1px dashed #8a8a8a; border-radius: var(--radius); overflow: hidden; }
+.frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame pre { position: absolute; left: 12px; bottom: 12px; padding: 10px 14px; background: var(--ink); }
+
+/* The line's handle. It follows down the page, and stays on screen at either end. */
+.rail { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.handle { position: sticky; top: 430px; display: grid; place-items: center; width: 56px; height: 56px; margin: 95px 0 0 clamp(0px, calc(var(--cut) - 28px), calc(100% - 56px)); padding: 0; border: 0; border-radius: 50%; background: var(--acid); color: var(--ink); cursor: ew-resize; touch-action: none; pointer-events: auto; }
+/* A white ring inside the dark one, so focus shows on both sides of the cut. */
+.handle:focus-visible { border-radius: 50%; box-shadow: 0 0 0 4px #fff; }
+
+@media (hover: hover) and (pointer: fine) { .code :is(button, [role='spinbutton']):hover { background: var(--acid); color: var(--ink); } }
+
+@media (--tablet) {
+  .stage { --gap: 40px; --about: 104px; --skill: 152px; }
+  .side { padding-bottom: 64px; }
+  .cards, .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards > :last-child { grid-column: span 2; }
+  .cards > :last-child :is(.cover > svg, .frame) { aspect-ratio: 1200 / 407; }
+  .cards > :last-child .frame pre { left: calc(50% + var(--gap) / 2 + 20px); }
+  .code .cards > :last-child .about { padding-left: calc(50% + var(--gap) / 2); }
+  .heading { height: 116px; padding-top: 56px; }
+  .code { font-size: 15px; }
+  .code .next { display: block; }
+  .frame pre { left: 20px; bottom: 20px; }
+  .stage[data-haunted] .ghost { transform: translateY(-52px); }
+  .handle { top: 460px; margin-top: 176px; }
+}
+/* Room for the longer code lines between the two sizes. */
+@media (--tablet) and (--below-desktop) { .stage { --about: 128px; } .code { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .ghost { transition: none; } }

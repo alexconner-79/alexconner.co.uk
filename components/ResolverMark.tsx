@@ -51,10 +51,10 @@ export function ResolverMark() {
       <rect width="1240" height="870" fill="url(#resolver-glow)" />
       <g fill="none" stroke="#F1EEE6" strokeWidth="1.5">
         {Array.from({ length: 31 }, (_, i) => (
-          <circle key={i} cx="620" cy="435" r={270 + 18 * i} strokeOpacity={(0.054 - 0.0011 * i).toFixed(3)} />
+          <circle key={i} cx="620" cy="435" r={378 + 18 * i} strokeOpacity={(0.054 - 0.0011 * i).toFixed(3)} />
         ))}
       </g>
-      <svg x="390" y="205" width="460" height="460" viewBox="0 0 220 220">
+      <svg x="270" y="85" width="700" height="700" viewBox="0 0 220 220">
         {rings.map(({ r, turn, dash }) => (
           <g key={r} transform={`rotate(${turn} 110 110)`}>
             <circle className={styles.ring} cx="110" cy="110" r={r} fill="none" strokeWidth="18" pathLength="100" strokeDasharray={dash} />

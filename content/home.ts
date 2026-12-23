@@ -8,5 +8,5 @@ export const work = featured.map((href) => projects.find((p) => p.href === href)
 /** Xtal and Resolver, then the skills, which show their names in place of a picture. */
 export const lab = [
   ...experiments,
-  { title: 'Skills to pay the bills', summary: 'A selection of design-related Claude skills', href: '/lab', names: skills.map((skill) => skill.title) },
+  { title: 'Skills to pay the bills', summary: 'A selection of design-related Claude skills.', href: '/lab', names: skills.map((skill) => skill.title) },
 ];

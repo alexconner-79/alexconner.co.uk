@@ -7,7 +7,7 @@
   /* One turn of the 8s loop, stopped at 92% on the finished mark. All movement is over in 4.8s, so it needs no pause button (WCAG 2.2.2). */
   .ring, .dot, .pulse {
     transform-origin: 110px 110px;
-    animation-duration: 8s;
+    animation-duration: var(--mark-loop, 8s);
     animation-timing-function: cubic-bezier(.6, 0, .2, 1);
     animation-iteration-count: .92;
     animation-fill-mode: both;
@@ -21,7 +21,7 @@
   .pulse { animation-name: pulse; }
   .mark[data-play] :is(.ring, .dot, .pulse) { animation-play-state: running; }
   /* Again: starts from the finished mark, so the rings unwind first instead of jumping. */
-  .mark[data-play='again'] :is(.ring, .dot, .pulse) { animation-delay: -7.36s; animation-iteration-count: 1.92; }
+  .mark[data-play='again'] :is(.ring, .dot, .pulse) { animation-delay: calc(var(--mark-loop, 8s) * -.92); animation-iteration-count: 1.92; }
 }
 
 @keyframes outer { 0%, 6% { transform: rotate(-90deg); stroke: #f1eee6; } 30%, 40% { transform: rotate(0deg); stroke: #f1eee6; } 43%, 92% { transform: rotate(0deg); stroke: #f26a1b; } 100% { transform: rotate(-90deg); stroke: #f1eee6; } }

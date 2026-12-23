@@ -1,0 +1,74 @@
+.eleven { position: fixed; inset: 0; z-index: 3; color: var(--ink); }
+.stage { position: absolute; inset: 0; touch-action: none; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eleven[data-mode='falls-apart'] .stage { cursor: grab; }
+.eleven[data-mode='trip'] .stage { cursor: crosshair; }
+.eleven[data-mode='gig'] .stage { cursor: pointer; }
+
+/* Sits exactly over the page's own dial, so it can glide off to a corner and back. Phones have the button instead. */
+.dial { position: absolute; left: 0; top: 0; transform-origin: 100% 0; transform: translate(var(--dial-x), var(--dial-y)); transition: transform 900ms var(--ease-soft) 300ms, color 400ms, opacity 400ms; }
+.dial > * { margin: 0; }
+.dial > * > button { animation: strain 90ms linear infinite alternate; }
+.eleven[data-dark] .dial { color: #fff; }
+.eleven[data-mode='gig'] .dial { transform: translate(calc(100vw - 100% - 24px), 20px) scale(.72); }
+.eleven[data-leaving] .dial { transform: translate(var(--dial-x), var(--dial-y)); transition-delay: 0ms; }
+.eleven[data-mode='gig'][data-leaving] .dial { transition-delay: 1100ms; }
+.eleven[data-leaving] .dial > * > button { animation: none; }
+@starting-style { .eleven[data-mode='gig'] .dial { transform: translate(var(--dial-x), var(--dial-y)); } }
+@keyframes strain { from { translate: -.7px .4px; } to { translate: .7px -.4px; } }
+
+/* Top left in every mode. */
+.controls { position: absolute; left: 16px; right: 16px; top: 16px; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; transition: opacity 300ms; animation: appear 300ms ease-out 200ms backwards; }
+.eleven[data-leaving] .controls { opacity: 0; }
+.controls > * { display: inline-flex; align-items: center; height: 48px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 8px; background: var(--page); color: var(--ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; pointer-events: auto; }
+.eleven[data-leaving] :is(.controls, .pedals) > * { pointer-events: none; }
+.controls .main { background: var(--ink); color: var(--page); }
+.eleven[data-dark] .controls .main { border-color: #fff; }
+@keyframes appear { from { opacity: 0; } }
+
+/* Two rings, so focus shows on anything. */
+.eleven :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; box-shadow: 0 0 0 2px #fff, 0 0 0 7px #fff; }
+
+.pedals { position: absolute; left: 16px; right: 16px; bottom: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; max-width: 940px; margin: 0 auto; }
+.pedal { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 84px; margin: 0; padding: 9px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--colour), #000 var(--off, 0%)); color: #fff; box-shadow: 0 8px 0 #000, 0 0 0 3px #000; font: inherit; font-size: 13px; line-height: 1.15; font-weight: 700; text-align: left; cursor: pointer; transition: translate 80ms, box-shadow 80ms, background 200ms; animation: rise 500ms var(--spring) calc(var(--i) * 60ms) backwards; }
+.pedal span { padding-right: 16px; }
+.pedal:not([aria-pressed='true']) { --off: 42%; }
+.pedal:is([data-id='xtal'], [data-id='plains']) { color: #111; }
+.pedal[data-id='xtal']:not([aria-pressed='true']) { --off: 20%; }
+.pedal[data-id='plains'] { background: #f2f2f2; }
+.pedal[data-id='plains']:not([aria-pressed='true']) { background: #a3a3a3; }
+.pedal:active { translate: 0 6px; box-shadow: 0 2px 0 #000, 0 0 0 3px #000; }
+.pedal::after { content: ''; position: absolute; right: 9px; top: 9px; width: 14px; height: 14px; border: 2px solid #0006; border-radius: 50%; background: #0009; }
+.pedal[aria-pressed='true']::after { background: #fff; box-shadow: 0 0 14px 4px #fff; }
+.pedal kbd { display: none; place-items: center; height: 46px; border-radius: 9px; background: #0000001f; font: inherit; font-size: 18px; }
+.eleven[data-leaving] .pedal { translate: 0 200px; opacity: 0; transition: translate 500ms cubic-bezier(.5, 0, .9, .4) calc(var(--i) * 60ms), opacity 200ms calc(300ms + var(--i) * 60ms); }
+@keyframes rise { from { translate: 0 200px; opacity: 0; } }
+
+@media (--below-tablet) { .dial { display: none; } }
+@media (--tablet) {
+  .controls { left: 24px; right: 24px; top: 24px; }
+  .controls > * { padding: 0 18px; }
+  /* They wrap before they reach the dial. */
+  .eleven[data-mode='trip'] .controls { right: calc(100% - var(--dial-x) + 16px); }
+  .eleven[data-mode='gig'] .controls { right: 260px; }
+  .pedals { left: 24px; right: 24px; bottom: 24px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pedal { height: 140px; }
+  .pedal kbd { display: grid; }
+}
+@media (--desktop) {
+  .pedals { gap: 12px; }
+  .pedal { height: 150px; padding: 12px; font-size: 15px; }
+  .pedal::after { right: 12px; top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial, .dial > * > button, .controls, .pedal { animation: none; transition: none; }
+}
+
+/* Asks first, if someone's device is set to reduce motion. */
+.ask { max-width: 420px; padding: 28px; border: 0; border-radius: 20px; background: var(--page); color: var(--ink); }
+.ask::backdrop { background: #0008; }
+.ask p { margin: 8px 0 20px; font-size: 18px; line-height: 1.4; }
+.ask form { display: flex; flex-wrap: wrap; gap: 8px; }
+.ask button { height: 48px; margin: 0; padding: 0 18px; border: 1px solid var(--ink); border-radius: 8px; background: var(--page); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.ask .main { background: var(--ink); color: var(--page); }

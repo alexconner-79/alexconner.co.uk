@@ -1,0 +1,69 @@
+.list { max-width: calc(var(--width-home) + 2 * var(--gutter)); margin: -18px auto 0; padding: 0 var(--gutter) 40px; list-style: none; }
+.row { position: relative; display: flex; align-items: flex-start; gap: 14px; margin-bottom: 8px; padding: 34px 0 14px; border-radius: 20px; text-decoration: none; transition: background-color 200ms; }
+
+/* Resolver's rings turn faster at this size. */
+.thumb { --mark-loop: 4.75s; position: relative; z-index: 1; flex: none; display: block; width: 76px; aspect-ratio: 1240 / 870; border-radius: 6px; overflow: hidden; }
+.thumb > * { transition: transform 500ms var(--ease-snap); }
+
+.text { flex: 1; min-width: 0; }
+.top { position: relative; }
+.name { position: relative; width: fit-content; margin-left: -0.04em; font-size: 28px; line-height: 1; font-weight: 700; letter-spacing: -0.032em; font-variation-settings: 'opsz' 40; }
+.name > span:last-child { position: relative; display: block; }
+/* The longer words it tries would push this onto one line and back, and the page would jump. */
+.name[data-id='ill'] { width: min-content; }
+.word { display: inline-block; margin-right: 0.2em; white-space: nowrap; transform-origin: 50% 100%; }
+.word:last-of-type { margin-right: 0; }
+.word:empty::before { content: '\200b'; }
+.word[data-wavy] { text-decoration: underline wavy #c93a20 0.045em; }
+.letter { position: relative; display: inline-block; }
+.letter > span:first-child { display: inline-block; transform-origin: 50% 84%; }
+.letter[data-pinned] { z-index: 1; }
+
+.detail { display: flex; justify-content: space-between; gap: 24px; margin-top: 12px; text-wrap: pretty; }
+.action { display: none; flex: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; transition: text-decoration-thickness 200ms; }
+
+/* The parts that appear while a name is playing. */
+.caret { display: inline-block; width: 0.045em; height: 0.8em; margin: 0 0 -0.08em 0.06em; background: #c93a20; }
+.pin { position: absolute; left: 88%; top: -6%; width: 20px; height: 20px; border-radius: 50% 50% 50% 10%; color: #fff; font-size: 11px; line-height: 20px; letter-spacing: 0; text-align: center; transform-origin: 0 100%; }
+.note { position: absolute; right: 0; bottom: calc(100% + 1px); padding: 7px 11px; border-radius: 14px 14px 14px 3px; background: var(--ink); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 500; white-space: nowrap; transform-origin: 0 100%; }
+.note[data-code] { font-family: var(--font-code); font-variation-settings: normal; }
+.box { position: absolute; inset: 0.06em -0.06em 0.08em -0.04em; border: 2px solid #2347d9; }
+.box i { position: absolute; width: 8px; height: 8px; border: 2px solid #2347d9; background: var(--page); }
+.box i:nth-child(odd) { left: -5px; }
+.box i:nth-child(even) { right: -5px; }
+.box i:nth-child(-n + 2) { top: -5px; }
+.box i:nth-child(n + 3) { bottom: -5px; }
+.guide { position: absolute; left: -100vw; right: -100vw; top: 0.355em; height: 1px; background: #2347d9; }
+.guide:nth-child(2) { top: 0.841em; }
+.guide:nth-child(3) { top: 1.355em; }
+.guide:nth-child(4) { top: 1.841em; }
+.game { position: absolute; left: 0; top: 0; }
+.game i { position: absolute; left: -4px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: #f4b23e; }
+.game svg { position: absolute; left: 0; top: 0; width: 18px; height: 18px; max-width: none; overflow: visible; }
+
+.row:active, .row:focus-visible { background: #f9f9f9; }
+.row:focus-visible { outline-offset: -3px; border-radius: 16px; }
+.row:focus-visible .action { text-decoration-thickness: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .row:hover { background: #f9f9f9; }
+  .row:hover .thumb > * { transform: scale(1.06); }
+  .row:hover .action { text-decoration-thickness: 3px; }
+}
+
+@media (--tablet) {
+  .list { margin-top: -32px; padding-bottom: 64px; }
+  .row { align-items: center; gap: 32px; margin: 0 -24px 12px; padding: 24px; }
+  .thumb { width: 176px; border-radius: 10px; }
+  .top { display: flex; align-items: center; gap: 24px; }
+  .name { flex: none; font-size: clamp(36px, 4.45vw, 64px); }
+  .name[data-id='ill'] { width: auto; }
+  .detail { margin-top: 14px; }
+  .detail > span:first-child { max-width: 640px; }
+  .action { display: inline; }
+  .note { position: relative; right: auto; bottom: 4px; flex: none; padding: 10px 16px; font-size: 16px; }
+  .pin { width: 28px; height: 28px; font-size: 15px; line-height: 28px; }
+  .guide:nth-child(n + 3) { display: none; }
+  .game i { left: -6px; width: 12px; height: 12px; }
+  .game svg { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .row, .thumb > *, .action { transition: none; } .row:hover .thumb > * { transform: none; } }

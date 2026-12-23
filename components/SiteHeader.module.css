@@ -35,3 +35,9 @@
   .progress { display: block; position: absolute; left: 50%; bottom: -1px; width: 100vw; height: 2px; background: var(--ink-soft); translate: -50% 0; transform-origin: left; scale: 0 1; animation: read linear both; animation-timeline: scroll(root block); pointer-events: none; }
 }
 @keyframes read { to { scale: 1 1; } }
+
+/* The Lab's code view covers the whole page, this included. --cut-x is where the code starts, measured from the centre. */
+:global([data-lab='code']) .header::before { background: linear-gradient(to right, var(--page) calc(50% + var(--cut-x) - 1px), var(--acid) 0 calc(50% + var(--cut-x) + 1px), var(--ink) 0); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:global([data-lab='code']) .header::after { background: linear-gradient(to right, var(--rule) calc(50% + var(--cut-x) - 1px), var(--acid) 0 calc(50% + var(--cut-x) + 1px), #444 0); }
+/* Dark on the white side, light on the dark side, even halfway through a letter. */
+:global([data-lab='code']) .header :is(.logo, .menu, .nav a) { color: #ddd; outline-color: #ddd; mix-blend-mode: difference; }
