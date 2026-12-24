@@ -50,7 +50,7 @@ export function SiteHeader() {
           {links.map(({ label, href }) => {
             const current = pathname === href ? 'page' : pathname.startsWith(`${href}/`) ? 'true' : undefined;
             return (
-              <Link key={label} href={href} aria-current={current} onClick={() => setOpen(false)}>
+              <Link key={label} href={href} data-label={label} aria-current={current} onClick={() => setOpen(false)}>
                 {label}
               </Link>
             );
