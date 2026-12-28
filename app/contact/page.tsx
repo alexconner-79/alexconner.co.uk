@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
 import { ContactMessage } from '@/components/ContactMessage';
 import { SiteFooter } from '@/components/SiteFooter';
+import { shareHome } from '@/lib/share';
 import styles from './page.module.css';
 
-export const metadata: Metadata = { title: 'Contact', description: 'Get in touch with Alex Conner by email.' };
+export const metadata = shareHome({ title: 'Contact', description: 'Get in touch with Alex Conner by email.' });
 
 export default function Contact() {
   return (

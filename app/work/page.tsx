@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
 import { SiteFooter } from '@/components/SiteFooter';
 import { WorkCard } from '@/components/WorkCard';
 import { projects } from '@/content/work';
+import { share } from '@/lib/share';
 import styles from '../page.module.css';
 
-export const metadata: Metadata = { title: 'Work', description: 'Case studies by Alex Conner, across payments, insurance, identity, charity and AI products.' };
+export const metadata = share('share/work.jpg', 'Work by Alex Conner: covers from four projects', { title: 'Work', description: 'Case studies by Alex Conner, across payments, insurance, identity, charity and AI products.' });
 
 export default function Work() {
   return (

@@ -23,7 +23,8 @@ You won't have the case study images and videos, so you'll see a ghost in their 
 1. Add its images and videos to `public/media/<name>/` and to `content/media.json`, with their sizes.
 2. Write `content/work/<name>.mdx`. Copy `freemarket.mdx` for the structure.
 3. Add `app/work/<name>/page.tsx`, and a redirect from the old address in `next.config.mjs`.
-4. Give every image alt text, and every recording a label and a description.
+4. Add it to the list in `scripts/share-images.mjs`, then run `npm run share` to make its picture for shared links.
+5. Give every image alt text, and every recording a label and a description.
 
 ## Media
 
@@ -31,6 +32,7 @@ Images and videos are kept in Vercel Blob, not in this repo. Many of them belong
 
 - `NEXT_PUBLIC_MEDIA_BASE` is the storage address. Leave it unset to use `public/media`, which Git ignores.
 - `npm run media:push` uploads `public/media` to the Blob store. Run `vercel env pull` first.
+- `npm run share` makes the pictures people see when they share a link. Upload them afterwards.
 - `npm run media:check` lists any files that can't be found.
 
 ## Checks

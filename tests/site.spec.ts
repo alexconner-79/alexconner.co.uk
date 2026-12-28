@@ -42,6 +42,51 @@ for (const path of pages) {
   });
 }
 
+for (const width of [390, 768, 1440]) {
+  test(`the 404 page meets WCAG 2.2 AA at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const response = await page.goto('/nothing-here');
+    expect(response!.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page doesn’t exist');
+    await expect(page.getByRole('main').getByRole('link')).toHaveText(['Home', 'Work', 'Lab']);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+      .analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+  });
+}
+
+test('the 404 page never scrolls sideways', async ({ page }) => {
+  for (const width of [320, 767, 768, 1023, 1024, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/nothing-here');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `at ${width}`).toBeLessThanOrEqual(0);
+  }
+});
+
+test('the ghost on the 404 page watches the cursor, unless motion is reduced', async ({ page }) => {
+  await page.goto('/nothing-here');
+  const pupil = page.locator('main [data-pupil]').first();
+  await page.mouse.move(5, 400);
+  const left = (await pupil.boundingBox())!.x;
+  await page.mouse.move(1200, 400);
+  expect((await pupil.boundingBox())!.x).toBeGreaterThan(left + 5);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const still = (await pupil.boundingBox())!.x;
+  await page.mouse.move(5, 400);
+  expect((await pupil.boundingBox())!.x).toBe(still);
+});
+
+test('every page has an icon, and a title, description and picture for shared links', async ({ request }) => {
+  for (const path of pages) {
+    const html = await (await request.get(path)).text();
+    for (const tag of ['og:title', 'og:description', 'og:image', 'og:image:alt', 'twitter:card']) expect(html, `${tag} on ${path}`).toMatch(new RegExp(`(property|name)="${tag}" content="[^"]+"`));
+    expect(html, path).toContain('rel="icon"');
+    expect(html, path).toContain('rel="apple-touch-icon"');
+  }
+});
+
 test('the phone menu works from the keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/');

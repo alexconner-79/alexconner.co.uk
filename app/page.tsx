@@ -3,7 +3,13 @@ import type { CSSProperties } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { WorkCard } from '@/components/WorkCard';
 import { lab, work } from '@/content/home';
+import { shareHome } from '@/lib/share';
 import styles from './page.module.css';
+
+export const metadata = shareHome({
+  title: 'Alex Conner, Principal Product Designer',
+  description: 'Principal Product Designer building AI-native products in code.',
+});
 
 function MoreLink({ href, children }: { href: string; children: string }) {
   return (

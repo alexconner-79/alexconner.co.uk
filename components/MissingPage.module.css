@@ -1,0 +1,8 @@
+.main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; text-align: center; }
+/* Sized so the three characters fill a phone, then stop growing. The height limit keeps the links on screen on short windows. */
+.number { display: flex; align-items: center; justify-content: center; gap: .05em; font-size: min(42vw, 470px, max(120px, 100svh - 430px)); line-height: .8; font-weight: 700; }
+.number svg { flex: none; height: .74em; overflow: visible; }
+.main p { max-width: 34em; margin: 14px auto 0; font-size: 18px; line-height: 1.5; text-wrap: balance; }
+.links { display: flex; justify-content: center; gap: 0 28px; margin: 12px 0 0; padding: 0; list-style: none; }
+.links a { display: block; padding: 11px 0; font-weight: 600; text-underline-offset: 4px; }
+@media (--desktop) { .main { gap: 56px; } }

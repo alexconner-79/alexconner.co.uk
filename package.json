@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "media:check": "node scripts/check-media.mjs",
+    "share": "node scripts/share-images.mjs",
     "media:push": "node --env-file=.env.local scripts/push-media.mjs",
     "test": "playwright test",
     "ghost": "node scripts/ghost.mjs",
