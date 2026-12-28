@@ -9,8 +9,8 @@ export default function Contact() {
   return (
     <div className={styles.page}>
       <main id="main" tabIndex={-1}>
-        <h1>Let’s talk</h1>
-        <p className={styles.intro}>Fill in what you like, then copy it into an email.</p>
+        {/* The sentence is the page's visible opening. The heading is for screen readers. */}
+        <h1 className="sr-only">Contact</h1>
         <ContactMessage />
       </main>
       <SiteFooter />
