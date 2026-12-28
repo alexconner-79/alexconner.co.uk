@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { WorkCard } from '@/components/WorkCard';
 import { lab, work } from '@/content/home';
+import { media } from '@/lib/media';
 import { shareHome } from '@/lib/share';
 import styles from './page.module.css';
 
@@ -10,6 +11,15 @@ export const metadata = shareHome({
   title: 'Alex Conner, Principal Product Designer',
   description: 'Principal Product Designer building AI-native products in code.',
 });
+
+/** Google chooses preview pictures itself, and tends to take the first one on the page. This tells it which one we want. */
+const forGoogle = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: 'https://www.alexconner.co.uk/',
+  name: metadata.title,
+  primaryImageOfPage: new URL(media('share/home.jpg').src, 'https://www.alexconner.co.uk').href,
+};
 
 function MoreLink({ href, children }: { href: string; children: string }) {
   return (
@@ -22,6 +32,7 @@ function MoreLink({ href, children }: { href: string; children: string }) {
 export default function Home() {
   return (
     <div className={styles.home}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(forGoogle) }} />
       <main id="main" tabIndex={-1}>
         <section className={`${styles.section} ${styles.intro}`}>
           <p className="intro hero-greeting">Hi, I’m Alex Conner</p>

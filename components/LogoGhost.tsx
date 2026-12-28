@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { boo } from '@/lib/boo';
 import { haunt } from '@/lib/haunt';
 import { ghost } from './Ghost';
 import styles from './LogoGhost.module.css';
@@ -13,6 +14,7 @@ export function LogoGhost() {
   const svg = useRef<SVGSVGElement>(null);
 
   useEffect(() => (svg.current ? haunt(svg.current) : undefined), []);
+  useEffect(() => (svg.current ? boo(svg.current) : undefined), []);
 
   return (
     <svg ref={svg} className={styles.ghost} width="25" viewBox="0 0 25 28.3333" fill="currentColor" aria-hidden="true">

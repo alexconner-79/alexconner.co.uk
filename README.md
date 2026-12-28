@@ -38,4 +38,9 @@ Images and videos are kept in Vercel Blob, not in this repo. Many of them belong
 ## Checks
 
 - `npm run typecheck`
+- `npm run slop`: fails on em dashes, eyebrow text, serifs and beige. Runs before every build.
 - `npm test`: accessibility (WCAG 2.2 AA) at three sizes, layout from 320 to 1920, keyboard use, video controls and old addresses. The first time, run `npx playwright install chromium`.
+
+## Reusing this
+
+You're welcome to read the code and learn from it, but there's no licence, so please don't copy or republish it. That goes for the case studies, the pictures and the ghost too. The exception is DM Sans, which has its own open licence in `fonts/OFL.txt`.

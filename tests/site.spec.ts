@@ -87,6 +87,12 @@ test('every page has an icon, and a title, description and picture for shared li
   }
 });
 
+test('the homepage tells Google which picture to preview', async ({ page }) => {
+  await page.goto('/');
+  const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(data.primaryImageOfPage).toBe(await page.locator('meta[property="og:image"]').getAttribute('content'));
+});
+
 test('the phone menu works from the keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/');

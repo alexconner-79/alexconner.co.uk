@@ -1,4 +1,8 @@
 .ghost { overflow: visible; }
+/* Lights out: he glows until the page reloads. See lib/boo.ts. */
+.ghost path { transition: fill 300ms; }
+.ghost[data-boo] path:first-child { fill: var(--acid); }
+.ghost[data-boo] path:last-child { fill: var(--ink); }
 
 /* Keep him out of sight until the script is ready, so he doesn't appear, vanish and float in.
    If the script is slow or never arrives, he turns up on his own after three seconds. */

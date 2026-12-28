@@ -113,6 +113,25 @@ test.describe('without JavaScript', () => {
   });
 });
 
+test('typing boo makes him glow until the page reloads', async ({ page }) => {
+  const ghost = page.getByRole('link', { name: 'Alex Conner, home' }).locator('svg');
+  await page.goto('/contact');
+  await page.getByRole('textbox', { name: 'Your name' }).pressSequentially('boo');
+  await expect(ghost).not.toHaveAttribute('data-boo');
+
+  await page.getByRole('heading', { level: 1 }).click();
+  await page.keyboard.type('bob');
+  await expect(ghost).not.toHaveAttribute('data-boo');
+  await page.keyboard.type('oo');
+  await expect(ghost).toHaveAttribute('data-boo');
+
+  await page.getByRole('link', { name: 'Work', exact: true }).first().click();
+  await page.waitForURL('**/work');
+  await expect(ghost).toHaveAttribute('data-boo');
+  await page.reload();
+  await expect(ghost).not.toHaveAttribute('data-boo');
+});
+
 test('the stand-in ghost is skipped by screen readers when the image is decorative', async ({ page }) => {
   await page.route(/_next\/image/, (route) => route.abort());
   await page.goto('/work');
