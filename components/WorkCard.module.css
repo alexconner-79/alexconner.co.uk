@@ -3,10 +3,6 @@
 .cover .screen { width: 84%; border-radius: var(--r-screen); box-shadow: var(--shadow-screen); }
 .cover[data-full] { aspect-ratio: auto; background: none; }
 .full { border-radius: var(--r-media); }
-/* A list of names instead of a picture, in the same shape as the covers beside it. */
-.cover[data-names] { place-content: center start; place-items: start; aspect-ratio: 1240 / 870; padding: 28px; background: var(--media); color: var(--ink-soft); font-size: 18px; line-height: 28px; font-weight: 500; }
-@media (--tablet) { .cover[data-names] { padding: 16px; font-size: 14px; line-height: 22px; } }
-@media (--desktop) { .cover[data-names] { padding: 28px; font-size: 18px; line-height: 28px; } }
 .text { display: flex; flex-direction: column; gap: 4px; }
 @media (--tablet) { .card { gap: 16px; } .text { gap: 6px; } .cover .screen { width: 80%; } }
 @media (--desktop) { .card { gap: 20px; } .text { gap: 12px; } .cover .screen { width: 78.7%; } }

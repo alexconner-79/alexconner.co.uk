@@ -1,12 +1,12 @@
 import { experiments, skills } from './lab';
-import { projects } from './work';
+import { projects, type Project } from './work';
 
 // The four case studies on the homepage, in order. Keep it an even number: the cards sit in two columns.
 const featured = ['/work/freemarket', '/work/forever-giving', '/work/go-discover', '/work/aviva-score'];
 export const work = featured.map((href) => projects.find((p) => p.href === href)!);
 
-/** Xtal and Resolver, then the skills, which show their names in place of a picture. */
-export const lab = [
-  ...experiments,
-  { title: 'Skills to pay the bills', summary: 'A selection of design-related Claude skills.', href: '/lab', names: skills.map((skill) => skill.title) },
-];
+const { title, summary, href } = skills.find((skill) => skill.title === 'Check Your Head')!;
+const checkYourHead: Project = { title, summary, href, image: 'home/check-your-head-cover.webp', alt: '', full: true };
+
+/** Xtal and Resolver, then one of the skills. */
+export const lab = [...experiments, checkYourHead];
