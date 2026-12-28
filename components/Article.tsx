@@ -11,7 +11,7 @@ type ArticleProps = {
   summary?: string;
   /** A second line under the summary. */
   intro?: string;
-  /** A button under the title, such as a prototype or demo. */
+  /** A button under the title, such as a prototype or demo. Opens in a new tab, so people keep their place in the story. */
   action?: { label: string; href: string };
   hero: { name: MediaName; alt: string } | ReactNode;
   facts?: { label: string; value: string }[];
@@ -34,7 +34,7 @@ export function Article({ title, summary, intro, action, hero, facts, lab, child
             <h1 className="display-2">{title}</h1>
             {summary && <p className="body-bold">{summary}</p>}
             {intro && <p style={{ margin: 0 }}>{intro}</p>}
-            {action && <a className={styles.action} href={action.href}>{action.label}</a>}
+            {action && <a className={styles.action} href={action.href} target="_blank" rel="noopener">{action.label}</a>}
           </div>
           <HeroTransition>{isPicture(hero) ? <Picture {...hero} priority radius="var(--r-media)" /> : hero}</HeroTransition>
           {facts && (
