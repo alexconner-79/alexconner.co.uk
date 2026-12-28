@@ -156,6 +156,13 @@ for (const [from, to] of [['/freemarket', '/work/freemarket'], ['/forevergiving'
   });
 }
 
+test('the sitemap lists every page, and robots.txt points to it', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const listed = [...sitemap.matchAll(/<loc>https:\/\/www\.alexconner\.co\.uk([^<]*)<\/loc>/g)].map(([, path]) => path || '/');
+  expect(listed.sort()).toEqual([...pages].sort());
+  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://www.alexconner.co.uk/sitemap.xml');
+});
+
 test('only the real domain can be found in search', async ({ request }) => {
   const preview = await request.get('/', { headers: { host: 'alexconnercouk.vercel.app' } });
   const live = await request.get('/', { headers: { host: 'www.alexconner.co.uk' } });

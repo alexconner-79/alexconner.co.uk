@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { ViewTransition, type ReactNode } from 'react';
@@ -36,6 +37,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </ViewTransition>
         <ConsoleGhost />
         <Motion />
+        {/* Counts visits, without cookies. Only on Vercel, so running the site locally isn't counted. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
