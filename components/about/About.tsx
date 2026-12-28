@@ -56,7 +56,8 @@ export function About({ footer }: { footer: ReactNode }) {
   return (
     <div className={styles.page}>
       <main id="main" tabIndex={-1}>
-        <h1 id="how-long" className="display-2">How long have you got?</h1>
+        <h1 className="display-2">About</h1>
+        <p id="how-long" className={styles.line}>How long have you got?</p>
 
         <div className={styles.slider} style={{ '--at': stop / end } as CSSProperties}>
           <div className={styles.marks} aria-hidden="true">

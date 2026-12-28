@@ -9,8 +9,7 @@ export default function Contact() {
   return (
     <div className={styles.page}>
       <main id="main" tabIndex={-1}>
-        {/* The sentence is the page's visible opening. The heading is for screen readers. */}
-        <h1 className="sr-only">Contact</h1>
+        <h1 className="display-2">Contact</h1>
         <ContactMessage />
       </main>
       <SiteFooter />

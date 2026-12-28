@@ -1,11 +1,11 @@
 /* At least as tall as the screen, so the footer stays at the bottom when there's only one line to read. Its own layer, so the slider and photos never cover the header. */
 .page { isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: var(--section); min-height: calc(100svh - 81px); max-width: calc(var(--width-page) + 2 * var(--gutter)); margin: 0 auto; padding: 24px var(--gutter) 28px; }
 
-/* Slightly narrower letters, so the question fits on one line on most phones. */
-@media (--below-tablet) { .page h1 { font-optical-sizing: auto; font-variation-settings: normal; } }
+/* The line under the title. Matches the ones on the Work and Lab pages. */
+.line { margin-top: 4px; font-size: 16px; line-height: 1.45; }
 
 /* The real slider is there but unseen, for keyboards, touch and screen readers. Its thumb is the same size as the drawn handle, so they always line up. */
-.slider { --handle: 138px; position: relative; height: 56px; margin-top: 16px; }
+.slider { --handle: 138px; position: relative; height: 56px; margin-top: 20px; }
 .slider input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
 .slider input:active { cursor: grabbing; }
 .slider input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--handle); height: 56px; }
@@ -32,7 +32,8 @@
 
 @media (--tablet) {
   .page { padding-block: 24px 40px; }
-  .slider { --handle: 190px; height: 64px; margin-top: 20px; }
+  .line { font-size: 20px; }
+  .slider { --handle: 190px; height: 64px; margin-top: 28px; }
   .slider input::-webkit-slider-thumb { height: 64px; }
   .slider input::-moz-range-thumb { height: 64px; }
   .handle { font-size: 22px; }
@@ -45,7 +46,7 @@
 }
 @media (--desktop) {
   .page { padding-top: 40px; }
-  .slider { margin-top: 28px; }
+  .slider { margin-top: 36px; }
   .sentence { margin: 64px 0 72px; }
   .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 40px; margin-bottom: 72px; }
 }

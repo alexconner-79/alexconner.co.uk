@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const slider = (page: Page) => page.getByRole('slider', { name: 'How long have you got?' });
-const sentence = (page: Page) => page.locator('main p').first();
+const sentence = (page: Page) => page.locator('main p:has([data-word])');
 const photos = (page: Page) => page.getByRole('img', { name: /^Some of my photos/ }).locator('span');
 
 test('the slider goes from one line to everything, and back', async ({ page }) => {

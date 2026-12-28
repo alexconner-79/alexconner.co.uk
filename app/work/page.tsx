@@ -11,7 +11,10 @@ export default function Work() {
     <div className={styles.home}>
       <main id="main" tabIndex={-1}>
         <section className={`${styles.section} ${styles.landing}`}>
-          <h1 className="display-2">Work</h1>
+          <div>
+            <h1 className="display-2">Work</h1>
+            <p className={styles.line}>Apps, portals and platforms I’ve designed for clients.</p>
+          </div>
           <div className={styles.cards}>
             {projects.map((project, i) => <WorkCard key={project.href} {...project} heading="h2" priority={i < 2} />)}
           </div>

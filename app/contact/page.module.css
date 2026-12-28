@@ -1,2 +1,4 @@
-.page { display: flex; flex-direction: column; justify-content: space-between; gap: var(--section); min-height: calc(100svh - 81px); max-width: calc(var(--width-page) + 2 * var(--gutter)); margin: 0 auto; padding: 40px var(--gutter); }
-@media (--desktop) { .page { padding-top: 80px; } }
+.page { display: flex; flex-direction: column; justify-content: space-between; gap: var(--section); min-height: calc(100svh - 81px); max-width: calc(var(--width-page) + 2 * var(--gutter)); margin: 0 auto; padding: 24px var(--gutter) 40px; }
+.page h1 { margin-bottom: 8px; color: var(--ink-soft); }
+@media (--tablet) { .page h1 { margin-bottom: 16px; } }
+@media (--desktop) { .page { padding-top: 40px; } .page h1 { margin-bottom: 28px; } }
