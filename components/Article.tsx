@@ -1,5 +1,6 @@
 import { isValidElement, type CSSProperties, type ReactNode } from 'react';
 import type { MediaName } from '@/lib/media';
+import { BackLink } from './BackLink';
 import { HeroTransition } from './HeroTransition';
 import styles from './Article.module.css';
 import { Picture } from './Picture';
@@ -28,6 +29,7 @@ export function Article({ title, summary, intro, action, hero, facts, lab, child
     <div className={styles.page}>
       <main id="main" className={styles.main} tabIndex={-1}>
         <section className={styles.hero} style={facts ? undefined : { border: 0, padding: 0 }}>
+          <BackLink />
           <div className={`${styles.title} ${lab ? styles.wideTitle : ''}`}>
             <h1 className="display-2">{title}</h1>
             {summary && <p className="body-bold">{summary}</p>}
@@ -47,6 +49,7 @@ export function Article({ title, summary, intro, action, hero, facts, lab, child
           )}
         </section>
         {children}
+        <BackLink end lab={lab} />
       </main>
       <SiteFooter />
     </div>

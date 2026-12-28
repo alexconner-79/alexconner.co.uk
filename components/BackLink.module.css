@@ -1,0 +1,8 @@
+/* The link is 44px high for touch. The negative margins stop that adding to the space around it. */
+.top, .end { display: flex; margin-block: -10px; }
+.end { width: 100%; max-width: var(--width-text); margin-inline: auto; }
+.end[data-lab] { max-width: var(--width-text-lab); }
+.link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-size: 16px; line-height: 24px; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .label { text-decoration: underline; text-underline-offset: 4px; }
+}
