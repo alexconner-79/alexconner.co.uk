@@ -34,7 +34,7 @@ export function Article({ title, summary, intro, action, hero, facts, lab, child
             <h1 className="display-2">{title}</h1>
             {summary && <p className="body-bold">{summary}</p>}
             {intro && <p style={{ margin: 0 }}>{intro}</p>}
-            {action && <a className={styles.action} href={action.href} target="_blank" rel="noopener">{action.label}</a>}
+            {action && <a className={styles.action} href={action.href} target="_blank" rel="noopener">{action.label}<span className="sr-only"> (opens in a new tab)</span></a>}
           </div>
           <HeroTransition>{isPicture(hero) ? <Picture {...hero} priority radius="var(--r-media)" /> : hero}</HeroTransition>
           {facts && (

@@ -56,6 +56,13 @@ test('the phone menu works from the keyboard', async ({ page }) => {
   await expect(menu).toBeFocused();
 });
 
+test('demos open in a new tab, and screen readers are told', async ({ page }) => {
+  for (const [path, label] of [['/lab/resolver', 'Try the demo'], ['/work/go-discover', 'Try the prototype']]) {
+    await page.goto(path);
+    await expect(page.getByRole('link', { name: `${label} (opens in a new tab)`, exact: true })).toHaveAttribute('target', '_blank');
+  }
+});
+
 test('recordings stay still with reduced motion on, until asked', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/work/freemarket');
