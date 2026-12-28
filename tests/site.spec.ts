@@ -90,9 +90,11 @@ test('the Resolver mark plays once, and not at all with reduced motion on', asyn
 });
 
 test('the ghost stands in for missing media', async ({ page }) => {
-  await page.route(/about\/hero\.webp/, (route) => route.abort());
-  await page.goto('/about');
-  await expect(page.getByRole('img', { name: 'A grid of my travel and street photos' })).toHaveJSProperty('tagName', 'DIV');
+  await page.route(/freemarket\/collage\.webp/, (route) => route.abort());
+  await page.goto('/work/freemarket');
+  const collage = page.getByRole('img', { name: /^Freemarket logo and brand pattern/ });
+  await collage.scrollIntoViewIfNeeded();
+  await expect(collage).toHaveJSProperty('tagName', 'DIV');
 });
 
 for (const [from, to] of [['/freemarket', '/work/freemarket'], ['/forevergiving', '/work/forever-giving'], ['/godiscover', '/work/go-discover'], ['/homebook', '/work/homebook'], ['/resolver', '/lab/resolver'], ['/xtal', '/lab/xtal'], ['/Contact', '/contact']]) {

@@ -1,0 +1,70 @@
+/* At least as tall as the screen, so the footer stays at the bottom when there's only one line to read. Its own layer, so the slider and photos never cover the header. */
+.page { isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: var(--section); min-height: calc(100svh - 81px); max-width: calc(var(--width-page) + 2 * var(--gutter)); margin: 0 auto; padding: 24px var(--gutter) 28px; }
+
+/* Slightly narrower letters, so the question fits on one line on most phones. */
+@media (--below-tablet) { .page h1 { font-optical-sizing: auto; font-variation-settings: normal; } }
+
+/* The real slider is there but unseen, for keyboards, touch and screen readers. Its thumb is the same size as the drawn handle, so they always line up. */
+.slider { --handle: 138px; position: relative; height: 56px; margin-top: 16px; }
+.slider input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
+.slider input:active { cursor: grabbing; }
+.slider input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--handle); height: 56px; }
+.slider input::-moz-range-thumb { width: var(--handle); height: 56px; border: 0; }
+.handle { position: absolute; top: 4px; bottom: 4px; left: calc(var(--at) * (100% - var(--handle))); z-index: 1; display: grid; place-items: center; width: var(--handle); border-radius: 28px; background: var(--ink); color: var(--page); font-size: 17px; font-weight: 600; box-shadow: 0 0 0 6px var(--page); transition: left 300ms cubic-bezier(.3, 1.1, .45, 1); }
+.slider input:focus-visible ~ .handle { outline: 3px solid var(--ink); outline-offset: 4px; }
+.marks { position: absolute; inset: 0 2px; }
+.marks i { position: absolute; left: calc(var(--at) * 100%); top: 50%; display: none; width: 1.5px; height: calc(8px + var(--at) * 16px); border-radius: 2px; background: var(--ink); translate: -50% -50%; }
+/* Phones only have room for the stops. */
+.marks i[data-stop] { display: block; width: 3px; height: calc(16px + var(--at) * 24px); }
+
+/* The longer the sentence, the smaller it gets, with a little more air between lines and letters. */
+.sentence { --long: clamp(0, (9.4 - var(--wide)) / 6.65, 1); margin: 32px 0 44px; color: var(--ink-soft); font-size: calc(var(--phone) * 1px); line-height: calc(1.03 + var(--long) * .32); font-weight: 600; letter-spacing: calc(-.038em + var(--long) * .023em); font-optical-sizing: auto; font-variation-settings: normal; text-wrap: pretty; }
+.sentence span { display: inline-block; white-space: pre; transform-origin: 0 0; }
+
+.skills { display: grid; gap: 28px; margin-bottom: 56px; }
+.skills[hidden] { display: none; }
+.skills h2 { margin-bottom: 10px; font-size: 20px; line-height: 26px; font-weight: 700; }
+.skills ul { padding-left: 22px; }
+.skills li { padding: 4px 0; text-wrap: pretty; }
+
+.photos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.photos span { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 4px; background-color: var(--media); color: #b5b5b5; }
+
+@media (--tablet) {
+  .page { padding-block: 24px 40px; }
+  .slider { --handle: 190px; height: 64px; margin-top: 20px; }
+  .slider input::-webkit-slider-thumb { height: 64px; }
+  .slider input::-moz-range-thumb { height: 64px; }
+  .handle { font-size: 22px; }
+  .marks i { display: block; }
+  /* Room for the longest version, so the photos hold still while the slider moves. The last stop has the skills underneath, so it doesn't need it. */
+  .sentence { min-height: min(28vw, 400px); margin: 48px 0 56px; font-size: min(var(--wide) * 1vw, var(--wide) * 14px); }
+  .sentence[data-last] { min-height: 0; }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-bottom: 64px; }
+  .photos { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+}
+@media (--desktop) {
+  .page { padding-top: 40px; }
+  .slider { margin-top: 28px; }
+  .sentence { margin: 64px 0 72px; }
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 40px; margin-bottom: 72px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skills section { animation: appear 420ms 300ms ease-out backwards; }
+  .photos [data-new] { animation: appear 300ms calc(var(--i) * 25ms) ease-out backwards; }
+}
+@keyframes appear { from { opacity: 0; } }
+
+/* A photo pops up when you point at it, and stays on top until it's back in its place. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .photos span { transition: scale 300ms cubic-bezier(.2, .9, .3, 1), z-index 0s 300ms; }
+  .photos span:hover { z-index: 1; scale: 1.5; transition-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) { .handle { transition: none; } }
+
+/* Without scripts the slider can't move, so everything that isn't in the sentence is simply shown. */
+@media (scripting: none) {
+  .slider { display: none; }
+  .skills[hidden] { display: grid; }
+}
