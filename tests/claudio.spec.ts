@@ -57,3 +57,31 @@ test('phones get buttons', async ({ browser }) => {
   await expect(page.frameLocator('iframe').getByRole('button', { name: 'Jump' })).toBeVisible();
   await context.close();
 });
+
+test('the game shows when it has keyboard focus, and tells screen readers what is happening', async ({ page }) => {
+  await page.goto('/claudio/game.html');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('canvas')).toBeFocused();
+  expect(await page.locator('canvas').evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
+  const status = page.getByRole('status');
+  await expect(status).toContainText('Press Enter to play');
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('Playing');
+  await page.keyboard.press('p');
+  await expect(status).toContainText('Paused');
+  await page.keyboard.press('q');
+  await expect(status).toContainText('Press Enter to play');
+});
+
+for (const { id, name } of themes) {
+  test(`${name} has enough contrast`, async ({ page }) => {
+    await page.goto(`/claudio/game.html?theme=${id}`);
+    // The game's own functions, so this checks the colours it really draws.
+    const low = await page.evaluate(`[above, under].flatMap((p) => [
+      ...['text', 'note'].filter((k) => contrast(p[k], p.sky) < 4.5),
+      ...['block', 'coin', 'foe', 'claudio'].filter((k) => contrast(p[k], p.sky) < 3),
+      ...(contrast(p.text, p.ground) < 4.5 ? ['ground'] : []),
+    ])`);
+    expect(low).toEqual([]);
+  });
+}
