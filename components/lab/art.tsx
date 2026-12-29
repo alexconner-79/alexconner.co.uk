@@ -1,4 +1,4 @@
-import { ViewTransition } from 'react';
+import { ViewTransition, type ReactNode } from 'react';
 import { Picture } from '@/components/Picture';
 import { ResolverMark } from '@/components/ResolverMark';
 import type { LabProject, ProjectId } from '@/content/lab';
@@ -45,20 +45,20 @@ const pictures = {
   plains: 'home/high-plains-drifter-cover.webp',
 } satisfies Partial<Record<ProjectId, MediaName>>;
 
-/** A project's cover. Xtal and Resolver have their own pages, and their covers grow into the heroes there. */
+/** A project's cover. Xtal, Resolver and Super Claudio Brothers have their own pages, and their covers grow into the heroes there. */
 export function Cover({ project: { id, href }, sizes }: { project: LabProject; sizes: string }) {
-  if (id === 'claudio') {
-    return (
-      <svg viewBox="0 0 1240 870" style={{ width: '100%', background: '#1b1838' }} shapeRendering="crispEdges" aria-hidden="true">
-        {scene.map(([x, y, width, height, fill], i) => <rect key={i} {...{ x, y, width, height, fill }} />)}
-      </svg>
-    );
-  }
-  const cover = id === 'resolver' ? <ResolverMark /> : <Picture name={pictures[id]} alt="" sizes={sizes} priority={id === 'xtal'} />;
-  if (id !== 'xtal' && id !== 'resolver') return cover;
-  return (
+  const grows = (cover: ReactNode) => (
     <ViewTransition name={`cover${href.replace(/\//g, '-')}`} share="morph" default="none">
       <div>{cover}</div>
     </ViewTransition>
   );
+  if (id === 'claudio') {
+    return grows(
+      <svg viewBox="0 0 1240 870" style={{ width: '100%', background: '#1b1838' }} shapeRendering="crispEdges" aria-hidden="true">
+        {scene.map(([x, y, width, height, fill], i) => <rect key={i} {...{ x, y, width, height, fill }} />)}
+      </svg>,
+    );
+  }
+  const cover = id === 'resolver' ? <ResolverMark /> : <Picture name={pictures[id]} alt="" sizes={sizes} priority={id === 'xtal'} />;
+  return id === 'xtal' || id === 'resolver' ? grows(cover) : cover;
 }

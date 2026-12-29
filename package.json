@@ -12,6 +12,7 @@
     "media:push": "node --env-file=.env.local scripts/push-media.mjs",
     "test": "playwright test",
     "ghost": "node scripts/ghost.mjs",
+    "claudio": "node scripts/claudio.mjs",
     "slop": "node scripts/slop-check.mjs",
     "prebuild": "npm run --silent slop && node -e \"fs.mkdirSync('public/rive',{recursive:true});fs.copyFileSync('node_modules/@rive-app/canvas/rive.wasm','public/rive/rive.wasm')\"",
     "predev": "node -e \"fs.mkdirSync('public/rive',{recursive:true});fs.copyFileSync('node_modules/@rive-app/canvas/rive.wasm','public/rive/rive.wasm')\""

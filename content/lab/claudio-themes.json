@@ -1,0 +1,93 @@
+[
+  {
+    "id": "classic",
+    "name": "Classic",
+    "colours": {
+      "sky": "#1b1838",
+      "ground": "#3b3570",
+      "block": "#6fd6c8",
+      "trim": "#ff7a59",
+      "coin": "#ffd166",
+      "foe": "#b79cff"
+    },
+    "source": "const THEME = {\n  name: 'Classic',\n  tagline: 'How Claude actually works',\n  zone: 'The Token Mines',\n  colours: { sky: '#1b1838', ground: '#3b3570', block: '#6fd6c8', trim: '#ff7a59', coin: '#ffd166', foe: '#b79cff' },\n  rule: 'none',\n  weather: 'none',\n  hat: [],\n  decor: [\n    '..xxxx..',\n    'xxxxxxxx',\n  ],\n  foes: [\n    { moves: 'walk', art: ['..ffff..', '.ffffff.', 'ffkffkff', 'ffffffff', 'ffwwwwff', 'ffffffff', '.ff..ff.'] },\n    { moves: 'fly', art: ['f......f', 'ff.ff.ff', 'ffffffff', '.fkffkf.', '.ffffff.', '..f..f..'] },\n    { moves: 'hop', art: ['.ff..ff.', '.kf..kf.', '.ffffff.', 'ffwffwff', 'ffffffff', 'f.f..f.f'] },\n  ],\n  music: { tempo: 132, scale: 'minor', root: 57, voice: 'square', tune: '1 . 5 . 4 3 . 5 | 6 . 5 3 . 1 . . | 4 . 6 . 8 7 . 5 | 3 . 2 . 5 . . .', bass: '1 6 4 5' },\n  level: 'coins 5, up 4, blocks 3 +a, gap 3, flat 7 +a, ledge 4, tower 2, blocks 5 +c, ledges 3, hill 3, flat 8 +a +b, high 4, gap 4, down 4, blocks 4 +c, ledges 4, tower 3, coins 6 +b, up 5, gap 3, flat 9 +a +c, blocks 3, hill 4',\n  below: 'coins 8, ledge 5 +a, up 3, ledges 3, blocks 5 +c, tower 3, coins 8 +b, hill 3, high 5',\n};"
+  },
+  {
+    "id": "thin-ice",
+    "name": "Thin Ice",
+    "colours": {
+      "sky": "#d9f1f7",
+      "ground": "#8cc3d6",
+      "block": "#17506b",
+      "trim": "#2f7fa8",
+      "coin": "#b3401f",
+      "foe": "#3a3f8f"
+    },
+    "source": "const THEME = {\n  name: 'Thin Ice',\n  tagline: 'Mind your step',\n  zone: 'The Crevasse',\n  colours: { sky: '#d9f1f7', ground: '#8cc3d6', block: '#17506b', trim: '#2f7fa8', coin: '#b3401f', foe: '#3a3f8f' },\n  rule: 'ice',\n  weather: 'snow',\n  hat: ['...ww...', '..cccc..', '.cccccc.', '.wwwwww.'],\n  decor: ['....x....', '...xxx...', '..xxxxx..', '.xxxxxxx.', 'xxxxxxxxx'],\n  foes: [\n    { moves: 'walk', art: ['..ffff..', '.ffffff.', '.fwkfwk.', 'fffccfff', 'ffwwwwff', '.fwwwwf.', '..c..c..'] },\n    { moves: 'fly', art: ['ff....ff', '.ff..ff.', '..ffff..', '..kffk..', '...cc...'] },\n    { moves: 'chase', art: ['.f....f.', '.ffffff.', 'ffwffwff', 'fffkkfff', 'ffffffff', 'ffwwwwff', 'ff....ff'] },\n  ],\n  music: { tempo: 116, scale: 'major', root: 60, voice: 'triangle', tune: '5 . 8 . 7 5 . 3 | 4 . 6 . 5 . . . | 3 . 5 . 8 7 . 5 | 6 . 4 . 5 . . .', bass: '1 4 1 5' },\n  level: 'coins 6, hill 2, flat 8 +a, gap 2, ledge 5, blocks 5 +a, down 3, ledges 2, coins 8 +c, up 3, gap 3, high 5, flat 6 +b, tower 2, blocks 3 +c, hill 3, ledges 3, flat 9 +a +b, gap 3, ledge 4, coins 6 +c, up 4, blocks 5, gap 2, coins 5',\n  below: 'coins 8, down 2, ledges 2, flat 7 +c, blocks 5, hill 2, coins 9 +a, ledge 5',\n};"
+  },
+  {
+    "id": "low-orbit",
+    "name": "Low Orbit",
+    "colours": {
+      "sky": "#0b1026",
+      "ground": "#46506e",
+      "block": "#c9d1e6",
+      "trim": "#8fa3ff",
+      "coin": "#ffe45c",
+      "foe": "#63e08a"
+    },
+    "source": "const THEME = {\n  name: 'Low Orbit',\n  tagline: 'One small step',\n  zone: 'The Airlock',\n  colours: { sky: '#0b1026', ground: '#46506e', block: '#c9d1e6', trim: '#8fa3ff', coin: '#ffe45c', foe: '#63e08a' },\n  rule: 'moon',\n  weather: 'stars',\n  hat: ['..wwww..', '.w....w.', 'w......w'],\n  decor: ['..xxxx..', '.xxxxxx.', 'xxssxxxx', 'xxssxxxx', 'xxxxxxsx', '.xxxxxx.', '..xxxx..'],\n  foes: [\n    { moves: 'hop', art: ['f......f', '.f....f.', '.ffffff.', 'ffkffkff', 'ffffffff', 'f.ffff.f', '..f..f..'] },\n    { moves: 'fly', art: ['...bb...', '..bbbb..', '..bkkb..', 'ffffffff', 'f.f..f.f'] },\n    { moves: 'walk', art: ['...ff...', '..ffff..', '.fwwwwf.', '.fwkkwf.', '.fwwwwf.', '..ffff..', '.f.ff.f.'] },\n  ],\n  music: { tempo: 96, scale: 'pentatonic', root: 55, voice: 'sine', tune: '1 . . 3 . 5 . . | 6 . . 5 . . 3 . | 4 . . 6 . 8 . . | 7 . 5 . . . . .', bass: '1 1 4 3' },\n  level: 'coins 6, gap 5, high 5, ledges 4, flat 7 +a, tower 4, gap 5, blocks 5 +c, ledges 5, hill 5, coins 8 +a +b, high 7, gap 5, up 5, ledges 6, blocks 4 +c, tower 4, flat 8 +a, gap 5, hill 5, ledges 4, coins 7 +b, tower 3, gap 4',\n  below: 'coins 8, tower 4, ledges 4, high 6 +a, gap 5, blocks 5 +c, hill 4',\n};"
+  },
+  {
+    "id": "lava-works",
+    "name": "Lava Works",
+    "colours": {
+      "sky": "#2a0f1e",
+      "ground": "#5e2436",
+      "block": "#a9a4b8",
+      "trim": "#ff5533",
+      "coin": "#ffc83d",
+      "foe": "#ff9ad1"
+    },
+    "source": "const THEME = {\n  name: 'Lava Works',\n  tagline: 'Clocking off early',\n  zone: 'The Furnace',\n  colours: { sky: '#2a0f1e', ground: '#5e2436', block: '#a9a4b8', trim: '#ff5533', coin: '#ffc83d', foe: '#ff9ad1' },\n  rule: 'chase',\n  weather: 'embers',\n  hat: ['..cccc..', '.cccccc.', 'cccccccc'],\n  decor: ['.xx...', '.xx...', '.xx.xx', '.xx.xx', 'xxxxxx', 'xxxxxx'],\n  foes: [\n    { moves: 'walk', art: ['f..ff..f', 'ffffffff', 'fkkffkkf', 'ffffffff', 'fwfwfwff', '.ffffff.', '.ff..ff.'] },\n    { moves: 'hop', art: ['...tt...', '..tcct..', '.tcccct.', '.tkcckt.', 'tcccccct', '.tttttt.'] },\n  ],\n  music: { tempo: 160, scale: 'phrygian', root: 52, voice: 'sawtooth', tune: '1 1 . 2 1 . 5 . | 1 1 . 2 3 . 2 . | 1 1 . 2 1 . 6 . | 5 . 4 . 3 . 2 .', bass: '1 1 2 1' },\n  level: 'coins 8, gap 2, blocks 3, up 3, gap 3, flat 8 +a, ledges 2, coins 6, hill 3, blocks 5 +a, gap 3, ledge 5, tower 2, flat 7 +b, ledges 3, coins 6, up 4, gap 3, high 4 +a, down 3, blocks 3, gap 3, flat 8 +a +b, hill 3, ledges 2, coins 5',\n  below: 'coins 8, blocks 5, ledges 3, flat 8 +a, up 4, coins 6 +b, tower 3',\n};"
+  },
+  {
+    "id": "lights-out",
+    "name": "Lights Out",
+    "colours": {
+      "sky": "#1d2430",
+      "ground": "#44506a",
+      "block": "#8a78c9",
+      "trim": "#7fd069",
+      "coin": "#ffd24a",
+      "foe": "#f0f3ff"
+    },
+    "source": "const THEME = {\n  name: 'Lights Out',\n  tagline: 'Nobody pays the bill here',\n  zone: 'The Cellar',\n  colours: { sky: '#1d2430', ground: '#44506a', block: '#8a78c9', trim: '#7fd069', coin: '#ffd24a', foe: '#f0f3ff' },\n  rule: 'dark',\n  weather: 'dust',\n  hat: ['...cc...', '..cccc..', '..kkkk..'],\n  decor: ['x.x.x', 'xxxxx', 'xsxsx', 'xxxxx', 'xsxsx', 'xxxxx', 'xxxxx'],\n  foes: [\n    { moves: 'fly', art: ['..ffff..', '.ffffff.', '.fkffkf.', '.ffffff.', '.ffkkff.', '.ffffff.', '.f.ff.f.'] },\n    { moves: 'chase', art: ['.t....t.', '.tttttt.', 'ttwttwtt', 'tttttttt', 't.tttt.t', '..t..t..'] },\n  ],\n  music: { tempo: 104, scale: 'harmonic', root: 50, voice: 'square', tune: '1 . 3 . 5 . 7 . | 8 . . 7 . . 5 . | 6 . 4 . 2 . 4 . | 5 . 3 . 2 . 1 .', bass: '1 6 4 5' },\n  level: 'coins 6, up 3, flat 6 +b, ledge 5, blocks 3, gap 2, coins 6 +a, hill 3, ledges 2, blocks 5 +b, tower 3, gap 3, high 4, flat 9 +a +b, down 4, ledges 3, coins 7, blocks 3 +a, gap 3, hill 4, ledge 4 +b, up 4, coins 6',\n  below: 'coins 7, tower 2, blocks 5 +b, ledges 3, hill 3, coins 8 +a, ledge 4',\n};"
+  },
+  {
+    "id": "sugar-rush",
+    "name": "Sugar Rush",
+    "colours": {
+      "sky": "#ffd9ea",
+      "ground": "#f29bc1",
+      "block": "#7a3fb0",
+      "trim": "#d23a73",
+      "coin": "#0b7f7a",
+      "foe": "#8c1d4f"
+    },
+    "source": "const THEME = {\n  name: 'Sugar Rush',\n  tagline: 'Five more minutes',\n  zone: 'The Jelly Vault',\n  colours: { sky: '#ffd9ea', ground: '#f29bc1', block: '#7a3fb0', trim: '#d23a73', coin: '#0b7f7a', foe: '#8c1d4f' },\n  rule: 'bounce',\n  weather: 'none',\n  hat: ['...tt...', '..ffff..', '.tttttt.'],\n  decor: ['.xxxx.', 'xxxxxx', 'xxxxxx', '.xxxx.', '..ww..', '..ww..', '..ww..'],\n  foes: [\n    { moves: 'hop', art: ['..ffff..', '.ffffff.', 'ffwffwff', 'ffkffkff', 'ffffffff', 'ffffffff'] },\n    { moves: 'walk', art: ['.bb..bb.', '.bbbbbb.', 'bbwbbwbb', 'bbbkkbbb', 'bbbbbbbb', 'bb.bb.bb'] },\n  ],\n  music: { tempo: 152, scale: 'major', root: 62, voice: 'square', tune: '1 3 5 . 8 . 5 . | 6 . 4 . 5 . . . | 1 3 5 . 9 . 8 . | 7 . 5 . 8 . . .', bass: '1 4 1 5' },\n  level: 'coins 6, ledge 5, blocks 3 +a, ledges 3, tower 3, flat 7 +b, high 5, gap 4, ledges 4, coins 6 +a, hill 3, blocks 5 +b, ledges 5, up 4, gap 4, high 6, flat 8 +a +b, ledges 3, tower 4, blocks 4 +a, ledge 5, hill 4, coins 5',\n  below: 'coins 8, ledges 4, blocks 5 +b, high 6, hill 3, coins 7 +a, ledges 3',\n};"
+  },
+  {
+    "id": "gale-force",
+    "name": "Gale Force",
+    "colours": {
+      "sky": "#26384a",
+      "ground": "#4d6a80",
+      "block": "#e8b04a",
+      "trim": "#9fd8e0",
+      "coin": "#fff27a",
+      "foe": "#f28d8d"
+    },
+    "source": "const THEME = {\n  name: 'Gale Force',\n  tagline: 'Umbrellas won’t help',\n  zone: 'The Storm Drain',\n  colours: { sky: '#26384a', ground: '#4d6a80', block: '#e8b04a', trim: '#9fd8e0', coin: '#fff27a', foe: '#f28d8d' },\n  rule: 'wind',\n  weather: 'rain',\n  hat: ['...tt...', '..tttt..', 'tttttttt'],\n  decor: ['....xxxx...', '.xxxxxxxxx.', 'xxxxxxxxxxx', '.xxxxxxxxx.'],\n  foes: [\n    { moves: 'fly', art: ['ff....ff', '.ffffff.', '.fkffkf.', '...cc...', '..ffff..'] },\n    { moves: 'walk', art: ['..ffff..', '.ffffff.', 'fkffffkf', 'ffffffff', '.f.ff.f.'] },\n  ],\n  music: { tempo: 124, scale: 'dorian', root: 55, voice: 'triangle', tune: '1 . 2 3 . 5 . 4 | 3 . 2 . 1 . . . | 5 . 6 7 . 8 . 7 | 6 . 5 . 4 . 2 .', bass: '1 7 4 5' },\n  level: 'coins 6, gap 2, up 3, blocks 3 +b, ledges 2, flat 8 +a, tower 3, gap 3, ledge 5, hill 3, coins 6 +b, ledges 3, blocks 5 +a, down 3, high 4, gap 3, flat 8 +a +b, up 4, ledges 2, blocks 3, tower 2, gap 3, coins 7 +b, hill 4',\n  below: 'coins 8, ledge 5, ledges 3, blocks 5 +b, tower 3, coins 8 +a, hill 2',\n};"
+  }
+]

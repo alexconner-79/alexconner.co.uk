@@ -33,6 +33,7 @@ Images and videos are kept in Vercel Blob, not in this repo. Many of them belong
 - `NEXT_PUBLIC_MEDIA_BASE` is the storage address. Leave it unset to use `public/media`, which Git ignores.
 - `npm run media:push` uploads `public/media` to the Blob store. Run `vercel env pull` first.
 - `npm run share` makes the pictures people see when they share a link. Upload them afterwards.
+- `npm run claudio` brings the Super Claudio Brothers game and its themes over from its own repo. Run it after changing the game.
 - `npm run media:check` lists any files that can't be found.
 
 ## Checks

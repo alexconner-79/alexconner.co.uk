@@ -1,0 +1,102 @@
+import { ClaudioDemo } from '@/components/claudio/ClaudioDemo';
+import { Pieces } from '@/components/claudio/Pieces';
+import { ThemeCode } from '@/components/claudio/ThemeCode';
+
+export const metadata = {
+  title: 'Super Claudio Brothers',
+  description: 'A Claude skill that builds a new platform game every time you run it. Play seven of them here.',
+};
+
+<Article
+  lab
+  title={metadata.title}
+  summary="A Claude skill that builds a new platform game every time you run it."
+  hero={<ClaudioDemo />}
+  facts={[
+    { label: 'Project', value: 'Personal' },
+    { label: 'Status', value: 'Version 2, open source' },
+    { label: 'My Role', value: 'Designer\nBuilder' },
+    { label: 'Stack', value: 'Claude Code\nJavaScript\nCanvas\nWeb Audio\nSupabase' },
+    { label: 'Date', value: 'June 2026\nVersion 2, December 2026' },
+  ]}
+>
+
+<Section variant="lab-story">
+
+## The skill is the point
+
+The game above is what comes out. What I made is the skill that makes it. You run one command in Claude Code, pick a theme or type your own, and Claude designs you a game: the level, the characters, the music, and one rule that changes how it plays. It opens in your browser as a single file that's yours to keep.
+
+The seven games on this page are examples. Yours will be different.
+
+You play as Claudio, and it's all a joke about how Claude works. You collect tokens and jump on hallucinations. A system prompt makes you bigger. Your time is your context window, and when it runs out, so do you.
+
+</Section>
+
+<Section variant="lab-story">
+
+## What Claude writes
+
+This is the whole theme for the game at the top of the page. Pick another one and it changes.
+
+<ThemeCode />
+
+It's under 20 lines. The other 800 or so are the engine, which Claude never reads. That keeps it quick, and it means Claude's effort goes into the design and not into rebuilding a jump that already works.
+
+</Section>
+
+<Section variant="lab-story">
+
+## A level is a list
+
+Claude can't see the level it's making, so asking it for a grid of coordinates gives you platforms in odd places. Instead, it writes a list of pieces in the order you'll meet them, like a set list. The engine does the measuring.
+
+<Pieces />
+
+</Section>
+
+<Section variant="lab-story">
+
+## It plays the level first
+
+A made-up level can turn out to be impossible, and you'd only find out after your third go at the same gap. So the game plays it before you do. It tries jumps from every landing until it finds a way to the end, using the same running and jumping code you get. If a piece can't be passed, it's swapped for flat ground.
+
+It takes about a tenth of a second, before the title screen appears.
+
+</Section>
+
+<Section variant="lab-story">
+
+## One leaderboard
+
+Everyone plays a different game, but there's one global leaderboard for all of them. Your theme's name goes next to your score, so the board is also a list of what people have made.
+
+Finish the level to get on it. The games on this page count too.
+
+</Section>
+
+<Section variant="lab-story">
+
+## What version 1 got wrong
+
+The first version changed the colours, the hat and where the platforms went. Everything else stayed the same, so every game felt like the same one in different clothes. It also ran twice as fast on some screens, and it couldn't be played on a phone.
+
+Version 2 is a new engine. It's drawn in the flat blocks I'd made for its cover on this site, which looked better than the game did.
+
+</Section>
+
+<Section variant="lab-story">
+
+## Make your own
+
+Paste this into your terminal, then run `/super-claudio-brothers` in Claude Code.
+
+```bash
+git clone https://github.com/alexconner-79/super-claudio-brothers.git ~/super-claudio-brothers && cp -r ~/super-claudio-brothers/skills/super-claudio-brothers ~/.claude/skills/
+```
+
+The code is on [GitHub](https://github.com/alexconner-79/super-claudio-brothers).
+
+</Section>
+
+</Article>

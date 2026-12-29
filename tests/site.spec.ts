@@ -14,7 +14,7 @@ async function settle(page: Page) {
 }
 
 const pages = [
-  '/', '/work', '/lab', '/about', '/contact', '/lab/xtal', '/lab/resolver',
+  '/', '/work', '/lab', '/about', '/contact', '/lab/xtal', '/lab/resolver', '/lab/super-claudio-brothers',
   ...['freemarket', 'forever-giving', 'go-discover', 'aviva-score', 'xertilox-mobile-app', 'super-cashback-app', 'super-merchant-portal', 'homebook'].map((name) => `/work/${name}`),
 ];
 

@@ -9,4 +9,4 @@ const { title, summary, href } = skills.find((skill) => skill.title === 'Check Y
 const checkYourHead: Project = { title, summary, href, image: 'home/check-your-head-cover.webp', alt: '', full: true };
 
 /** Xtal and Resolver, then one of the skills. */
-export const lab = [...experiments, checkYourHead];
+export const lab = [...experiments.slice(0, 2), checkYourHead];

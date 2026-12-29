@@ -1,0 +1,24 @@
+/* Upright on phones, where the game puts its buttons underneath the level. */
+.game { display: block; width: 100%; height: min(620px, 78svh); border: 0; border-radius: var(--r-media); }
+.themes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.themes button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 5px 14px 5px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); color: var(--ink); font: inherit; font-weight: 500; font-size: 15px; cursor: pointer; }
+.themes button:hover { border-color: var(--ink); }
+.themes button[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: var(--page); }
+.swatch { flex: none; width: 32px; height: 32px; border-radius: 6px; }
+
+.source pre { max-height: 440px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+ul.pieces.pieces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; padding: 0; list-style: none; }
+.pieces svg { width: 100%; margin-bottom: 10px; border-radius: var(--r-inset); background: #1b1838; }
+.pieces code { display: block; font-family: var(--font-code); font-size: 14px; font-weight: 700; }
+.pieces span { font-size: 14px; line-height: 19.6px; }
+
+@media (--tablet) {
+  .game { height: auto; aspect-ratio: 16 / 9; }
+  .themes { justify-content: center; margin-top: 20px; }
+  .themes button { font-size: 16px; }
+  .source pre { max-height: none; }
+  ul.pieces.pieces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
+  .pieces code, .pieces span { font-size: 16px; line-height: 22.4px; }
+}
+@media (--desktop) { ul.pieces.pieces { gap: 40px 28px; } }

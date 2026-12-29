@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Super Claudio Brothers</title>
+<style>
+  * { margin: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; }
+  body { position: relative; display: flex; flex-direction: column; background: #1b1838; user-select: none; -webkit-user-select: none; }
+  #stage { flex: 1; min-height: 0; position: relative; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  button { border: 0; border-radius: 0; color: #fff; background: rgb(255 255 255 / .16); cursor: pointer; touch-action: none; }
+  button svg { display: block; margin: auto; fill: currentColor; pointer-events: none; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #corner { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+  #corner button { width: 32px; height: 32px; background: none; color: inherit; }
+  #corner button:focus-visible { outline-color: currentColor; }
+  #pad { display: none; justify-content: space-between; padding: 14px 18px calc(18px + env(safe-area-inset-bottom)); }
+  #pad div { display: flex; gap: 10px; }
+  #pad button { width: 72px; height: 72px; }
+  #pad button.down { background: rgb(255 255 255 / .4); }
+  #pad [hidden] { display: none; }
+  body[data-touch] #pad { display: flex; }
+  @media (orientation: landscape) {
+    #pad { position: absolute; inset: auto 0 0; pointer-events: none; }
+    #pad button { width: 60px; height: 60px; pointer-events: auto; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" tabindex="0" role="img" aria-label="Super Claudio Brothers, a platform game. Arrow keys move, Up or Space jumps, Shift runs, Down enters a terminal, P pauses, M turns sound off and Enter starts."></canvas>
+  <div id="corner">
+    <button id="sound" aria-label="Sound" aria-pressed="true"></button>
+    <button id="pause" aria-label="Pause"></button>
+  </div>
+</div>
+<div id="pad">
+  <div><button data-key="left" aria-label="Left"><svg width="30" height="30" viewBox="0 0 5 5"><path d="M2 0h1v1H2zM1 1h1v1H1zM0 2h5v1H0zM1 3h1v1H1zM2 4h1v1H2z"/></svg></button><button data-key="right" aria-label="Right"><svg width="30" height="30" viewBox="0 0 5 5"><path d="M2 0h1v1H2zM3 1h1v1H3zM0 2h5v1H0zM3 3h1v1H3zM2 4h1v1H2z"/></svg></button></div>
+  <div><button data-key="down" aria-label="Enter the terminal" hidden><svg width="30" height="30" viewBox="0 0 5 5"><path d="M2 0h1v5H2zM0 2h1v1H0zM1 3h1v1H1zM4 2h1v1H4zM3 3h1v1H3z"/></svg></button><button data-key="jump" aria-label="Jump"><svg width="30" height="30" viewBox="0 0 5 5"><path d="M2 0h1v5H2zM0 2h1v1H0zM1 1h1v1H1zM4 2h1v1H4zM3 1h1v1H3z"/></svg></button></div>
+</div>
+<script>
+'use strict';
+// THEME START
+const THEMES = {
+'classic': {
+  name: 'Classic',
+  tagline: 'How Claude actually works',
+  zone: 'The Token Mines',
+  colours: { sky: '#1b1838', ground: '#3b3570', block: '#6fd6c8', trim: '#ff7a59', coin: '#ffd166', foe: '#b79cff' },
+  rule: 'none',
+  weather: 'none',
+  hat: [],
+  decor: [
+    '..xxxx..',
+    'xxxxxxxx',
+  ],
+  foes: [
+    { moves: 'walk', art: ['..ffff..', '.ffffff.', 'ffkffkff', 'ffffffff', 'ffwwwwff', 'ffffffff', '.ff..ff.'] },
+    { moves: 'fly', art: ['f......f', 'ff.ff.ff', 'ffffffff', '.fkffkf.', '.ffffff.', '..f..f..'] },
+    { moves: 'hop', art: ['.ff..ff.', '.kf..kf.', '.ffffff.', 'ffwffwff', 'ffffffff', 'f.f..f.f'] },
+  ],
+  music: { tempo: 132, scale: 'minor', root: 57, voice: 'square', tune: '1 . 5 . 4 3 . 5 | 6 . 5 3 . 1 . . | 4 . 6 . 8 7 . 5 | 3 . 2 . 5 . . .', bass: '1 6 4 5' },
+  level: 'coins 5, up 4, blocks 3 +a, gap 3, flat 7 +a, ledge 4, tower 2, blocks 5 +c, ledges 3, hill 3, flat 8 +a +b, high 4, gap 4, down 4, blocks 4 +c, ledges 4, tower 3, coins 6 +b, up 5, gap 3, flat 9 +a +c, blocks 3, hill 4',
+  below: 'coins 8, ledge 5 +a, up 3, ledges 3, blocks 5 +c, tower 3, coins 8 +b, hill 3, high 5',
+},
+'thin-ice': {
+  name: 'Thin Ice',
+  tagline: 'Mind your step',
+  zone: 'The Crevasse',
+  colours: { sky: '#d9f1f7', ground: '#8cc3d6', block: '#17506b', trim: '#2f7fa8', coin: '#b3401f', foe: '#3a3f8f' },
+  rule: 'ice',
+  weather: 'snow',
+  hat: ['...ww...', '..cccc..', '.cccccc.', '.wwwwww.'],
+  decor: ['....x....', '...xxx...', '..xxxxx..', '.xxxxxxx.', 'xxxxxxxxx'],
+  foes: [
+    { moves: 'walk', art: ['..ffff..', '.ffffff.', '.fwkfwk.', 'fffccfff', 'ffwwwwff', '.fwwwwf.', '..c..c..'] },
+    { moves: 'fly', art: ['ff....ff', '.ff..ff.', '..ffff..', '..kffk..', '...cc...'] },
+    { moves: 'chase', art: ['.f....f.', '.ffffff.', 'ffwffwff', 'fffkkfff', 'ffffffff', 'ffwwwwff', 'ff....ff'] },
+  ],
+  music: { tempo: 116, scale: 'major', root: 60, voice: 'triangle', tune: '5 . 8 . 7 5 . 3 | 4 . 6 . 5 . . . | 3 . 5 . 8 7 . 5 | 6 . 4 . 5 . . .', bass: '1 4 1 5' },
+  level: 'coins 6, hill 2, flat 8 +a, gap 2, ledge 5, blocks 5 +a, down 3, ledges 2, coins 8 +c, up 3, gap 3, high 5, flat 6 +b, tower 2, blocks 3 +c, hill 3, ledges 3, flat 9 +a +b, gap 3, ledge 4, coins 6 +c, up 4, blocks 5, gap 2, coins 5',
+  below: 'coins 8, down 2, ledges 2, flat 7 +c, blocks 5, hill 2, coins 9 +a, ledge 5',
+},
+'low-orbit': {
+  name: 'Low Orbit',
+  tagline: 'One small step',
+  zone: 'The Airlock',
+  colours: { sky: '#0b1026', ground: '#46506e', block: '#c9d1e6', trim: '#8fa3ff', coin: '#ffe45c', foe: '#63e08a' },
+  rule: 'moon',
+  weather: 'stars',
+  hat: ['..wwww..', '.w....w.', 'w......w'],
+  decor: ['..xxxx..', '.xxxxxx.', 'xxssxxxx', 'xxssxxxx', 'xxxxxxsx', '.xxxxxx.', '..xxxx..'],
+  foes: [
+    { moves: 'hop', art: ['f......f', '.f....f.', '.ffffff.', 'ffkffkff', 'ffffffff', 'f.ffff.f', '..f..f..'] },
+    { moves: 'fly', art: ['...bb...', '..bbbb..', '..bkkb..', 'ffffffff', 'f.f..f.f'] },
+    { moves: 'walk', art: ['...ff...', '..ffff..', '.fwwwwf.', '.fwkkwf.', '.fwwwwf.', '..ffff..', '.f.ff.f.'] },
+  ],
+  music: { tempo: 96, scale: 'pentatonic', root: 55, voice: 'sine', tune: '1 . . 3 . 5 . . | 6 . . 5 . . 3 . | 4 . . 6 . 8 . . | 7 . 5 . . . . .', bass: '1 1 4 3' },
+  level: 'coins 6, gap 5, high 5, ledges 4, flat 7 +a, tower 4, gap 5, blocks 5 +c, ledges 5, hill 5, coins 8 +a +b, high 7, gap 5, up 5, ledges 6, blocks 4 +c, tower 4, flat 8 +a, gap 5, hill 5, ledges 4, coins 7 +b, tower 3, gap 4',
+  below: 'coins 8, tower 4, ledges 4, high 6 +a, gap 5, blocks 5 +c, hill 4',
+},
+'lava-works': {
+  name: 'Lava Works',
+  tagline: 'Clocking off early',
+  zone: 'The Furnace',
+  colours: { sky: '#2a0f1e', ground: '#5e2436', block: '#a9a4b8', trim: '#ff5533', coin: '#ffc83d', foe: '#ff9ad1' },
+  rule: 'chase',
+  weather: 'embers',
+  hat: ['..cccc..', '.cccccc.', 'cccccccc'],
+  decor: ['.xx...', '.xx...', '.xx.xx', '.xx.xx', 'xxxxxx', 'xxxxxx'],
+  foes: [
+    { moves: 'walk', art: ['f..ff..f', 'ffffffff', 'fkkffkkf', 'ffffffff', 'fwfwfwff', '.ffffff.', '.ff..ff.'] },
+    { moves: 'hop', art: ['...tt...', '..tcct..', '.tcccct.', '.tkcckt.', 'tcccccct', '.tttttt.'] },
+  ],
+  music: { tempo: 160, scale: 'phrygian', root: 52, voice: 'sawtooth', tune: '1 1 . 2 1 . 5 . | 1 1 . 2 3 . 2 . | 1 1 . 2 1 . 6 . | 5 . 4 . 3 . 2 .', bass: '1 1 2 1' },
+  level: 'coins 8, gap 2, blocks 3, up 3, gap 3, flat 8 +a, ledges 2, coins 6, hill 3, blocks 5 +a, gap 3, ledge 5, tower 2, flat 7 +b, ledges 3, coins 6, up 4, gap 3, high 4 +a, down 3, blocks 3, gap 3, flat 8 +a +b, hill 3, ledges 2, coins 5',
+  below: 'coins 8, blocks 5, ledges 3, flat 8 +a, up 4, coins 6 +b, tower 3',
+},
+'lights-out': {
+  name: 'Lights Out',
+  tagline: 'Nobody pays the bill here',
+  zone: 'The Cellar',
+  colours: { sky: '#1d2430', ground: '#44506a', block: '#8a78c9', trim: '#7fd069', coin: '#ffd24a', foe: '#f0f3ff' },
+  rule: 'dark',
+  weather: 'dust',
+  hat: ['...cc...', '..cccc..', '..kkkk..'],
+  decor: ['x.x.x', 'xxxxx', 'xsxsx', 'xxxxx', 'xsxsx', 'xxxxx', 'xxxxx'],
+  foes: [
+    { moves: 'fly', art: ['..ffff..', '.ffffff.', '.fkffkf.', '.ffffff.', '.ffkkff.', '.ffffff.', '.f.ff.f.'] },
+    { moves: 'chase', art: ['.t....t.', '.tttttt.', 'ttwttwtt', 'tttttttt', 't.tttt.t', '..t..t..'] },
+  ],
+  music: { tempo: 104, scale: 'harmonic', root: 50, voice: 'square', tune: '1 . 3 . 5 . 7 . | 8 . . 7 . . 5 . | 6 . 4 . 2 . 4 . | 5 . 3 . 2 . 1 .', bass: '1 6 4 5' },
+  level: 'coins 6, up 3, flat 6 +b, ledge 5, blocks 3, gap 2, coins 6 +a, hill 3, ledges 2, blocks 5 +b, tower 3, gap 3, high 4, flat 9 +a +b, down 4, ledges 3, coins 7, blocks 3 +a, gap 3, hill 4, ledge 4 +b, up 4, coins 6',
+  below: 'coins 7, tower 2, blocks 5 +b, ledges 3, hill 3, coins 8 +a, ledge 4',
+},
+'sugar-rush': {
+  name: 'Sugar Rush',
+  tagline: 'Five more minutes',
+  zone: 'The Jelly Vault',
+  colours: { sky: '#ffd9ea', ground: '#f29bc1', block: '#7a3fb0', trim: '#d23a73', coin: '#0b7f7a', foe: '#8c1d4f' },
+  rule: 'bounce',
+  weather: 'none',
+  hat: ['...tt...', '..ffff..', '.tttttt.'],
+  decor: ['.xxxx.', 'xxxxxx', 'xxxxxx', '.xxxx.', '..ww..', '..ww..', '..ww..'],
+  foes: [
+    { moves: 'hop', art: ['..ffff..', '.ffffff.', 'ffwffwff', 'ffkffkff', 'ffffffff', 'ffffffff'] },
+    { moves: 'walk', art: ['.bb..bb.', '.bbbbbb.', 'bbwbbwbb', 'bbbkkbbb', 'bbbbbbbb', 'bb.bb.bb'] },
+  ],
+  music: { tempo: 152, scale: 'major', root: 62, voice: 'square', tune: '1 3 5 . 8 . 5 . | 6 . 4 . 5 . . . | 1 3 5 . 9 . 8 . | 7 . 5 . 8 . . .', bass: '1 4 1 5' },
+  level: 'coins 6, ledge 5, blocks 3 +a, ledges 3, tower 3, flat 7 +b, high 5, gap 4, ledges 4, coins 6 +a, hill 3, blocks 5 +b, ledges 5, up 4, gap 4, high 6, flat 8 +a +b, ledges 3, tower 4, blocks 4 +a, ledge 5, hill 4, coins 5',
+  below: 'coins 8, ledges 4, blocks 5 +b, high 6, hill 3, coins 7 +a, ledges 3',
+},
+'gale-force': {
+  name: 'Gale Force',
+  tagline: 'Umbrellas won’t help',
+  zone: 'The Storm Drain',
+  colours: { sky: '#26384a', ground: '#4d6a80', block: '#e8b04a', trim: '#9fd8e0', coin: '#fff27a', foe: '#f28d8d' },
+  rule: 'wind',
+  weather: 'rain',
+  hat: ['...tt...', '..tttt..', 'tttttttt'],
+  decor: ['....xxxx...', '.xxxxxxxxx.', 'xxxxxxxxxxx', '.xxxxxxxxx.'],
+  foes: [
+    { moves: 'fly', art: ['ff....ff', '.ffffff.', '.fkffkf.', '...cc...', '..ffff..'] },
+    { moves: 'walk', art: ['..ffff..', '.ffffff.', 'fkffffkf', 'ffffffff', '.f.ff.f.'] },
+  ],
+  music: { tempo: 124, scale: 'dorian', root: 55, voice: 'triangle', tune: '1 . 2 3 . 5 . 4 | 3 . 2 . 1 . . . | 5 . 6 7 . 8 . 7 | 6 . 5 . 4 . 2 .', bass: '1 7 4 5' },
+  level: 'coins 6, gap 2, up 3, blocks 3 +b, ledges 2, flat 8 +a, tower 3, gap 3, ledge 5, hill 3, coins 6 +b, ledges 3, blocks 5 +a, down 3, high 4, gap 3, flat 8 +a +b, up 4, ledges 2, blocks 3, tower 2, gap 3, coins 7 +b, hill 4',
+  below: 'coins 8, ledge 5, ledges 3, blocks 5 +b, tower 3, coins 8 +a, hill 2',
+}
+};
+const THEME = THEMES[new URLSearchParams(location.search).get('theme')] || THEMES.classic;
+// THEME END
+
+// ── Numbers to play with ─────────────────────────────────────────────────────
+const T = 32, ROWS = 15, FLOOR = 12, INK = '#222222', ORANGE = '#f26a1b';
+const MAX = { run: 5.2, walk: 3.4 };
+/** One rule can bend how a level works. `says` appears on the title screen. */
+const RULES = {
+  none: {},
+  ice: { says: 'The floor is ice', grip: 0.3, slide: 0.985 },
+  moon: { says: 'Low gravity', gravity: 0.5, jump: 9.6 },
+  wind: { says: 'Hold on to your hat', wind: 0.11 },
+  bounce: { says: 'Platforms are springy', spring: 10 },
+  dark: { says: 'Someone left the lights off', dark: true },
+  chase: { says: 'Don’t look back', chase: 2.1 },
+};
+const RULE = { says: '', grip: 1, slide: 0.82, gravity: 1, jump: 12.2, wind: 0, spring: 0, dark: false, chase: 0, ...RULES[THEME.rule] };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── Colours ──────────────────────────────────────────────────────────────────
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const hexOf = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, t) => { const [p, q] = [rgb(a), rgb(b)]; return hexOf(p.map((v, i) => v + (q[i] - v) * t)); };
+const light = (hex) => { const [r, g, b] = rgb(hex).map((v) => { v /= 255; return v <= 0.04 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => { const [p, q] = [light(a), light(b)].sort((x, y) => y - x); return (p + 0.05) / (q + 0.05); };
+/** Nudges a colour until it stands out enough, so no theme can hide its own platforms. */
+function standOut(colour, from, least) {
+  const to = light(from) > 0.3 ? '#000000' : '#ffffff';
+  for (let t = 0; t <= 1; t += 0.05) { const c = mix(colour, to, t); if (contrast(c, from) >= least) return c; }
+  return to;
+}
+function palette(given) {
+  const safe = Object.fromEntries(Object.entries({ sky: '#1b1838', ground: '#3b3570', block: '#6fd6c8', trim: '#ff7a59', coin: '#ffd166', foe: '#b79cff', ...given }).map(([k, v]) => [k, /^#[\da-f]{6}$/i.test(v) ? v : '#888888']));
+  let sky = safe.sky;
+  for (let i = 0; i < 20 && contrast(sky, ORANGE) < 2.5; i++) sky = mix(sky, light(sky) > 0.45 ? '#ffffff' : '#000000', 0.12);
+  const C = { sky, ground: standOut(safe.ground, sky, 1.3), text: light(sky) > 0.3 ? INK : '#ffffff' };
+  for (const k of ['block', 'trim', 'coin', 'foe']) C[k] = standOut(safe[k], sky, 3);
+  return C;
+}
+const above = palette(THEME.colours);
+const under = palette({ ...THEME.colours, sky: mix(above.sky, '#000000', light(above.sky) > 0.3 ? 0.8 : 0.45) });
+let C = above;
+
+// ── Levels ───────────────────────────────────────────────────────────────────
+// A level is a list of pieces: "coins 5, up 4, gap 3 +a". The number is the size. +a, +b and +c add foes.
+const pieces = {
+  flat: (z, n) => { for (let i = 0; i < n; i++) z.col(); },
+  coins: (z, n) => { for (let i = 0; i < n; i++) { z.coin(z.w, 10); z.col(); } },
+  gap: (z, n) => { n = Math.min(5, Math.max(2, n)); z.coin(z.w + (n - 1) / 2, 7); for (let i = 0; i < n; i++) z.col(' '); z.col(); z.col(); },
+  up: (z, n) => { n = Math.min(5, n); for (let i = 1; i <= n; i++) z.stack(i); z.coin(z.w - 1, FLOOR - n - 2); pieces.flat(z, 3); },
+  down: (z, n) => { n = Math.min(4, n); pieces.flat(z, 2); for (let i = n; i > 0; i--) z.stack(i); pieces.flat(z, 2); },
+  hill: (z, n) => { n = Math.min(5, n); for (let i = 1; i <= n; i++) z.stack(i); z.stack(n); for (let i = n; i > 0; i--) z.stack(i); pieces.flat(z, 2); },
+  tower: (z, n) => { n = Math.min(4, n); pieces.flat(z, 2); z.stack(n); z.stack(n); z.coin(z.w - 1.5, FLOOR - n - 2); pieces.flat(z, 3); },
+  ledge: (z, n) => { z.col(); for (let i = 0; i < n; i++) { const c = z.col(); z.grid[9][c] = 'L'; z.coin(c, 7); } z.col(); },
+  ledges: (z, n) => {
+    for (let i = 0; i < Math.min(8, n); i++) {
+      z.col(' '); z.col(' ');
+      for (let j = 0; j < 3; j++) { const c = z.col(' '); z.grid[[10, 9, 8, 9][i % 4]][c] = 'L'; if (j === 1) z.coin(c, [8, 7, 6, 7][i % 4]); }
+    }
+    z.col(' '); z.col(' '); pieces.flat(z, 3);
+  },
+  high: (z, n) => {
+    z.col();
+    for (let i = 0; i < 3; i++) z.grid[9][z.col()] = 'L';
+    for (let i = 0; i < n; i++) { const c = z.col(); z.grid[6][c] = 'L'; z.coin(c, 4); }
+    z.col();
+  },
+  blocks: (z, n) => { z.col(); z.col(); for (let i = 0; i < n; i++) { const c = z.col(); z.grid[7][c] = i % 2 ? 'X' : 'Q'; } z.col(); z.col(); },
+};
+const parse = (text) => String(text || '').split(',').map((part) => {
+  const [, name, size, foes] = part.trim().match(/^([a-z]+)\s*(\d*)\s*(.*)$/i) || [];
+  return pieces[name] && { name, n: Math.max(1, Math.min(14, +size || 3)), foes: (foes || '').match(/[abc]/g) || [] };
+}).filter(Boolean);
+
+function build(list, below) {
+  const z = { w: 0, grid: Array.from({ length: ROWS }, () => []), coins: [], foes: [], doors: [], starts: [], below, save: null };
+  z.col = (floor = 'G') => { for (let r = 0; r < ROWS; r++) z.grid[r].push(r >= FLOOR ? floor : ' '); return z.w++; };
+  z.stack = (h) => { const c = z.col(); for (let r = FLOOR - h; r < FLOOR; r++) z.grid[r][c] = 'B'; return c; };
+  z.coin = (c, r) => z.coins.push({ x: c * T + 16, y: r * T + 16 });
+  const door = (to) => { pieces.flat(z, 2); z.doors.push({ x: z.w * T, to }); pieces.flat(z, 4); };
+  pieces.flat(z, 9);
+  const at = (part) => Math.floor(list.length * part);
+  list.forEach((piece, i) => {
+    if (!below) {
+      if (i === at(0.2)) door('in');
+      if (i === at(0.5)) { pieces.flat(z, 2); z.save = z.w * T; pieces.flat(z, 3); }
+      if (i === at(0.6)) { z.back = (z.w + 1) * T; pieces.flat(z, 4); }
+    }
+    const from = z.w;
+    pieces[piece.name](z, piece.n);
+    z.starts.push([from, i]);
+    const [first, last] = [from * T, z.w * T];
+    piece.foes.forEach((key, j) => {
+      const kind = 'abc'.indexOf(key) % Math.max(1, (THEME.foes || []).length);
+      let x = first + (last - first) * (j + 1) / (piece.foes.length + 1);
+      // Never over a pit.
+      while (x < z.w * T - T && ![0, 1].every((d) => solid(z, Math.floor(x / T) + d, FLOOR))) x += T;
+      // On top of any steps, but underneath blocks and platforms.
+      let y = FLOOR;
+      while (y > 3 && [0, 1].some((d) => solid(z, Math.floor(x / T) + d, y - 1))) y--;
+      if (THEME.foes?.length) z.foes.push({ kind, x: Math.min(x, z.w * T), y: y * T - 34 });
+    });
+  });
+  if (below) door('out');
+  else { pieces.flat(z, 5); z.finish = z.w * T; }
+  pieces.flat(z, 9);
+  // What's in each block is fixed, so everyone playing this level gets the same one.
+  const items = [];
+  for (let c = 0; c < z.w; c++) if (z.grid[7][c] === 'Q') items.push(c);
+  z.items = Object.fromEntries(items.map((c, i) => [c, i === Math.floor(items.length / 2) && items.length > 2 && !below ? 'fast' : i % 3 === 0 ? 'prompt' : 'coin']));
+  return z;
+}
+const tile = (z, c, r) => (c < 0 || c >= z.w ? 'G' : r < 0 || r >= ROWS ? ' ' : z.grid[r][c]);
+const solid = (z, c, r) => 'GBQXU'.includes(tile(z, c, r)) && tile(z, c, r) !== ' ';
+
+// ── Moving ───────────────────────────────────────────────────────────────────
+// One frame of Claudio's movement. The level checker runs this same code, so what it says is possible really is.
+const body = (x, y) => ({ x, y, w: 34, h: 46, vx: 0, vy: 0, ground: false, coyote: 0, buffer: 0, held: false, rise: false });
+function step(p, i, z, wind = 0) {
+  const top = i.run ? MAX.run : MAX.walk, dir = (i.right ? 1 : 0) - (i.left ? 1 : 0);
+  if (dir) {
+    if (p.ground && Math.sign(p.vx) === -dir) p.vx *= RULE.grip < 1 ? 0.96 : 0.7;
+    p.vx += dir * (p.ground ? (i.run ? 0.55 : 0.42) * RULE.grip : 0.28);
+  } else p.vx *= p.ground ? RULE.slide : 0.96;
+  p.vx = Math.max(-top, Math.min(top, p.vx)) + wind;
+  if (!dir && !wind && Math.abs(p.vx) < 0.08) p.vx = 0;
+
+  if (i.jump && !p.held) p.buffer = 7;
+  p.held = i.jump;
+  let jumped = false, hit = null, landed = false;
+  if (p.buffer > 0 && p.coyote > 0) { p.vy = -RULE.jump; p.rise = jumped = true; p.buffer = p.coyote = 0; }
+  if (!i.jump && p.rise && p.vy < -4) p.vy *= 0.6;
+  if (p.vy >= 0) p.rise = false;
+  p.buffer--; p.coyote--;
+  p.vy = Math.min(14, p.vy + (p.vy < 0 ? 0.45 : 0.62) * RULE.gravity);
+
+  p.x += p.vx;
+  const [r1, r2] = [Math.floor(p.y / T), Math.floor((p.y + p.h - 1) / T)];
+  const side = p.vx > 0 ? Math.floor((p.x + p.w) / T) : Math.floor(p.x / T);
+  for (let r = r1; r <= r2 && p.vx; r++) if (solid(z, side, r)) { p.x = p.vx > 0 ? side * T - p.w - 0.01 : (side + 1) * T; p.vx = 0; break; }
+
+  const feet = p.y + p.h;
+  p.y += p.vy;
+  p.ground = false;
+  const [c1, c2] = [Math.floor(p.x / T), Math.floor((p.x + p.w - 1) / T)];
+  if (p.vy < 0) {
+    const r = Math.floor(p.y / T);
+    const over = [];
+    for (let c = c1; c <= c2; c++) if (solid(z, c, r)) over.push(c);
+    if (over.length) {
+      const mid = (p.x + p.w / 2) / T - 0.5;
+      hit = [over.sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0], r];
+      p.y = (r + 1) * T; p.vy = 0.5; p.rise = false;
+    }
+  } else {
+    const r = Math.floor((p.y + p.h) / T);
+    for (let c = c1; c <= c2; c++) {
+      const ledge = tile(z, c, r) === 'L' && feet <= r * T + 0.1;
+      if (!ledge && !solid(z, c, r)) continue;
+      landed = p.vy > 2;
+      p.y = r * T - p.h; p.vy = 0;
+      if (ledge && RULE.spring) { p.vy = -(i.jump ? RULE.spring * 1.35 : RULE.spring); p.held = true; p.buffer = 0; jumped = true; } else { p.ground = true; p.coyote = 7; }
+      break;
+    }
+  }
+  return { jumped, hit, landed };
+}
+
+/** Plays the level by itself, one landing at a time, always trying the furthest place it has reached first. */
+const TRIES = [];
+for (const [dir, run] of [['right', 1], ['right', 0], ['left', 1], ['', 0], ['left', 0]]) {
+  TRIES.push({ dir, run, hold: 0, steer: 99 });
+  for (const hold of [30, 12, 4]) for (const steer of dir ? [99, 22, 12] : [0]) TRIES.push({ dir, run, hold, steer });
+}
+function explore(z, goal) {
+  const start = { p: body(2 * T, FLOOR * T - 46), from: null, try: null, frames: 0 };
+  const lanes = [], seen = new Set();
+  let far = 0, lane = 0, n = 0;
+  const add = (node) => { const to = Math.max(0, node.p.x >> 5); (lanes[to] ||= []).push(node); lane = Math.max(lane, to); };
+  add(start);
+  while (lane >= 0 && n < 40000) {
+    const node = lanes[lane]?.shift();
+    if (!node) { lane--; continue; }
+    for (const move of TRIES) {
+      const p = { ...node.p };
+      let f = 0, dead = false;
+      for (; f < 170; f++) {
+        const steer = f < move.steer;
+        const did = step(p, { left: steer && move.dir === 'left', right: steer && move.dir === 'right', run: move.run, jump: f < move.hold }, z, -RULE.wind);
+        if (p.y > ROWS * T) { dead = true; break; }
+        if (f > 5 && (p.ground || (did.jumped && RULE.spring))) { f++; break; }
+      }
+      n++;
+      if (dead) continue;
+      const key = [p.x >> 3, p.y >> 4, Math.round(p.vx), p.ground].join();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const next = { p, from: node, try: move, frames: f };
+      if (p.ground) far = Math.max(far, p.x);
+      if (p.x >= goal && p.ground) return { ok: true, far: p.x, end: next };
+      add(next);
+    }
+  }
+  return { ok: false, far };
+}
+
+/** Builds a level, checks it can be finished, and flattens any piece that can't be passed. */
+function makeZone(text, below) {
+  let list = parse(text);
+  if (!list.length) list = parse('coins 5, up 3, gap 3, blocks 3, ledge 4, hill 3, ledges 2, coins 5');
+  const least = below ? 6 : 16;
+  for (let i = 0; list.length < least; i++) list.push(list[i]);
+  list = list.slice(0, below ? 14 : 34);
+  const fixed = [];
+  for (let go = 0; go < list.length + 1; go++) {
+    const z = build(list, below);
+    const { ok, far } = explore(z, below ? z.doors[0].x : z.finish);
+    if (ok) return Object.assign(z, { fixed });
+    const stuck = z.starts.filter(([c]) => c * T <= far + 3 * T).at(-1)?.[1] ?? 0;
+    const target = [stuck, stuck - 1, stuck + 1].find((i) => list[i] && !['flat', 'coins'].includes(list[i].name)) ?? stuck;
+    fixed.push(`${list[target].name} ${list[target].n}`);
+    list[target] = { ...list[target], name: 'coins', n: 4 };
+  }
+  return Object.assign(build(parse('coins 5, flat 9, coins 5'), below), { fixed });
+}
+
+// ── Sound ────────────────────────────────────────────────────────────────────
+let audio = null, loud = true, song = null;
+try { loud = localStorage.getItem('claudio-sound') !== 'off'; } catch {}
+const SCALES = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10], dorian: [0, 2, 3, 5, 7, 9, 10], phrygian: [0, 1, 3, 5, 7, 8, 10], harmonic: [0, 2, 3, 5, 7, 8, 11], pentatonic: [0, 2, 4, 7, 9], blues: [0, 3, 5, 6, 7, 10] };
+function wake() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    if (!audio) { const ctx = new AudioContext(); const out = ctx.createGain(); out.connect(ctx.destination); audio = { ctx, out }; }
+    audio.out.gain.value = loud ? 1 : 0;
+    void audio.ctx.resume();
+  } catch {}
+}
+function note(from, to, length, { wave = 'square', volume = 0.08, at = 0 } = {}) {
+  if (!audio) return;
+  const { ctx, out } = audio, t = Math.max(ctx.currentTime, at || ctx.currentTime), osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = wave;
+  osc.frequency.setValueAtTime(from, t);
+  if (to !== from) osc.frequency.exponentialRampToValueAtTime(to, t + length);
+  gain.gain.setValueAtTime(volume, t);
+  gain.gain.exponentialRampToValueAtTime(0.0008, t + length);
+  osc.connect(gain).connect(out);
+  osc.start(t); osc.stop(t + length + 0.02);
+}
+const run = (notes, gap, wave) => notes.forEach((f, i) => f && note(f, f, gap * 1.6, { wave, at: audio?.ctx.currentTime + i * gap }));
+const sounds = {
+  jump: () => note(260, 560, 0.13), coin: () => { note(880, 880, 0.06, { volume: 0.05 }); note(1320, 1320, 0.12, { volume: 0.05, at: audio?.ctx.currentTime + 0.06 }); },
+  stomp: () => note(240, 70, 0.12, { volume: 0.12 }), bump: () => note(150, 110, 0.08), smash: () => note(300, 50, 0.18, { wave: 'sawtooth', volume: 0.1 }),
+  prompt: () => run([262, 330, 392, 523, 659], 0.06, 'triangle'), door: () => run([392, 330, 262, 196], 0.07), save: () => run([523, 0, 784], 0.08),
+  hurt: () => note(420, 130, 0.25, { wave: 'sawtooth' }), death: () => run([440, 415, 392, 330, 262, 196], 0.13), over: () => run([330, 311, 294, 277, 262, 0, 131], 0.2, 'triangle'),
+  done: () => run([392, 494, 587, 784, 0, 587, 784, 988], 0.1),
+};
+const play = (name) => { try { sounds[name](); } catch {} };
+function startSong() {
+  if (!audio) return;
+  const m = { tempo: 130, scale: 'minor', root: 57, voice: 'square', tune: '1 . 3 . 5 . 3 .', bass: '1 4', ...THEME.music };
+  const scale = SCALES[m.scale] || SCALES.minor;
+  const words = (s) => String(s).replace(/\|/g, ' ').trim().split(/\s+/).map((v) => (/^\d+$/.test(v) ? +v : 0));
+  const hz = (degree, octave) => 440 * 2 ** ((Math.max(40, Math.min(70, m.root)) - 69 + scale[(degree - 1) % scale.length] + 12 * (Math.floor((degree - 1) / scale.length) + octave)) / 12);
+  song = { tune: words(m.tune), bass: words(m.bass), hz, beat: 30 / Math.max(70, Math.min(200, m.tempo)), voice: ['square', 'triangle', 'sawtooth', 'sine'].includes(m.voice) ? m.voice : 'square', n: 0, at: audio.ctx.currentTime + 0.1 };
+}
+function keepPlaying() {
+  if (!song || !audio) return;
+  const now = audio.ctx.currentTime;
+  if (song.at < now - 0.3) song.at = now + 0.05;
+  while (song.at < now + 0.2) {
+    const { tune, bass, hz, beat, voice, n, at } = song, speed = game?.fast > 0 ? 0.7 : 1;
+    const degree = tune[n % tune.length], root = bass[Math.floor(n / 8) % bass.length] || 1;
+    if (degree) note(hz(degree, 0), hz(degree, 0), beat * 1.5, { wave: voice, volume: voice === 'triangle' || voice === 'sine' ? 0.07 : 0.03, at });
+    if (n % 2 === 0) note(hz(root + (n % 8 === 6 ? 4 : 0), -1), hz(root + (n % 8 === 6 ? 4 : 0), -1), beat * 1.6, { wave: 'triangle', volume: 0.08, at });
+    if (n % 4 === 0) note(120, 40, 0.09, { wave: 'sine', volume: 0.14, at });
+    if (n % 4 === 2) note(5200, 4200, 0.03, { volume: 0.012, at });
+    song.at += beat * speed; song.n++;
+  }
+}
+
+// ── Leaderboard ──────────────────────────────────────────────────────────────
+// This key is meant to be public. The rules that protect the board are in schema.sql.
+const BOARD = 'https://qvanzkhckhluiikjmupx.supabase.co/rest/v1/';
+const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF2YW56a2hja2hsdWlpa2ptdXB4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5MDQ4NDMsImV4cCI6MjA5NzQ4MDg0M30.hRuJnIaQu6TaP2Pu-EWuS5_-6JYQk9lfAo-_dwu7Kqk';
+async function ask(path, data) {
+  const res = await fetch(BOARD + path, { method: data ? 'POST' : 'GET', headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' }, body: data && JSON.stringify(data) });
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+}
+const themeName = String(THEME.name || 'Untitled').replace(/[^\p{L}\p{N} '-]/gu, '').trim().slice(0, 24) || 'Untitled';
+let ticket = null, board = { state: 'loading', rows: [] }, mine = null;
+async function loadBoard() {
+  board = { state: 'loading', rows: [] };
+  try { board = { state: 'ready', rows: await ask('scores?select=initials,score,theme,created_at&order=score.desc,created_at.asc&limit=10') }; } catch { board = { state: 'failed', rows: [] }; }
+}
+async function sendScore() {
+  screen = 'board'; mine = { initials: initials.join(''), score: game.score };
+  board = { state: 'loading', rows: [] };
+  try { localStorage.setItem('claudio-initials', mine.initials); } catch {}
+  let rank = null;
+  try { rank = await ask('rpc/submit_score', { run_id: await ticket, player: mine.initials, points: mine.score, level: themeName }); } catch {}
+  await loadBoard();
+  mine = { ...mine, rank, failed: rank === null };
+}
+
+// ── Game ─────────────────────────────────────────────────────────────────────
+const zones = [makeZone(THEME.level, false), makeZone(THEME.below, true)];
+let screen = 'title', game = null, clock = 0, initials = ['A', 'A', 'A'], cursor = 0, picks = [];
+try { const last = localStorage.getItem('claudio-initials'); if (/^[A-Z0-9]{3}$/.test(last)) initials = [...last]; } catch {}
+const held = { left: false, right: false, jump: false, run: false, down: false };
+let touchRun = 0;
+
+function begin() {
+  wake();
+  zones[0] = Object.assign(zones[0], { live: null }); zones[1].live = null;
+  for (const z of zones) {
+    z.live = { grid: z.grid.map((row) => [...row]), coins: z.coins.map((c) => ({ ...c })), foes: z.foes.map((f, i) => ({ ...f, w: 32, h: 32, home: f.y, from: f.x, vx: -1, vy: 0, t: i * 37, dead: 0 })), items: [], bits: [] };
+  }
+  game = { z: 0, score: 0, lives: 3, time: 400, tick: 0, saved: false, words: [], big: false, fast: 0, safe: 0, wall: -500, wipe: null, dying: 0, why: '', done: 0, cam: 0, face: 1, walk: 0, chain: 0 };
+  game.p = body(2 * T, FLOOR * T - 46);
+  C = above; screen = 'play'; mine = null;
+  // The server times each run, and takes one score from it.
+  ticket = ask('rpc/start_run', {}); ticket.catch(() => {});
+  startSong();
+}
+const live = () => ({ ...zones[game.z], ...zones[game.z].live, w: zones[game.z].w });
+const say = (text, x, y) => game.words.push({ text, x, y, t: 0 });
+const score = (n, x, y) => { game.score += n; say(`+${n}`, x, y); };
+function resize(big) { const p = game.p, h = big ? 58 : 46; p.y -= h - p.h; p.h = h; game.big = big; }
+function burst(x, y, colour) { if (!calm) for (let i = 0; i < 7; i++) zones[game.z].live.bits.push({ x, y, vx: (i - 3) * 1.1, vy: -5 - (i % 3) * 1.6, t: 0, colour }); }
+
+function hurt(why) {
+  if (game.dying || game.safe > 0 || game.fast > 0) return;
+  if (game.big) { resize(false); game.safe = 90; play('hurt'); return; }
+  die(why);
+}
+function die(why) { if (game.dying) return; game.dying = 1; game.why = why; game.p.vy = -9; song = null; play('death'); }
+function comeBack() {
+  if (--game.lives <= 0) { screen = 'over'; clock = 0; play('over'); return; }
+  const z = zones[0];
+  game.z = 0; C = above;
+  game.p = body(game.saved ? z.save : 2 * T, FLOOR * T - 46);
+  Object.assign(game, { big: false, fast: 0, safe: 90, dying: 0, wall: game.p.x - 500, cam: Math.max(0, game.p.x - W * 0.35) });
+  if (game.time <= 0) game.time = 200;
+  startSong();
+}
+
+function hitBlock(z, c, r) {
+  const t = tile(z, c, r), [x, y] = [c * T + 16, r * T];
+  z.bumps ||= {};
+  if (t === 'Q') {
+    z.grid[r][c] = 'U';
+    const item = z.items_[c];
+    if (item === 'coin') { score(10, x, y - 20); play('coin'); }
+    else { zones[game.z].live.items.push({ kind: item, x: x - 14, y: y - 30, w: 28, h: 28, vx: 1.3, vy: -3 }); play('prompt'); }
+  } else if (t === 'X' && game.big) { z.grid[r][c] = ' '; burst(x, y + 16, C.trim); play('smash'); }
+  else play('bump');
+}
+
+function fall(o, z) {
+  o.vy = Math.min(12, o.vy + 0.5);
+  o.y += o.vy;
+  const r = Math.floor((o.y + o.h) / T), feet = o.y + o.h - o.vy;
+  o.ground = false;
+  if (o.vy >= 0) for (const c of [Math.floor((o.x + 4) / T), Math.floor((o.x + o.w - 4) / T)]) if (solid(z, c, r) || (tile(z, c, r) === 'L' && feet <= r * T + 1)) { o.y = r * T - o.h; o.vy = 0; o.ground = true; break; }
+}
+const wallAhead = (o, z) => solid(z, Math.floor((o.vx > 0 ? o.x + o.w : o.x) / T), Math.floor((o.y + o.h - 6) / T));
+function moveFoe(f, z) {
+  f.t++;
+  if (f.dead) { f.dead++; return; }
+  const p = game.p, moves = THEME.foes[f.kind].moves;
+  if (moves === 'fly') {
+    f.x += f.vx;
+    f.y = f.home - 70 + Math.sin(f.t * 0.05) * 34;
+    if (Math.abs(f.x - f.from) > 90) f.vx = -Math.sign(f.x - f.from);
+    return;
+  }
+  if (moves === 'chase' && Math.abs(p.x - f.x) < 230 && Math.abs(p.y - f.y) < 90) f.vx = Math.sign(p.x - f.x || 1) * 2.1;
+  else if (moves !== 'hop') f.vx = Math.sign(f.vx) * 1.1;
+  if (moves === 'hop') { if (f.ground && f.t % 80 === 0) f.vy = -9; if (f.ground && f.t % 80) return void fall(f, z); }
+  const next = Math.floor((f.vx > 0 ? f.x + f.w + 2 : f.x - 2) / T), below = Math.floor((f.y + f.h + 4) / T);
+  const cliff = moves === 'hop' ? !solid(z, next, FLOOR) : f.ground && !solid(z, next, below) && tile(z, next, below) !== 'L';
+  if (wallAhead(f, z) || cliff) f.vx = moves === 'chase' && cliff ? -Math.sign(f.vx) * 0.01 : -f.vx;
+  f.x += f.vx;
+  fall(f, z);
+}
+const touching = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+
+function update() {
+  const g = game, p = g.p, z = live();
+  z.items_ = zones[g.z].items;
+  g.words = g.words.filter((w) => ++w.t < 50);
+  zones[g.z].live.bits = z.bits.filter((b) => { b.x += b.vx; b.y += b.vy; b.vy += 0.4; return ++b.t < 45; });
+  if (g.wipe) {
+    if (++g.wipe.t === 24) {
+      g.z = g.wipe.to; C = g.z ? under : above;
+      g.p = Object.assign(body(g.z ? 2 * T : zones[0].back, FLOOR * T - p.h), { h: p.h });
+      g.cam = Math.max(0, g.p.x - W * 0.35); g.wall = g.p.x - 500; g.safe = 60;
+      if (!g.z && g.p.x > zones[0].save) g.saved = true;
+    }
+    if (g.wipe.t > 48) g.wipe = null;
+    return;
+  }
+  if (g.dying) { g.dying++; p.vy += 0.4; p.y += p.vy; if (g.dying > 100) comeBack(); return; }
+  if (g.done) { if (++g.done > 130) { screen = 'name'; cursor = 0; } return; }
+  if (++g.tick % 40 === 0 && --g.time <= 0) return die('Out of context');
+
+  if (held.left || held.right) touchRun++; else touchRun = 0;
+  const input = { ...held, run: held.run || (touch && touchRun > 22) };
+  const gust = RULE.wind ? Math.sin(g.tick / 110) * RULE.wind : 0;
+  const did = step(p, input, z, gust);
+  if (did.jumped) play('jump');
+  if (did.hit) hitBlock(z, ...did.hit);
+  if (held.left !== held.right) g.face = held.right ? 1 : -1;
+  g.walk = p.ground && Math.abs(p.vx) > 0.4 ? g.walk + Math.abs(p.vx) : 0;
+  if (p.ground) g.chain = 0;
+  if (g.safe > 0) g.safe--;
+  if (g.fast > 0) g.fast--;
+  if (p.y > ROWS * T + 20) return die('Lost the thread');
+
+  if (RULE.chase && g.z === 0) {
+    g.wall = Math.max(g.wall + RULE.chase, p.x - 900);
+    if (g.wall > p.x + 8) return die('Swept away');
+  }
+  for (const c of z.coins) if (!c.got && Math.abs(c.x - p.x - p.w / 2) < 27 && Math.abs(c.y - p.y - p.h / 2) < p.h / 2 + 11) { c.got = true; score(10, c.x, c.y - 10); play('coin'); }
+  for (const o of z.items) {
+    if (o.got) continue;
+    if (wallAhead(o, z)) o.vx = -o.vx;
+    o.x += o.vx; fall(o, z);
+    if (!touching(p, o)) continue;
+    o.got = true; score(50, o.x, o.y - 26); play('prompt');
+    if (o.kind === 'prompt') { if (!g.big) resize(true); say('System prompt', p.x, p.y - 34); }
+    else { g.fast = 480; say('Extended thinking', p.x, p.y - 34); }
+  }
+  for (const f of z.foes) {
+    if (Math.abs(f.x - g.cam - W / 2) > W) continue;
+    moveFoe(f, z);
+    if (f.dead || !touching(p, f)) continue;
+    if (g.fast > 0) { f.dead = 1; score(100, f.x, f.y); play('stomp'); burst(f.x + 16, f.y + 16, C.foe); }
+    else if (p.vy > 0 && p.y + p.h - p.vy <= f.y + 16) { f.dead = 1; p.vy = held.jump ? -11 : -7; g.chain = Math.min(4, g.chain + 1); g.safe = Math.max(g.safe, 6); score(50 * 2 ** g.chain, f.x, f.y); play('stomp'); burst(f.x + 16, f.y + 16, C.foe); }
+    else hurt('Hallucinated');
+  }
+  const door = nearDoor();
+  if (door && held.down && p.ground) { g.wipe = { t: 0, to: door.to === 'in' ? 1 : 0 }; held.down = false; play('door'); }
+  if (g.z === 0 && !g.saved && p.x > z.save) { g.saved = true; say('Context saved', z.save + 20, 7 * T); play('save'); }
+  if (g.z === 0 && p.x > z.finish) { g.bonus = [g.time * 5, g.lives * 500]; g.score += g.bonus[0] + g.bonus[1]; g.done = 1; song = null; play('done'); }
+  g.cam += (Math.max(0, Math.min(z.w * T - W, p.x - W * (g.face > 0 ? 0.35 : 0.5))) - g.cam) * 0.1;
+}
+const nearDoor = () => game && zones[game.z].doors.find((d) => Math.abs(d.x + T - game.p.x - 17) < 40);
+
+// ── Drawing ──────────────────────────────────────────────────────────────────
+const canvas = document.getElementById('game'), ctx = canvas.getContext('2d');
+let W = 800, H = 480, K = 1;
+function fit() {
+  const box = document.getElementById('stage').getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  const shape = box.width / box.height;
+  // Narrow screens see more sky, not less level.
+  W = Math.max(400, Math.min(1100, Math.round(480 * shape))); H = Math.round(W / shape);
+  K = Math.max(1, Math.min(4, Math.ceil(box.width * (devicePixelRatio || 1) / W)));
+  canvas.width = W * K; canvas.height = H * K;
+  if (game) game.cam = Math.max(0, Math.min(zones[game.z].w * T - W, game.cam));
+}
+const rect = (x, y, w, h, c) => { ctx.fillStyle = c; const [a, b] = [Math.round(x * K), Math.round(y * K)]; ctx.fillRect(a, b, Math.round((x + w) * K) - a, Math.round((y + h) * K) - b); };
+const inks = () => ({ x: C.ground, f: C.foe, w: '#ffffff', k: INK, o: ORANGE, s: C.sky, g: C.ground, b: C.block, t: C.trim, c: C.coin });
+function art(rows, x, y, size, flip) {
+  const ink = inks();
+  (rows || []).slice(0, 16).forEach((row, r) => {
+    const cells = String(row).slice(0, 16);
+    for (let c = 0; c < cells.length;) {
+      const key = cells[c]; let n = 1;
+      while (cells[c + n] === key) n++;
+      if (ink[key]) rect(x + (flip ? cells.length - c - n : c) * size, y + r * size, n * size, size, ink[key]);
+      c += n;
+    }
+  });
+}
+const LETTERS = { A: 'ehvhh', B: 'uhuhu', C: 'fgggf', D: 'uhhhu', E: 'vgugv', F: 'vgugg', G: 'fgjhf', H: 'hhvhh', I: 'v444v', J: '111he', K: 'hisih', L: 'ggggv', M: 'hrlhh', N: 'hpljh', O: 'ehhhe', P: 'uhugg', Q: 'ehlid', R: 'uhuih', S: 'fge1u', T: 'v4444', U: 'hhhhe', V: 'hhha4', W: 'hhlrh', X: 'ha4ah', Y: 'ha444', Z: 'v248v', 0: 'ehhhe', 1: '4c44e', 2: 'u1egv', 3: 'u1e1u', 4: 'hhv11', 5: 'vgu1u', 6: 'fguhe', 7: 'v1244', 8: 'ehehe', 9: 'ehf1u', '.': '00004', ',': '00048', '!': '44404', '?': 'e1604', "'": '44000', '’': '44000', '-': '00e00', '+': '04e40', ':': '04040', '/': '1248g', '#': 'avava', '%': 'p248j', '>': '84248', '<': '24842', _: '0000v', '↑': '4el44', '↓': '44le4', '←': '48v84', '→': '42v24' };
+const plain = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+/** Pixel letters. Shrinks to fit the screen. */
+function text(words, x, y, size, colour = C.text, align = 'center') {
+  words = plain(words);
+  while (size > 1.5 && words.length * 6 * size > W - 24) size -= 0.5;
+  const wide = (words.length * 6 - 1) * size;
+  let left = align === 'center' ? x - wide / 2 : align === 'right' ? x - wide : x;
+  for (const letter of words) {
+    [...(LETTERS[letter] || '')].forEach((row, r) => { const bits = parseInt(row, 32); for (let c = 0; c < 5; c++) if (bits & (16 >> c)) rect(left + c * size, y + r * size, size, size, colour); });
+    left += 6 * size;
+  }
+}
+/** Something on a screen you can click or tap. */
+function pick(words, x, y, size, go, main) {
+  const w = plain(words).length * 6 * size + 28, h = 5 * size + 24, [fill, ink] = main ? [ORANGE, INK] : [C.ground, light(C.ground) > 0.3 ? INK : '#ffffff'];
+  rect(x - w / 2, y, w, h, fill); text(words, x, y + 12, size, ink);
+  picks.push({ x: x - w / 2, y, w, h, go });
+}
+function drawClaudio(x, y, size, { face = 1, walk = 0, air = false, blink = false, colour = ORANGE } = {}) {
+  const at = (cx, cy, w, h, c) => rect(x + (face < 0 ? 8 - cx - w : cx) * size, y + cy * size, w * size, h * size, c);
+  at(1, 0, 6, 1, colour); at(0, 1, 8, 5, colour); at(1, 6, 6, 1, colour);
+  const stride = air ? -1 : Math.floor(walk / 26) % 2;
+  if (air) { at(0, 7, 2, 1, colour); at(6, 7, 2, 1, colour); } else if (walk && stride) { at(2, 7, 2, 1, colour); at(5, 6.5, 2, 1, colour); } else { at(1, 7, 2, 1, colour); at(5, 7, 2, 1, colour); }
+  if (blink) { at(4, 3, 1, 0.5, INK); at(6, 3, 1, 0.5, INK); } else { at(4, 2, 1, 2, INK); at(6, 2, 1, 2, INK); }
+  const hat = (THEME.hat || []).slice(0, 6);
+  if (hat.length) art(hat, x + (8 - Math.max(...hat.map((r) => r.length))) / 2 * size, y - (hat.length - 1) * size, size, face < 0);
+}
+const token = (x, y, t) => { const w = calm ? 13 : 13 * (0.35 + 0.65 * Math.abs(Math.cos(t * 0.05))); rect(x - w / 2, y - 11, w, 22, C.coin); };
+
+function backdrop(cam, t) {
+  rect(0, 0, W, H, C.sky);
+  const rows = THEME.decor?.length ? THEME.decor : ['..xxxx..', 'xxxxxxxx'];
+  const size = 9, gap = 270, slide = cam * 0.3, first = Math.floor(slide / gap);
+  for (let i = first - 1; i < first + W / gap + 2; i++) { const n = Math.abs(i * 7919) % 97; art(rows, i * gap + (n % 5) * 26 - slide, 56 + (n % 4) * 27 + Math.max(0, H - 480) * ((n % 3) + 1) / 4, size); }
+  const falls = { snow: [1, 0.5, 5], rain: [9, -1.5, 3], embers: [-1.2, 0.6, 4], stars: [0, 0, 4], dust: [0.1, 2.4, 4] }[THEME.weather];
+  if (falls && !(game?.z && screen === 'play')) for (let i = 0; i < 46; i++) {
+    const [vy, vx, s] = falls, m = calm ? 0 : t, x = ((i * 197.3 + vx * m * (1 + (i % 3) * 0.3) - cam * (0.35 + (i % 3) * 0.12)) % (W + 40) + W + 40) % (W + 40) - 20, y = ((i * 131.7 + vy * m * (1 + (i % 4) * 0.2)) % H + H) % H;
+    rect(x, y, s - (i % 2), THEME.weather === 'rain' ? 14 : s - (i % 2), THEME.weather === 'embers' ? C.trim : THEME.weather === 'rain' ? C.ground : mix(C.sky, C.text, 0.55));
+  }
+}
+function drawTiles(z, cam) {
+  for (let c = Math.floor(cam / T); c <= (cam + W) / T + 1; c++) for (let r = 0; r < ROWS; r++) {
+    const t = tile(z, c, r), x = c * T, y = r * T;
+    if (t === ' ') continue;
+    if (c >= z.w && r < FLOOR) continue;
+    if (t === 'G') { rect(x, y, T, T, C.ground); if (r === FLOOR) rect(x, y, T, 9, C.trim); }
+    else if (t === 'L') { rect(x, y, T, 15, RULE.spring ? C.coin : C.block); if (RULE.spring) rect(x + 6, y + 15, T - 12, 5, C.ground); }
+    else rect(x, y, T, T, { B: C.block, Q: C.coin, X: C.trim, U: C.ground }[t]);
+  }
+}
+function drawDoor(x, bottom, out) {
+  rect(x - 6, bottom - 92, 76, 92, C.block); rect(x + 2, bottom - 84, 60, 84, INK);
+  text('>', x + 20, bottom - 60, 4, C.coin); if (calm || clock % 60 < 36) rect(x + 34, bottom - 44, 18, 4, C.coin);
+  if (out) text('OUT', x + 32, bottom - 112, 2.5);
+}
+function drawWorld() {
+  const g = game, z = live(), p = g.p, cam = Math.round(g.cam * K) / K, lift = H - 480;
+  backdrop(cam, clock);
+  ctx.save(); ctx.translate(-Math.round(cam * K), Math.round(lift * K));
+  drawTiles(z, cam);
+  for (const d of z.doors) drawDoor(d.x, FLOOR * T, d.to === 'out');
+  if (g.z === 0) {
+    rect(z.save, FLOOR * T - 110, 6, 110, C.block); rect(z.save + 6, FLOOR * T - 110, 34, 24, g.saved ? ORANGE : C.ground);
+    rect(z.finish, FLOOR * T - 220, 8, 220, C.block);
+    art(['cc......', 'cccc....', 'cccccc..', 'cccccccc', 'cccccc..', 'cccc....', 'cc......'], z.finish + 8, FLOOR * T - 220, 7);
+  }
+  for (const c of z.coins) if (!c.got && Math.abs(c.x - cam - W / 2) < W) token(c.x, c.y, clock + c.x);
+  for (const o of z.items) if (!o.got) {
+    if (o.kind === 'prompt') { rect(o.x, o.y, 28, 28, '#ffffff'); rect(o.x + 5, o.y + 6, 18, 4, INK); rect(o.x + 5, o.y + 13, 12, 4, INK); rect(o.x + 5, o.y + 20, 15, 4, ORANGE); }
+    else art(['...cc...', '..ccc...', '.ccc....', 'cccccccc', '....ccc.', '...ccc..', '...cc...'], o.x - 2, o.y, 4);
+  }
+  for (const f of z.foes) {
+    const { art: rows, moves } = THEME.foes[f.kind], size = 38 / Math.max(6, ...rows.map((r) => r.length));
+    if (f.dead) { if (f.dead < 20) rect(f.x, f.y + 24, 34, 8, C.foe); continue; }
+    const bob = calm || moves === 'fly' ? 0 : f.ground === false ? 0 : Math.floor(f.t / 10) % 2 * 2;
+    art(rows, f.x - 3, f.y + 32 - rows.length * size + bob, size, f.vx > 0);
+  }
+  const hidden = g.safe > 0 && !g.dying && Math.floor(g.safe / 5) % 2;
+  if (!hidden) {
+    const size = p.h / 8 + 0.25;
+    drawClaudio(p.x + p.w / 2 - size * 4, p.y + p.h - size * 8, size, { face: g.face, walk: g.walk, air: !p.ground || g.dying, blink: clock % 190 < 7, colour: g.fast > 0 && (calm || clock % 12 < 6) ? C.coin : ORANGE });
+  }
+  for (const b of z.bits) rect(b.x - 4, b.y - 4, 8, 8, b.colour);
+  if (RULE.chase && g.z === 0 && g.wall > cam - 80) {
+    rect(cam - 20, -lift, g.wall - cam + 20, H, C.trim);
+    for (let y = -lift; y < 480; y += 24) rect(g.wall, y, 10 + 12 * Math.abs(Math.sin(y + (calm ? 0 : Math.floor(clock / 8)))), 24, C.trim);
+  }
+  for (const w of g.words) text(w.text, w.x, w.y - w.t * 0.5, 2.5);
+  const door = nearDoor();
+  if (door && !g.dying) { rect(door.x - 34, FLOOR * T - 128, 132, 24, C.ground); text('↓ to enter', door.x + 32, FLOOR * T - 121, 2, light(C.ground) > 0.3 ? INK : '#ffffff'); }
+  ctx.restore();
+  if (RULE.dark) {
+    const [x, y, s] = [p.x - cam + 17, p.y + lift + 23, 20], dark = mix(C.sky, '#000000', 0.75);
+    for (let a = 0; a < W; a += s) for (let b = 0; b < H; b += s) { const far = Math.hypot(a + s / 2 - x, b + s / 2 - y); if (far > 190) { ctx.globalAlpha = far > 235 ? 0.93 : 0.6; rect(a, b, s, s, dark); } }
+    ctx.globalAlpha = 1;
+  }
+  drawHud();
+  if (g.dying > 12) { rect(0, H / 2 - 60, W, 60, INK); text(g.why, W / 2, H / 2 - 40, 4, '#ffffff'); }
+  if (g.done > 20) { rect(0, H / 2 - 84, W, 104, INK); text('Response complete', W / 2, H / 2 - 64, 4, '#ffffff'); text(`${g.bonus[0]} for spare context`, W / 2, H / 2 - 32, 2.5, C.coin); text(`${g.bonus[1]} for lives left`, W / 2, H / 2 - 12, 2.5, C.coin); }
+  if (g.wipe) {
+    const t = g.wipe.t < 24 ? g.wipe.t / 24 : 2 - g.wipe.t / 24, n = Math.ceil(W / 48);
+    for (let i = 0; i <= n; i++) { const h = H * Math.max(0, Math.min(1, t * 1.6 - (i % 5) * 0.12)); rect(i * 48, i % 2 ? 0 : H - h, 48, h, INK); }
+    if (g.wipe.t > 14 && g.wipe.t < 36) text(g.wipe.to ? THEME.zone || 'Below' : 'Back up', W / 2, H / 2 - 10, 4, '#ffffff');
+  }
+}
+function drawHud() {
+  const g = game;
+  rect(12, 14, 9, 16, C.coin); text(String(g.score), 28, 14, 3, C.text, 'left');
+  const wide = Math.min(120, W * 0.2), x = W - 92 - wide, low = g.time < 80, lives = Math.min(W / 2 - 40, x - 100);
+  for (let i = 0; i < 3; i++) { if (i < g.lives) miniClaudio(lives + i * 28, 12); else rect(lives + i * 28, 20, 20, 4, C.ground); }
+  text('Context', x + wide, 28, 1.5, C.text, 'right');
+  rect(x, 14, wide, 9, C.ground); rect(x, 14, wide * Math.min(1, g.time / 400), 9, low ? C.trim : C.block);
+}
+const miniClaudio = (x, y) => { const hat = THEME.hat; THEME.hat = []; drawClaudio(x, y, 2.5); THEME.hat = hat; };
+
+function drawTitle() {
+  const t = calm ? 0 : Math.min(clock, 290);
+  backdrop(0, t);
+  const floor = H - 96;
+  rect(0, floor, W, 96, C.ground); rect(0, floor, W, 9, C.trim);
+  const edge = Math.max(0, (W - 760) / 2);
+  for (let i = 0; i < 4; i++) rect(edge + 18 + i * T, floor - (i + 1) * T, T, (i + 1) * T, C.block);
+  if (W > 560) { const x = W - edge - 178; ['Q', 'X', 'Q'].forEach((k, i) => rect(x + i * (T + 3), floor - 5.4 * T, T, T, k === 'Q' ? C.coin : C.trim)); token(x + 16, floor - 6.3 * T, t); token(x + 86, floor - 6.3 * T, t + 9); }
+  const size = 8, x = W > 560 ? W - edge - 160 : W - 104, hop = calm || clock > 290 ? 0 : Math.abs(Math.sin(clock * 0.07)) * 18;
+  drawClaudio(x, floor - 8 * size - hop, size, { face: -1, air: hop > 3, blink: !calm && clock < 290 && clock % 120 < 7 });
+  const big = Math.min(8, (W - 40) / 78), y = Math.max(54, H / 2 - 190);
+  text('Super Claudio', W / 2, y, big); text('Brothers', W / 2, y + big * 6.6, big);
+  text(themeName, W / 2, y + big * 14.6, 4, C.coin);
+  text(RULE.says || THEME.tagline || '', W / 2, y + big * 14.6 + 32, 2);
+  pick('Play', W / 2, y + big * 14.6 + 58, 4, begin, true);
+  pick('Leaderboard', W / 2, floor + 26, 2.5, () => { mine = null; screen = 'board'; void loadBoard(); });
+}
+function drawOver() {
+  backdrop(0, 0);
+  drawClaudio(W / 2 - 32, H / 2 - 170, 8, { blink: true });
+  text('Context limit reached', W / 2, H / 2 - 70, 5); text(`${game.score} points`, W / 2, H / 2 - 22, 3, C.coin);
+  pick('Try again', W / 2, H / 2 + 20, 4, begin, true); pick('Quit', W / 2, H / 2 + 84, 2.5, () => { screen = 'title'; clock = 0; C = above; });
+}
+function drawName() {
+  C = above;
+  backdrop(0, 0);
+  text('Enter your initials', W / 2, H / 2 - 150, 4); text(`${game.score} points`, W / 2, H / 2 - 112, 3, C.coin);
+  initials.forEach((letter, i) => {
+    const x = W / 2 + (i - 1) * 84, on = i === cursor;
+    rect(x - 34, H / 2 - 44, 68, 76, on ? ORANGE : C.ground); text(letter, x, H / 2 - 27, 8, on || light(C.ground) > 0.3 ? INK : '#ffffff');
+    text('↑', x, H / 2 - 70, 4); text('↓', x, H / 2 + 44, 4);
+    picks.push({ x: x - 40, y: H / 2 - 84, w: 80, h: 40, go: () => { cursor = i; turn(1); } }, { x: x - 40, y: H / 2 + 32, w: 80, h: 44, go: () => { cursor = i; turn(-1); } }, { x: x - 34, y: H / 2 - 44, w: 68, h: 76, go: () => { cursor = i; } });
+  });
+  pick('Save', W / 2, H / 2 + 92, 4, () => void sendScore(), true);
+}
+const turn = (by) => { const all = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'; initials[cursor] = all[(all.indexOf(initials[cursor]) + by + all.length) % all.length]; };
+function drawBoard() {
+  C = above;
+  rect(0, 0, W, H, C.sky);
+  const wide = Math.min(620, W - 32), left = (W - wide) / 2, top = Math.max(16, H / 2 - 222), dates = W > 560;
+  text('Leaderboard', W / 2, top + 8, 5);
+  if (board.state !== 'ready') text(board.state === 'loading' ? 'Loading' : 'Can’t reach the leaderboard', W / 2, H / 2 - 40, 3);
+  else if (!board.rows.length) text('No scores yet', W / 2, H / 2 - 40, 3);
+  let marked = false;
+  board.rows.forEach((row, i) => {
+    const y = top + 52 + i * 31, me = !marked && mine?.rank && row.initials === mine.initials && row.score === mine.score;
+    if (me) marked = true;
+    rect(left, y, wide, 28, me ? ORANGE : i % 2 ? C.sky : C.ground);
+    const ink = me ? INK : light(i % 2 ? C.sky : C.ground) > 0.3 ? INK : '#ffffff';
+    text(i + 1, left + 34, y + 8, 2.5, ink, 'right'); text(String(row.initials).slice(0, 3), left + 48, y + 8, 2.5, ink, 'left');
+    text(row.score, left + 170, y + 8, 2.5, ink, 'right');
+    const name = String(row.theme || 'Version 1');
+    text(name.slice(0, dates ? 24 : Math.floor((wide - 194) / 12)), left + 190, y + 9, 2, ink, 'left');
+    if (dates) text(new Date(row.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' }), left + wide - 10, y + 9, 2, ink, 'right');
+  });
+  const y = top + 372;
+  if (mine && board.state === 'ready') text(mine.failed ? 'Your score wasn’t saved' : `You’re number ${mine.rank} with ${mine.score}`, W / 2, y, 2.5, C.coin);
+  if (mine && board.state !== 'loading') { pick('Play again', W / 2 - 72, y + 24, 2.5, begin, true); pick('Back', W / 2 + 74, y + 24, 2.5, () => { screen = 'title'; clock = 0; }); } else if (!mine) pick('Back', W / 2, y + 24, 2.5, () => { screen = 'title'; clock = 0; }, true);
+}
+function draw() {
+  picks = [];
+  if (screen === 'title') drawTitle();
+  else if (screen === 'over') drawOver();
+  else if (screen === 'name') drawName();
+  else if (screen === 'board') drawBoard();
+  else {
+    drawWorld();
+    if (screen === 'pause') { ctx.globalAlpha = 0.7; rect(0, 0, W, H, INK); ctx.globalAlpha = 1; text('Paused', W / 2, H / 2 - 70, 6, '#ffffff'); pick('Carry on', W / 2, H / 2 - 10, 4, () => pause(false), true); pick('Quit', W / 2, H / 2 + 54, 2.5, () => { screen = 'title'; clock = 0; C = above; song = null; }); }
+  }
+  const down = document.querySelector('[data-key=down]'), show = screen === 'play' && !!nearDoor();
+  if (down.hidden === show) down.hidden = !show;
+  canvas.style.touchAction = screen === 'play' ? 'none' : 'pan-y';
+  document.getElementById('corner').style.color = C.text;
+  document.getElementById('pad').style.visibility = screen === 'play' ? '' : 'hidden';
+  document.getElementById('pause').hidden = screen !== 'play' && screen !== 'pause';
+}
+
+// ── Input ────────────────────────────────────────────────────────────────────
+let touch = matchMedia('(pointer: coarse)').matches;
+if (touch) document.body.dataset.touch = '';
+const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', KeyZ: 'jump', Space: 'jump', ShiftLeft: 'run', ShiftRight: 'run', ArrowDown: 'down', KeyS: 'down' };
+const letGo = () => { for (const k in held) held[k] = false; };
+function pause(on) { if (on && screen === 'play') { screen = 'pause'; letGo(); } else if (!on && screen === 'pause') { wake(); screen = 'play'; } }
+function mute() {
+  loud = !loud; wake();
+  try { localStorage.setItem('claudio-sound', loud ? 'on' : 'off'); } catch {}
+  showSound();
+}
+function showSound() {
+  const b = document.getElementById('sound');
+  b.setAttribute('aria-pressed', loud);
+  b.innerHTML = `<svg width="18" height="18" viewBox="0 0 9 9"><path d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3z${loud ? 'M5 3h1v3H5zM7 1h1v7H7z' : 'M5 3h1v1H5zM6 4h1v1H6zM7 3h1v1H7zM5 5h1v1H5zM7 5h1v1H7z'}"/></svg>`;
+}
+document.getElementById('pause').innerHTML = '<svg width="18" height="18" viewBox="0 0 9 9"><path d="M1 1h3v7H1zM5 1h3v7H5z"/></svg>';
+document.getElementById('pause').onclick = () => { pause(screen === 'play'); canvas.focus({ preventScroll: true }); };
+document.getElementById('sound').onclick = () => { mute(); canvas.focus({ preventScroll: true }); };
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target instanceof HTMLButtonElement && (e.code === 'Enter' || e.code === 'Space')) return;
+  if (KEYS[e.code] && !e.code.startsWith('Shift') && !(screen === 'title' && e.code !== 'Space')) e.preventDefault();
+  if (screen === 'play' && KEYS[e.code]) { held[KEYS[e.code]] = true; return; }
+  if (e.repeat && !['ArrowUp', 'ArrowDown'].includes(e.code)) return;
+  const go = e.code === 'Enter';
+  if (screen === 'name') {
+    if (/^[a-z0-9]$/i.test(e.key)) { initials[cursor] = e.key.toUpperCase(); cursor = Math.min(2, cursor + 1); }
+    if (e.code === 'ArrowLeft' || e.code === 'Backspace') cursor = Math.max(0, cursor - 1);
+    if (e.code === 'ArrowRight') cursor = Math.min(2, cursor + 1);
+    if (e.code === 'ArrowUp') turn(1);
+    if (e.code === 'ArrowDown') turn(-1);
+    if (go) void sendScore();
+    return;
+  }
+  if (e.code === 'KeyM') return mute();
+  if (screen === 'play' || screen === 'pause') { if (e.code === 'KeyP' || e.code === 'Escape' || (go && screen === 'pause')) pause(screen === 'play'); return; }
+  if (screen === 'title') { if (go || e.code === 'Space') begin(); if (e.code === 'KeyL') { mine = null; screen = 'board'; void loadBoard(); } return; }
+  if (screen === 'over' && clock > 30 && (go || e.code === 'Space')) begin();
+  else if (screen === 'board' && (go || e.code === 'Escape' || e.code === 'KeyL') && board.state !== 'loading') { screen = 'title'; clock = 0; }
+});
+addEventListener('keyup', (e) => { if (KEYS[e.code]) held[KEYS[e.code]] = false; });
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.focus({ preventScroll: true });
+  if (e.pointerType === 'touch' && !touch) { touch = true; document.body.dataset.touch = ''; fit(); }
+});
+const pickAt = (e) => { const box = canvas.getBoundingClientRect(), [x, y] = [(e.clientX - box.left) / box.width * W, (e.clientY - box.top) / box.height * H]; return picks.find((q) => x > q.x && x < q.x + q.w && y > q.y && y < q.y + q.h); };
+// Click, not pointerdown: iPhones only allow sound once the finger lifts, and a swipe should scroll the page.
+canvas.addEventListener('click', (e) => pickAt(e)?.go());
+canvas.addEventListener('pointermove', (e) => { canvas.style.cursor = pickAt(e) ? 'pointer' : ''; });
+for (const b of document.querySelectorAll('[data-key]')) {
+  const set = (on) => (e) => { e.preventDefault(); held[b.dataset.key] = on; b.classList.toggle('down', on); if (on) { wake(); try { b.setPointerCapture(e.pointerId); } catch {} } };
+  b.addEventListener('pointerdown', set(true));
+  for (const end of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(end, set(false));
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+addEventListener('blur', () => { letGo(); pause(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); void audio?.ctx.suspend(); } });
+addEventListener('resize', fit);
+// Inside another page, scrolling away pauses it.
+new IntersectionObserver(([seen]) => { if (!seen.isIntersecting) pause(true); }).observe(canvas);
+new ResizeObserver(fit).observe(document.getElementById('stage'));
+
+// ── Loop ─────────────────────────────────────────────────────────────────────
+// Sixty steps a second, whatever the screen's refresh rate.
+let before = 0, owed = 0;
+function frame(now) {
+  owed = Math.min(owed + now - before, 100); before = now;
+  while (owed >= 1000 / 60) { owed -= 1000 / 60; clock++; if (screen === 'play') update(); }
+  if (screen === 'play') keepPlaying();
+  draw();
+  requestAnimationFrame(frame);
+}
+document.title = `${themeName}: Super Claudio Brothers`;
+document.body.style.background = above.ground;
+showSound(); fit(); requestAnimationFrame(frame);
+/** For pages that put the game in a frame. Call start from a click, so sound is allowed. */
+window.claudio = { start: () => { canvas.focus({ preventScroll: true }); if (screen !== 'play') begin(); }, pause: () => pause(true), fixed: zones.map((z) => z.fixed) };
+</script>
+</body>
+</html>
