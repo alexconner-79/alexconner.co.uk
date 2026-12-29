@@ -11,10 +11,10 @@ const gremlin = (x: number): Bit[] => [[x + 0.15, 4.95, 0.8, 0.2, foe], [x, 5.15
 const pieces: { code: string; says: string; bits: Bit[] }[] = [
   { code: 'up 4', says: 'Four steps up, then a drop', bits: [...floor(), ...steps(3, 4), token(6, 0.8)] },
   { code: 'gap 3', says: 'A pit, three blocks wide', bits: [...floor(0, 4.5), ...floor(7.5), token(5.5, 2)] },
-  { code: 'flat 7 +a', says: 'Seven blocks of ground, with the first foe', bits: [...floor(), ...gremlin(5.5)] },
-  { code: 'blocks 3', says: 'Blocks to hit from below. Power-ups hide in some of them', bits: [...floor(), [4.5, 1.5, 1, 1, coin], [5.5, 1.5, 1, 1, trim], [6.5, 1.5, 1, 1, coin]] },
-  { code: 'ledges 2', says: 'Platforms over a long pit', bits: [...floor(0, 1), ...floor(11), [2.5, 4, 3, 0.45, block], token(3.5, 2.5), [7, 3, 3, 0.45, block], token(8, 1.5)] },
-  { code: 'hill 3', says: 'Up and down again', bits: [...floor(), ...steps(2.5, 3), [5.5, 3, 1, 3, block], [6.5, 4, 1, 2, block], [7.5, 5, 1, 1, block]] },
+  { code: 'flat 7 +a', says: 'Seven blocks of ground, with a hallucination on it', bits: [...floor(), ...gremlin(5.5)] },
+  { code: 'blocks 3', says: 'Three blocks to hit from below. Some hide power-ups', bits: [...floor(), [4.5, 1.5, 1, 1, coin], [5.5, 1.5, 1, 1, trim], [6.5, 1.5, 1, 1, coin]] },
+  { code: 'ledges 2', says: 'Two platforms over a pit', bits: [...floor(0, 1), ...floor(11), [2.5, 4, 3, 0.45, block], token(3.5, 2.5), [7, 3, 3, 0.45, block], token(8, 1.5)] },
+  { code: 'hill 3', says: 'Three steps up, then three down', bits: [...floor(), ...steps(2.5, 3), [5.5, 3, 1, 3, block], [6.5, 4, 1, 2, block], [7.5, 5, 1, 1, block]] },
 ];
 
 /** Six of the pieces a level is made from, drawn, with the words that make them. */

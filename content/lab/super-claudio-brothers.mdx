@@ -23,13 +23,15 @@ export const metadata = {
 
 <Section variant="lab-story">
 
-## The skill is the point
+## What it does
 
-The game above is what comes out. What I made is the skill that makes it. You run one command in Claude Code, pick a theme or type your own, and Claude designs you a game: the level, the characters, the music, and one rule that changes how it plays. It opens in your browser as a single file that's yours to keep.
+Run one command in Claude Code and pick a theme, or type your own. Claude designs the level, the characters, the music and a rule that changes how the game plays, such as low gravity or an icy floor. You get a game that opens in your browser, as a single file you can keep or send to someone.
 
-The seven games on this page are examples. Yours will be different.
+The seven on this page are examples, and yours will be different.
 
-You play as Claudio, and it's all a joke about how Claude works. You collect tokens and jump on hallucinations. A system prompt makes you bigger. Your time is your context window, and when it runs out, so do you.
+You play as Claudio, and the whole thing is a joke about how Claude works. You collect tokens and jump on hallucinations. System prompts make you bigger. Your time limit is the context window.
+
+Everyone plays a different game but shares one leaderboard. Your theme's name goes next to your score, so it also shows what other people have made. Finish a level to get on it. The ones on this page count.
 
 </Section>
 
@@ -37,51 +39,33 @@ You play as Claudio, and it's all a joke about how Claude works. You collect tok
 
 ## What Claude writes
 
-This is the whole theme for the game at the top of the page. Pick another one and it changes.
+This is the full theme for the game you've picked on this page. Switch games and it changes.
 
 <ThemeCode />
 
-It's about 20 lines. The other 800 or so are the engine, which Claude never reads. That keeps it quick, and it means Claude's effort goes into the design and not into rebuilding a jump that already works.
+A theme is about 20 lines. The engine is around 800, and Claude never reads it. That makes it quick, and it leaves Claude to work on the design.
 
 </Section>
 
 <Section variant="lab-story">
 
-## A level is a list
+## How a level is made
 
-Claude can't see the level it's making, so asking it for a grid of coordinates gives you platforms in odd places. Instead, it writes a list of pieces in the order you'll meet them, like a set list. The engine does the measuring.
+Claude can't see a level while it's writing one. Version 1 asked it for coordinates anyway. Now it writes a list of pieces in the order you'll reach them, like a set list, and the engine works out the positions.
 
 <Pieces />
 
-</Section>
-
-<Section variant="lab-story">
-
-## It plays the level first
-
-A made-up level can turn out to be impossible, and you'd only find out after your third go at the same gap. So the game plays it before you do. It tries jumps from every landing until it finds a way to the end, using the same running and jumping code you get. If a piece can't be passed, it's swapped for flat ground.
-
-It takes about a tenth of a second, before the title screen appears.
+A level written this way could still be impossible, so the game plays it before you do. It uses the same running and jumping code as you, and tries jumps from every landing until it reaches the end. If it gets stuck, the piece in the way becomes flat ground. All of that takes about a tenth of a second, before the title screen appears.
 
 </Section>
 
 <Section variant="lab-story">
 
-## One leaderboard
+## What changed in version 2
 
-Everyone plays a different game, but there's one global leaderboard for all of them. Your theme's name goes next to your score, so the board is also a list of what people have made.
+Version 1 changed the colours, Claudio's hat and the layout. The enemies, the music and the rules never changed, so it was the same game in different clothes. It ran at a different speed depending on your screen, and it didn't work on a phone.
 
-Finish the level to get on it. The games on this page count too.
-
-</Section>
-
-<Section variant="lab-story">
-
-## What version 1 got wrong
-
-The first version changed the colours, the hat and where the platforms went. Everything else stayed the same, so every game felt like the same one in different clothes. It also ran at a different speed depending on your screen, and it couldn't be played on a phone.
-
-Version 2 is a new engine. It's drawn in the flat blocks I'd made for its cover on this site, which looked better than the game did.
+The cover I made for this site looked better than the game. So I rebuilt the game to look like the cover.
 
 </Section>
 
@@ -95,7 +79,7 @@ Paste this into your terminal, then run `/super-claudio-brothers` in Claude Code
 git clone https://github.com/alexconner-79/super-claudio-brothers.git ~/super-claudio-brothers && cp -r ~/super-claudio-brothers/skills/super-claudio-brothers ~/.claude/skills/
 ```
 
-The code is on [GitHub](https://github.com/alexconner-79/super-claudio-brothers).
+The code is on [GitHub](https://github.com/alexconner-79/super-claudio-brothers), under an MIT licence.
 
 </Section>
 
