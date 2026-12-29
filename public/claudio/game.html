@@ -61,7 +61,11 @@ const THEMES = {
     { moves: 'fly', art: ['f......f', 'ff.ff.ff', 'ffffffff', '.fkffkf.', '.ffffff.', '..f..f..'] },
     { moves: 'hop', art: ['.ff..ff.', '.kf..kf.', '.ffffff.', 'ffwffwff', 'ffffffff', 'f.f..f.f'] },
   ],
-  music: { tempo: 132, scale: 'minor', root: 57, voice: 'square', tune: '1 . 5 . 4 3 . 5 | 6 . 5 3 . 1 . . | 4 . 6 . 8 7 . 5 | 3 . 2 . 5 . . .', bass: '1 6 4 5' },
+  music: {
+    tempo: 160, scale: 'major', root: 60, voice: 'square',
+    tune: '1 1 . 1 . 3 5 . | 5 . . . 3 . . . | 1 . . 3 . 5 6 . | 5 . 3 . 4 3 2 . | 8 . 5 . 3 . . 5 | 6 . 4 . 5 . 3 . | 1 . 2 . 7 . 6 . | 5 . 3 . 1 . . .',
+    bass: '1 . 5 . 1 . 5 . | 3 . 5 . 3 . 5 . | 4 . 6 . 4 . 6 . | 5 . 1 . 5 . 1 . | 1 . 3 . 5 . 3 . | 4 . 6 . 5 . 3 . | 6 . 4 . 5 . 3 . | 1 . 5 . 1 . . .',
+  },
   level: 'coins 5, up 4, blocks 3 +a, gap 3, flat 7 +a, ledge 4, tower 2, blocks 5 +c, ledges 3, hill 3, flat 8 +a +b, high 4, gap 4, down 4, blocks 4 +c, ledges 4, tower 3, coins 6 +b, up 5, gap 3, flat 9 +a +c, blocks 3, hill 4',
   below: 'coins 8, ledge 5 +a, up 3, ledges 3, blocks 5 +c, tower 3, coins 8 +b, hill 3, high 5',
 },
@@ -79,7 +83,11 @@ const THEMES = {
     { moves: 'fly', art: ['ff....ff', '.ff..ff.', '..ffff..', '..kffk..', '...cc...'] },
     { moves: 'chase', art: ['.f....f.', '.ffffff.', 'ffwffwff', 'fffkkfff', 'ffffffff', 'ffwwwwff', 'ff....ff'] },
   ],
-  music: { tempo: 116, scale: 'major', root: 60, voice: 'triangle', tune: '5 . 8 . 7 5 . 3 | 4 . 6 . 5 . . . | 3 . 5 . 8 7 . 5 | 6 . 4 . 5 . . .', bass: '1 4 1 5' },
+  music: {
+    tempo: 132, scale: 'major', root: 60, voice: 'triangle',
+    tune: '5 . 8 . 7 5 . 3 | 4 . 6 . 5 . . . | 3 . 5 . 8 7 . 5 | 6 . 4 . 5 . . . | 5 . 8 . 9 8 . 5 | 6 . 8 . 7 . . . | 4 . 6 5 . 4 . 2 | 3 . 2 . 1 . . .',
+    bass: '1 . 5 . 1 . 5 . | 4 . 6 . 1 . 5 . | 1 . 5 . 6 . 3 . | 4 . 2 . 5 . 5 . | 1 . 5 . 1 . 5 . | 4 . 6 . 5 . 7 . | 4 . 1 . 5 . 2 . | 1 . 5 . 1 . . .',
+  },
   level: 'coins 6, hill 2, flat 8 +a, gap 2, ledge 5, blocks 5 +a, down 3, ledges 2, coins 8 +c, up 3, gap 3, high 5, flat 6 +b, tower 2, blocks 3 +c, hill 3, ledges 3, flat 9 +a +b, gap 3, ledge 4, coins 6 +c, up 4, blocks 5, gap 2, coins 5',
   below: 'coins 8, down 2, ledges 2, flat 7 +c, blocks 5, hill 2, coins 9 +a, ledge 5',
 },
@@ -97,7 +105,11 @@ const THEMES = {
     { moves: 'fly', art: ['...bb...', '..bbbb..', '..bkkb..', 'ffffffff', 'f.f..f.f'] },
     { moves: 'walk', art: ['...ff...', '..ffff..', '.fwwwwf.', '.fwkkwf.', '.fwwwwf.', '..ffff..', '.f.ff.f.'] },
   ],
-  music: { tempo: 96, scale: 'pentatonic', root: 55, voice: 'sine', tune: '1 . . 3 . 5 . . | 6 . . 5 . . 3 . | 4 . . 6 . 8 . . | 7 . 5 . . . . .', bass: '1 1 4 3' },
+  music: {
+    tempo: 120, scale: 'pentatonic', root: 55, voice: 'sine',
+    tune: '1 . . 3 . 5 . . | 6 . . 5 . . 3 . | 4 . . 6 . 8 . . | 7 . 5 . . . . . | 1 . . 3 . 5 . . | 6 . . 8 . . 9 . | 8 . 6 . 5 . 3 . | 4 . 2 . 1 . . .',
+    bass: '1 . . 4 . . 1 . | 1 . . 4 . . 1 . | 4 . . 6 . . 4 . | 3 . . 5 . . 3 . | 1 . . 4 . . 1 . | 2 . . 4 . . 2 . | 3 . . 5 . . 4 . | 1 . . 4 . . . .',
+  },
   level: 'coins 6, gap 5, high 5, ledges 4, flat 7 +a, tower 4, gap 5, blocks 5 +c, ledges 5, hill 5, coins 8 +a +b, high 7, gap 5, up 5, ledges 6, blocks 4 +c, tower 4, flat 8 +a, gap 5, hill 5, ledges 4, coins 7 +b, tower 3, gap 4',
   below: 'coins 8, tower 4, ledges 4, high 6 +a, gap 5, blocks 5 +c, hill 4',
 },
@@ -114,7 +126,11 @@ const THEMES = {
     { moves: 'walk', art: ['f..ff..f', 'ffffffff', 'fkkffkkf', 'ffffffff', 'fwfwfwff', '.ffffff.', '.ff..ff.'] },
     { moves: 'hop', art: ['...tt...', '..tcct..', '.tcccct.', '.tkcckt.', 'tcccccct', '.tttttt.'] },
   ],
-  music: { tempo: 160, scale: 'phrygian', root: 52, voice: 'sawtooth', tune: '1 1 . 2 1 . 5 . | 1 1 . 2 3 . 2 . | 1 1 . 2 1 . 6 . | 5 . 4 . 3 . 2 .', bass: '1 1 2 1' },
+  music: {
+    tempo: 176, scale: 'phrygian', root: 52, voice: 'sawtooth',
+    tune: '1 1 . 2 1 . 5 . | 1 1 . 2 3 . 2 . | 1 1 . 2 1 . 6 . | 5 . 4 . 3 . 2 . | 8 8 . 7 8 . 5 . | 6 6 . 5 4 . 3 . | 1 1 . 2 1 . 5 . | 4 3 . 2 1 . . .',
+    bass: '1 . 1 . 5 . 1 . | 1 . 1 . 5 . 2 . | 1 . 1 . 5 . 1 . | 2 . 2 . 6 . 2 . | 1 . 1 . 5 . 1 . | 4 . 4 . 8 . 4 . | 1 . 1 . 5 . 1 . | 2 . 2 . 1 . 1 .',
+  },
   level: 'coins 8, gap 2, blocks 3, up 3, gap 3, flat 8 +a, ledges 2, coins 6, hill 3, blocks 5 +a, gap 3, ledge 5, tower 2, flat 7 +b, ledges 3, coins 6, up 4, gap 3, high 4 +a, down 3, blocks 3, gap 3, flat 8 +a +b, hill 3, ledges 2, coins 5',
   below: 'coins 8, blocks 5, ledges 3, flat 8 +a, up 4, coins 6 +b, tower 3',
 },
@@ -131,7 +147,11 @@ const THEMES = {
     { moves: 'fly', art: ['..ffff..', '.ffffff.', '.fkffkf.', '.ffffff.', '.ffkkff.', '.ffffff.', '.f.ff.f.'] },
     { moves: 'chase', art: ['.t....t.', '.tttttt.', 'ttwttwtt', 'tttttttt', 't.tttt.t', '..t..t..'] },
   ],
-  music: { tempo: 104, scale: 'harmonic', root: 50, voice: 'square', tune: '1 . 3 . 5 . 7 . | 8 . . 7 . . 5 . | 6 . 4 . 2 . 4 . | 5 . 3 . 2 . 1 .', bass: '1 6 4 5' },
+  music: {
+    tempo: 128, scale: 'harmonic', root: 50, voice: 'square',
+    tune: '1 . 3 . 5 . 7 . | 8 . . 7 . . 5 . | 6 . 4 . 2 . 4 . | 5 . 3 . 2 . 1 . | 1 . 3 . 5 . 7 . | 8 . . 9 . . 10 . | 9 . 7 . 6 . 4 . | 2 . 7 . 8 . . .',
+    bass: '1 . 5 . 1 . 5 . | 1 . 5 . 3 . 5 . | 4 . 8 . 4 . 6 . | 5 . 7 . 5 . 7 . | 1 . 5 . 1 . 5 . | 6 . 3 . 6 . 3 . | 4 . 2 . 4 . 2 . | 5 . 7 . 1 . . .',
+  },
   level: 'coins 6, up 3, flat 6 +b, ledge 5, blocks 3, gap 2, coins 6 +a, hill 3, ledges 2, blocks 5 +b, tower 3, gap 3, high 4, flat 9 +a +b, down 4, ledges 3, coins 7, blocks 3 +a, gap 3, hill 4, ledge 4 +b, up 4, coins 6',
   below: 'coins 7, tower 2, blocks 5 +b, ledges 3, hill 3, coins 8 +a, ledge 4',
 },
@@ -148,7 +168,11 @@ const THEMES = {
     { moves: 'hop', art: ['..ffff..', '.ffffff.', 'ffwffwff', 'ffkffkff', 'ffffffff', 'ffffffff'] },
     { moves: 'walk', art: ['.bb..bb.', '.bbbbbb.', 'bbwbbwbb', 'bbbkkbbb', 'bbbbbbbb', 'bb.bb.bb'] },
   ],
-  music: { tempo: 152, scale: 'major', root: 62, voice: 'square', tune: '1 3 5 . 8 . 5 . | 6 . 4 . 5 . . . | 1 3 5 . 9 . 8 . | 7 . 5 . 8 . . .', bass: '1 4 1 5' },
+  music: {
+    tempo: 172, scale: 'major', root: 62, voice: 'square',
+    tune: '1 3 5 . 8 . 5 . | 6 . 4 . 5 . . . | 1 3 5 . 9 . 8 . | 7 . 5 . 6 . . . | 4 6 8 . 10 . 8 . | 7 5 7 . 9 . 7 . | 8 . 5 . 6 . 4 . | 3 . 2 . 1 . . .',
+    bass: '1 . 5 . 1 . 5 . | 4 . 8 . 1 . 5 . | 1 . 5 . 1 . 5 . | 5 . 7 . 6 . 3 . | 4 . 8 . 4 . 8 . | 5 . 7 . 5 . 7 . | 1 . 5 . 4 . 6 . | 5 . 7 . 1 . . .',
+  },
   level: 'coins 6, ledge 5, blocks 3 +a, ledges 3, tower 3, flat 7 +b, high 5, gap 4, ledges 4, coins 6 +a, hill 3, blocks 5 +b, ledges 5, up 4, gap 4, high 6, flat 8 +a +b, ledges 3, tower 4, blocks 4 +a, ledge 5, hill 4, coins 5',
   below: 'coins 8, ledges 4, blocks 5 +b, high 6, hill 3, coins 7 +a, ledges 3',
 },
@@ -165,7 +189,11 @@ const THEMES = {
     { moves: 'fly', art: ['ff....ff', '.ffffff.', '.fkffkf.', '...cc...', '..ffff..'] },
     { moves: 'walk', art: ['..ffff..', '.ffffff.', 'fkffffkf', 'ffffffff', '.f.ff.f.'] },
   ],
-  music: { tempo: 124, scale: 'dorian', root: 55, voice: 'triangle', tune: '1 . 2 3 . 5 . 4 | 3 . 2 . 1 . . . | 5 . 6 7 . 8 . 7 | 6 . 5 . 4 . 2 .', bass: '1 7 4 5' },
+  music: {
+    tempo: 148, scale: 'dorian', root: 55, voice: 'triangle',
+    tune: '1 . 2 3 . 5 . 4 | 3 . 2 . 1 . . . | 5 . 6 7 . 8 . 7 | 6 . 5 . 4 . . . | 1 . 2 3 . 5 . 8 | 9 . 8 . 7 . . . | 6 . 7 6 . 4 . 2 | 3 . 2 . 1 . . .',
+    bass: '1 . 5 . 1 . 5 . | 4 . 6 . 1 . 5 . | 1 . 5 . 3 . 5 . | 4 . 8 . 4 . 6 . | 1 . 5 . 1 . 5 . | 7 . 4 . 7 . 4 . | 4 . 6 . 5 . 7 . | 1 . 5 . 1 . . .',
+  },
   level: 'coins 6, gap 2, up 3, blocks 3 +b, ledges 2, flat 8 +a, tower 3, gap 3, ledge 5, hill 3, coins 6 +b, ledges 3, blocks 5 +a, down 3, high 4, gap 3, flat 8 +a +b, up 4, ledges 2, blocks 3, tower 2, gap 3, coins 7 +b, hill 4',
   below: 'coins 8, ledge 5, ledges 3, blocks 5 +b, tower 3, coins 8 +a, hill 2',
 }
@@ -176,6 +204,8 @@ const THEME = THEMES[new URLSearchParams(location.search).get('theme')] || THEME
 // ── Numbers to play with ─────────────────────────────────────────────────────
 const T = 32, ROWS = 15, FLOOR = 12, INK = '#222222', ORANGE = '#f26a1b';
 const MAX = { run: 5.2, walk: 3.4 };
+/** Steps a second, on every screen. Version 1 took one for each time the screen refreshed, and was tuned at 120. */
+const SPEED = 120;
 /** One rule can bend how a level works. `says` appears on the title screen. */
 const RULES = {
   none: {},
@@ -408,29 +438,36 @@ function wake() {
     void audio.ctx.resume();
   } catch {}
 }
-function note(from, to, length, { wave = 'square', volume = 0.08, at = 0 } = {}) {
+function note(from, to, length, { wave = 'square', volume = 0.12, at = 0, hold } = {}) {
   if (!audio) return;
-  const { ctx, out } = audio, t = Math.max(ctx.currentTime, at || ctx.currentTime), osc = ctx.createOscillator(), gain = ctx.createGain();
+  const { ctx, out } = audio, t = Math.max(ctx.currentTime, at), osc = ctx.createOscillator(), gain = ctx.createGain();
   osc.type = wave;
   osc.frequency.setValueAtTime(from, t);
-  if (to !== from) osc.frequency.exponentialRampToValueAtTime(to, t + length);
+  if (to !== from) osc.frequency.linearRampToValueAtTime(to, t + length);
   gain.gain.setValueAtTime(volume, t);
-  gain.gain.exponentialRampToValueAtTime(0.0008, t + length);
+  // Notes in the music hold and then stop. Everything else dies away.
+  if (hold) { gain.gain.setValueAtTime(volume, t + length * 0.8); gain.gain.linearRampToValueAtTime(0, t + length * 0.95); } else gain.gain.exponentialRampToValueAtTime(0.001, t + length);
   osc.connect(gain).connect(out);
-  osc.start(t); osc.stop(t + length + 0.02);
+  osc.start(t); osc.stop(t + length);
 }
-const run = (notes, gap, wave) => notes.forEach((f, i) => f && note(f, f, gap * 1.6, { wave, at: audio?.ctx.currentTime + i * gap }));
+/** A little tune: pairs of pitch and length, where 0 is a rest. `bend` slides each note down. */
+function jingle(notes, { wave = 'square', volume = 0.12, bend = 1, cut = 1 } = {}) {
+  let at = audio?.ctx.currentTime ?? 0;
+  for (const [f, length] of notes) { if (f) note(f, f * bend, length * cut, { wave, volume, at }); at += length; }
+}
 const sounds = {
-  jump: () => note(260, 560, 0.13), coin: () => { note(880, 880, 0.06, { volume: 0.05 }); note(1320, 1320, 0.12, { volume: 0.05, at: audio?.ctx.currentTime + 0.06 }); },
-  stomp: () => note(240, 70, 0.12, { volume: 0.12 }), bump: () => note(150, 110, 0.08), smash: () => note(300, 50, 0.18, { wave: 'sawtooth', volume: 0.1 }),
-  prompt: () => run([262, 330, 392, 523, 659], 0.06, 'triangle'), door: () => run([392, 330, 262, 196], 0.07), save: () => run([523, 0, 784], 0.08),
-  hurt: () => note(420, 130, 0.25, { wave: 'sawtooth' }), death: () => run([440, 415, 392, 330, 262, 196], 0.13), over: () => run([330, 311, 294, 277, 262, 0, 131], 0.2, 'triangle'),
-  done: () => run([392, 494, 587, 784, 0, 587, 784, 988], 0.1),
+  jump: () => note(300, 600, 0.12), coin: () => note(700, 1100, 0.14, { wave: 'sine', volume: 0.1 }), stomp: () => note(250, 80, 0.1, { volume: 0.15 }),
+  bump: () => note(180, 140, 0.08, { volume: 0.1 }), smash: () => note(300, 100, 0.15, { volume: 0.18 }), hurt: () => note(180, 140, 0.08, { volume: 0.1 }),
+  prompt: () => jingle([261, 294, 329, 392, 523].map((f) => [f, 0.06]), { wave: 'sine', volume: 0.1, cut: 1.6 }),
+  death: () => jingle([[494, 0.15], [440, 0.15], [392, 0.15], [349, 0.15], [330, 0.2], [262, 0.4]], { volume: 0.14, bend: 0.7 }),
+  over: () => jingle([[392, 0.25], [349, 0.25], [330, 0.25], [294, 0.3], [0, 0.15], [262, 0.2], [247, 0.2], [0, 0.1], [220, 0.3], [196, 0.5], [131, 0.7]], { wave: 'sawtooth', volume: 0.13, bend: 0.85 }),
+  done: () => jingle([[523, 0.12], [523, 0.12], [0, 0.12], [523, 0.12], [0, 0.12], [392, 0.12], [523, 0.18], [659, 0.18], [0, 0.06], [784, 0.2], [0, 0.1], [523, 0.15], [659, 0.15], [784, 0.25], [1046, 0.4]], { cut: 0.9 }),
 };
+sounds.door = sounds.save = sounds.prompt;
 const play = (name) => { try { sounds[name](); } catch {} };
 function startSong() {
   if (!audio) return;
-  const m = { tempo: 130, scale: 'minor', root: 57, voice: 'square', tune: '1 . 3 . 5 . 3 .', bass: '1 4', ...THEME.music };
+  const m = { tempo: 130, scale: 'minor', root: 57, voice: 'square', tune: '1 . 3 . 5 . 3 .', bass: '1 . 5 .', ...THEME.music };
   const scale = SCALES[m.scale] || SCALES.minor;
   const words = (s) => String(s).replace(/\|/g, ' ').trim().split(/\s+/).map((v) => (/^\d+$/.test(v) ? +v : 0));
   const hz = (degree, octave) => 440 * 2 ** ((Math.max(40, Math.min(70, m.root)) - 69 + scale[(degree - 1) % scale.length] + 12 * (Math.floor((degree - 1) / scale.length) + octave)) / 12);
@@ -442,11 +479,9 @@ function keepPlaying() {
   if (song.at < now - 0.3) song.at = now + 0.05;
   while (song.at < now + 0.2) {
     const { tune, bass, hz, beat, voice, n, at } = song, speed = game?.fast > 0 ? 0.7 : 1;
-    const degree = tune[n % tune.length], root = bass[Math.floor(n / 8) % bass.length] || 1;
-    if (degree) note(hz(degree, 0), hz(degree, 0), beat * 1.5, { wave: voice, volume: voice === 'triangle' || voice === 'sine' ? 0.07 : 0.03, at });
-    if (n % 2 === 0) note(hz(root + (n % 8 === 6 ? 4 : 0), -1), hz(root + (n % 8 === 6 ? 4 : 0), -1), beat * 1.6, { wave: 'triangle', volume: 0.08, at });
-    if (n % 4 === 0) note(120, 40, 0.09, { wave: 'sine', volume: 0.14, at });
-    if (n % 4 === 2) note(5200, 4200, 0.03, { volume: 0.012, at });
+    const [high, low] = [tune[n % tune.length], bass[n % bass.length]];
+    if (high) note(hz(high, 0), hz(high, 0), beat * speed, { wave: voice, volume: voice === 'triangle' || voice === 'sine' ? 0.1 : 0.06, at, hold: true });
+    if (low) note(hz(low, -1), hz(low, -1), beat * speed, { wave: 'triangle', volume: 0.07, at, hold: true });
     song.at += beat * speed; song.n++;
   }
 }
@@ -504,7 +539,7 @@ function burst(x, y, colour) { if (!calm) for (let i = 0; i < 7; i++) zones[game
 
 function hurt(why) {
   if (game.dying || game.safe > 0 || game.fast > 0) return;
-  if (game.big) { resize(false); game.safe = 90; play('hurt'); return; }
+  if (game.big) { resize(false); game.safe = 170; play('hurt'); return; }
   die(why);
 }
 function die(why) { if (game.dying) return; game.dying = 1; game.why = why; game.p.vy = -9; song = null; play('death'); }
@@ -513,14 +548,13 @@ function comeBack() {
   const z = zones[0];
   game.z = 0; C = above;
   game.p = body(game.saved ? z.save : 2 * T, FLOOR * T - 46);
-  Object.assign(game, { big: false, fast: 0, safe: 90, dying: 0, wall: game.p.x - 500, cam: Math.max(0, game.p.x - W * 0.35) });
+  Object.assign(game, { big: false, fast: 0, safe: 170, dying: 0, wall: game.p.x - 500, cam: Math.max(0, game.p.x - W * 0.35) });
   if (game.time <= 0) game.time = 200;
   startSong();
 }
 
 function hitBlock(z, c, r) {
   const t = tile(z, c, r), [x, y] = [c * T + 16, r * T];
-  z.bumps ||= {};
   if (t === 'Q') {
     z.grid[r][c] = 'U';
     const item = z.items_[c];
@@ -562,25 +596,25 @@ const touching = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h
 function update() {
   const g = game, p = g.p, z = live();
   z.items_ = zones[g.z].items;
-  g.words = g.words.filter((w) => ++w.t < 50);
+  g.words = g.words.filter((w) => ++w.t < 90);
   zones[g.z].live.bits = z.bits.filter((b) => { b.x += b.vx; b.y += b.vy; b.vy += 0.4; return ++b.t < 45; });
   if (g.wipe) {
-    if (++g.wipe.t === 24) {
+    if (++g.wipe.t === 36) {
       g.z = g.wipe.to; C = g.z ? under : above;
       g.p = Object.assign(body(g.z ? 2 * T : zones[0].back, FLOOR * T - p.h), { h: p.h });
-      g.cam = Math.max(0, g.p.x - W * 0.35); g.wall = g.p.x - 500; g.safe = 60;
+      g.cam = Math.max(0, g.p.x - W * 0.35); g.wall = g.p.x - 500; g.safe = 110;
       if (!g.z && g.p.x > zones[0].save) g.saved = true;
     }
-    if (g.wipe.t > 48) g.wipe = null;
+    if (g.wipe.t > 72) g.wipe = null;
     return;
   }
-  if (g.dying) { g.dying++; p.vy += 0.4; p.y += p.vy; if (g.dying > 100) comeBack(); return; }
-  if (g.done) { if (++g.done > 130) { screen = 'name'; cursor = 0; } return; }
-  if (++g.tick % 40 === 0 && --g.time <= 0) return die('Out of context');
+  if (g.dying) { g.dying++; p.vy += 0.4; p.y += p.vy; if (g.dying > 150) comeBack(); return; }
+  if (g.done) { if (++g.done > 280) { screen = 'name'; cursor = 0; } return; }
+  if (++g.tick % 60 === 0 && --g.time <= 0) return die('Out of context');
 
   if (held.left || held.right) touchRun++; else touchRun = 0;
-  const input = { ...held, run: held.run || (touch && touchRun > 22) };
-  const gust = RULE.wind ? Math.sin(g.tick / 110) * RULE.wind : 0;
+  const input = { ...held, run: held.run || (touch && touchRun > 26) };
+  const gust = RULE.wind ? Math.sin(g.tick / 200) * RULE.wind : 0;
   const did = step(p, input, z, gust);
   if (did.jumped) play('jump');
   if (did.hit) hitBlock(z, ...did.hit);
@@ -603,7 +637,7 @@ function update() {
     if (!touching(p, o)) continue;
     o.got = true; score(50, o.x, o.y - 26); play('prompt');
     if (o.kind === 'prompt') { if (!g.big) resize(true); say('System prompt', p.x, p.y - 34); }
-    else { g.fast = 480; say('Extended thinking', p.x, p.y - 34); }
+    else { g.fast = 960; say('Extended thinking', p.x, p.y - 34); }
   }
   for (const f of z.foes) {
     if (Math.abs(f.x - g.cam - W / 2) > W) continue;
@@ -723,10 +757,10 @@ function drawWorld() {
   for (const f of z.foes) {
     const { art: rows, moves } = THEME.foes[f.kind], size = 38 / Math.max(6, ...rows.map((r) => r.length));
     if (f.dead) { if (f.dead < 20) rect(f.x, f.y + 24, 34, 8, C.foe); continue; }
-    const bob = calm || moves === 'fly' ? 0 : f.ground === false ? 0 : Math.floor(f.t / 10) % 2 * 2;
+    const bob = calm || moves === 'fly' ? 0 : f.ground === false ? 0 : Math.floor(f.t / 14) % 2 * 2;
     art(rows, f.x - 3, f.y + 32 - rows.length * size + bob, size, f.vx > 0);
   }
-  const hidden = g.safe > 0 && !g.dying && Math.floor(g.safe / 5) % 2;
+  const hidden = g.safe > 0 && !g.dying && Math.floor(g.safe / 9) % 2;
   if (!hidden) {
     const size = p.h / 8 + 0.25;
     drawClaudio(p.x + p.w / 2 - size * 4, p.y + p.h - size * 8, size, { face: g.face, walk: g.walk, air: !p.ground || g.dying, blink: clock % 190 < 7, colour: g.fast > 0 && (calm || clock % 12 < 6) ? C.coin : ORANGE });
@@ -736,7 +770,7 @@ function drawWorld() {
     rect(cam - 20, -lift, g.wall - cam + 20, H, C.trim);
     for (let y = -lift; y < 480; y += 24) rect(g.wall, y, 10 + 12 * Math.abs(Math.sin(y + (calm ? 0 : Math.floor(clock / 8)))), 24, C.trim);
   }
-  for (const w of g.words) text(w.text, w.x, w.y - w.t * 0.5, 2.5);
+  for (const w of g.words) text(w.text, w.x, w.y - w.t * 0.3, 2.5);
   const door = nearDoor();
   if (door && !g.dying) { rect(door.x - 34, FLOOR * T - 128, 132, 24, C.ground); text('↓ to enter', door.x + 32, FLOOR * T - 121, 2, light(C.ground) > 0.3 ? INK : '#ffffff'); }
   ctx.restore();
@@ -749,9 +783,9 @@ function drawWorld() {
   if (g.dying > 12) { rect(0, H / 2 - 60, W, 60, INK); text(g.why, W / 2, H / 2 - 40, 4, '#ffffff'); }
   if (g.done > 20) { rect(0, H / 2 - 84, W, 104, INK); text('Response complete', W / 2, H / 2 - 64, 4, '#ffffff'); text(`${g.bonus[0]} for spare context`, W / 2, H / 2 - 32, 2.5, C.coin); text(`${g.bonus[1]} for lives left`, W / 2, H / 2 - 12, 2.5, C.coin); }
   if (g.wipe) {
-    const t = g.wipe.t < 24 ? g.wipe.t / 24 : 2 - g.wipe.t / 24, n = Math.ceil(W / 48);
+    const t = g.wipe.t < 36 ? g.wipe.t / 36 : 2 - g.wipe.t / 36, n = Math.ceil(W / 48);
     for (let i = 0; i <= n; i++) { const h = H * Math.max(0, Math.min(1, t * 1.6 - (i % 5) * 0.12)); rect(i * 48, i % 2 ? 0 : H - h, 48, h, INK); }
-    if (g.wipe.t > 14 && g.wipe.t < 36) text(g.wipe.to ? THEME.zone || 'Below' : 'Back up', W / 2, H / 2 - 10, 4, '#ffffff');
+    if (g.wipe.t > 20 && g.wipe.t < 54) text(g.wipe.to ? THEME.zone || 'Below' : 'Back up', W / 2, H / 2 - 10, 4, '#ffffff');
   }
 }
 function drawHud() {
@@ -905,13 +939,25 @@ new IntersectionObserver(([seen]) => { if (!seen.isIntersecting) pause(true); })
 new ResizeObserver(fit).observe(document.getElementById('stage'));
 
 // ── Loop ─────────────────────────────────────────────────────────────────────
-// Sixty steps a second, whatever the screen's refresh rate.
-let before = 0, owed = 0;
+// Movement happens in even steps. Drawing happens as often as the screen allows, part of the way between two steps, so it's smooth at any refresh rate.
+let before = 0, last = 0, owed = 0, trail = [];
+const moving = () => [game.p, ...zones[game.z].live.foes, ...zones[game.z].live.items];
+const remember = () => { trail = moving().map((o) => [o, o.x, o.y]); trail.cam = game.cam; trail.wall = game.wall; };
+function between(t, show) {
+  if (!trail.length || trail[0][0] !== game.p) return show();
+  const now = trail.map(([o, x, y]) => { const was = [o, o.x, o.y]; if (Math.abs(o.x - x) < 40 && Math.abs(o.y - y) < 40) { o.x = x + (o.x - x) * t; o.y = y + (o.y - y) * t; } return was; });
+  const { cam, wall } = game;
+  if (Math.abs(cam - trail.cam) < 40) game.cam = trail.cam + (cam - trail.cam) * t;
+  if (Math.abs(wall - trail.wall) < 40) game.wall = trail.wall + (wall - trail.wall) * t;
+  show();
+  for (const [o, x, y] of now) { o.x = x; o.y = y; }
+  game.cam = cam; game.wall = wall;
+}
 function frame(now) {
-  owed = Math.min(owed + now - before, 100); before = now;
-  while (owed >= 1000 / 60) { owed -= 1000 / 60; clock++; if (screen === 'play') update(); }
-  if (screen === 'play') keepPlaying();
-  draw();
+  owed = Math.min(owed + now - before, 80); before = now;
+  clock += Math.min(6, (now - last) * 0.06); last = now;
+  while (owed >= 1000 / SPEED) { owed -= 1000 / SPEED; if (screen === 'play') { remember(); update(); } }
+  if (screen === 'play') { keepPlaying(); between(owed * SPEED / 1000, draw); } else draw();
   requestAnimationFrame(frame);
 }
 document.title = `${themeName}: Super Claudio Brothers`;
