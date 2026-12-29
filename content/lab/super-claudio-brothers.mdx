@@ -1,4 +1,5 @@
 import { ClaudioDemo } from '@/components/claudio/ClaudioDemo';
+import { Command } from '@/components/claudio/Command';
 import { Pieces } from '@/components/claudio/Pieces';
 import { ThemeCode } from '@/components/claudio/ThemeCode';
 
@@ -75,9 +76,9 @@ The cover I made for this site looked better than the game. So I rebuilt the gam
 
 Paste this into your terminal, then run `/super-claudio-brothers` in Claude Code.
 
-```bash
-git clone https://github.com/alexconner-79/super-claudio-brothers.git ~/super-claudio-brothers && cp -r ~/super-claudio-brothers/skills/super-claudio-brothers ~/.claude/skills/
-```
+<Command>{`git clone https://github.com/alexconner-79/super-claudio-brothers.git \\
+  ~/super-claudio-brothers
+cp -r ~/super-claudio-brothers/skills/super-claudio-brothers ~/.claude/skills/`}</Command>
 
 The code is on [GitHub](https://github.com/alexconner-79/super-claudio-brothers), under an MIT licence.
 
