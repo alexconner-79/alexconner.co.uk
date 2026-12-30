@@ -147,8 +147,6 @@
   .three svg { width: 56px; height: 56px; }
   .sheet { padding: 24px; }
   .points:not(.one) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .flow { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
-  .flow li { min-height: 132px; }
   .chips li { font-size: 17px; line-height: 24px; }
   .pair { gap: 28px; margin-block: 40px; padding: 28px; }
   .steps { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1.9fr) 20px minmax(0, 1fr); gap: 0 8px; }
@@ -183,6 +181,7 @@
   .three li { gap: 44px; padding: 22px; font-size: 22px; line-height: 28px; }
   .points, .flow { gap: 14px; }
   .points li, .flow li { padding: 22px; }
+  .flow { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
   .flow li { min-height: 160px; }
   .flow strong { font-size: 22px; line-height: 28px; }
   .chips { gap: 10px; }

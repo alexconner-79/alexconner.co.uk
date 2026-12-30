@@ -14,3 +14,19 @@ export function BestJargon() {
     } />
   );
 }
+
+/** Go Discover: a question, and the answer that comes back. */
+export function Shipped() {
+  return (
+    <Poster inline background="#004ea8" color="#fff" text="The product shipped." more="Go Discover is now sold commercially through Go Inspire." art={
+      <svg viewBox="0 0 1200 680" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+        <path d="M700 56h400a44 44 0 0 1 44 44v48a44 44 0 0 1-44 44H700a44 44 0 0 1-44-44v-48a44 44 0 0 1 44-44z" fill="#fff" />
+        <rect x="700" y="104" width="300" height="20" rx="10" fill="#004ea8" />
+        <circle cx="1088" cy="124" r="28" fill="#ffb02e" />
+        <path d="M264 232h480a44 44 0 0 1 44 44v76a44 44 0 0 1-44 44H264a44 44 0 0 1-44-44v-76a44 44 0 0 1 44-44z" fill="#79d2cc" />
+        <rect x="268" y="276" width="400" height="20" rx="10" fill="#001836" />
+        <rect x="268" y="324" width="250" height="20" rx="10" fill="#001836" />
+      </svg>
+    } />
+  );
+}
