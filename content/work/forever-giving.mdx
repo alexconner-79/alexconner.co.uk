@@ -1,3 +1,4 @@
+import { DecisionMatrix, Principles, VerificationEngine } from '@/components/story/forever-giving';
 import { BestJargon } from '@/components/story/posters';
 
 export const metadata = {
@@ -148,7 +149,7 @@ None of the above was shipped on instinct. The journeys were prototype-tested wi
 
 </Chapter>
 
-<Chapter title="The operating model" opener={<Picture name="forever-giving/05.webp" alt="Three principles: rules before screens, design-in-code survives handover, and design for the exceptions" radius="var(--r-media)" />}>
+<Chapter title="The operating model" opener={<Principles />}>
 
 <Text>
 
@@ -259,7 +260,7 @@ So instead of failing the onboarding, the check resolves to a state that hands t
 
 </Chapter>
 
-<Chapter title="The KYB Decision Matrix" opener={<Picture name="forever-giving/07.webp" alt="KYB Decision Matrix: eight UK charity legal entity types, showing which are always checked, conditionally checked or sent to manual review" radius="var(--r-media)" />}>
+<Chapter title="The KYB Decision Matrix" opener={<DecisionMatrix />}>
 
 <Text>
 
@@ -292,7 +293,7 @@ This is the part of the work that was platform architecture rather than screen d
 
 </Chapter>
 
-<Chapter title="Under the hood" opener={<Picture name="forever-giving/08.webp" alt="Verification engine: the verification path calls the Charity Commission or Companies House, each response is stored in a snapshot table, and a short cache feeds the FG Admin reviewer" radius="var(--r-media)" />}>
+<Chapter title="Under the hood" opener={<VerificationEngine />}>
 
 <Text>
 

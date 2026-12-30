@@ -1,0 +1,88 @@
+/* Forever Giving's diagrams, as live text. The colours are from the original artwork. */
+.panel { --ink: #1e1254; --pink: #d94b94; margin: 0; padding: 28px 18px; border-radius: var(--r-media); background: linear-gradient(125deg, #87347b, #4b1f63 48%, #1f1652 85%); color: #fff; font-size: 16px; line-height: 23px; text-wrap: pretty; }
+.principles { background: linear-gradient(115deg, #c8408a, #87347b 55%, #3a1c60); }
+
+/* Three principles */
+.steps { display: grid; gap: 14px; padding: 0; list-style: none; }
+.steps li { display: flex; flex-direction: column; gap: 20px; padding: 20px; border: 3px solid #ffffff99; border-radius: 20px; background: #1e125440; }
+.steps b { display: grid; flex: none; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--ink); font-size: 21px; font-weight: 700; }
+.steps strong { display: block; margin-bottom: 8px; font-size: 22px; line-height: 27px; text-wrap: balance; }
+
+/* The matrix. A table from tablet up, a list of cards on phones. */
+.matrix, .matrix :is(thead, tbody, tr, th, td) { display: block; }
+.matrix { width: 100%; text-align: left; }
+.matrix th { font-weight: 400; }
+.matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.matrix .group { padding-bottom: 12px; font-size: 19px; line-height: 25px; font-weight: 700; }
+.matrix tbody + tbody { margin-top: 32px; }
+.matrix tbody tr + tr { padding: 16px 0; border-top: 1px solid #ffffff4d; }
+.matrix tbody tr:last-child { padding-bottom: 0; }
+.name { display: block; font-size: 18px; line-height: 24px; font-weight: 600; text-wrap: balance; }
+.matrix td { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.matrix td[data-none] { display: none; }
+.status { flex: none; padding: 6px 9px; border: 2px solid transparent; border-radius: 10px; color: var(--ink); font-size: 15px; line-height: 20px; font-weight: 700; text-align: center; }
+.status[data-is='always'] { background: #10b981; }
+.status[data-is='maybe'] { border: 2px dashed #f5a623; color: #fff; }
+.status[data-is='person'] { background: #fb7185; }
+
+/* The engine. Reads down on phones and tablets, across on desktop. */
+.title { font-size: 24px; line-height: 29px; font-weight: 600; }
+.title + p { margin: 8px 0 24px; max-width: 640px; }
+.engine, .registers, .last { display: grid; gap: 10px; }
+.box { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 16px; border: 2px solid var(--pink); border-radius: 16px; background: #ffffff14; }
+.box strong { font-size: 18px; line-height: 24px; }
+.box[data-is='cache'] { border-color: #fff; background: #fff; color: var(--ink); }
+.box[data-is='admin'] { border-color: #c23a80; background: #c23a80; }
+.registers { padding: 0; list-style: none; }
+.keep { white-space: nowrap; }
+.arrow { justify-self: center; width: 22px; height: 22px; transform: rotate(90deg); }
+.fan { display: none; }
+
+@media (--tablet) {
+  .panel { padding: 36px; }
+  .steps li { flex-direction: row; gap: 24px; padding: 24px; }
+  .steps b { width: 56px; height: 56px; font-size: 24px; }
+
+  .matrix { display: table; border-collapse: separate; border-spacing: 8px 0; margin: 0 -8px; width: calc(100% + 16px); table-layout: fixed; font-size: 15px; line-height: 20px; }
+  .matrix thead { display: table-header-group; position: static; clip-path: none; }
+  .matrix tbody { display: table-row-group; }
+  .matrix tr { display: table-row; }
+  .matrix :is(th, td), .matrix td[data-none] { display: table-cell; vertical-align: middle; padding: 7px 0; }
+  .matrix thead th { padding-bottom: 8px; font-weight: 700; text-align: center; vertical-align: bottom; }
+  .matrix thead th:first-child { width: 30%; font-size: 22px; line-height: 28px; text-align: left; }
+  .matrix .group { padding: 28px 0 8px; font-size: 17px; line-height: 23px; }
+  .matrix .group span { display: flex; align-items: center; gap: 16px; }
+  .matrix .group span::after { content: ''; flex: 1; border-top: 1px solid #ffffff66; }
+  .name { font-size: 16px; line-height: 21px; }
+  .register { display: none; }
+  .status { display: grid; place-items: center; min-height: 52px; padding: 4px 6px; font-size: 14px; line-height: 18px; }
+  .none { display: block; width: 14px; margin: 0 auto; border-top: 2px solid #ffffff66; }
+
+  .title { font-size: 28px; line-height: 34px; }
+  .registers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (--desktop) {
+  .panel { padding: 64px; font-size: 17px; line-height: 25px; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .steps li { position: relative; flex-direction: column; justify-content: space-between; gap: 56px; padding: 24px; }
+  .steps li + li::before { content: ''; position: absolute; top: 50%; right: calc(100% + 3px); width: 28px; border-top: 2px solid #ffffff99; }
+  .steps strong { font-size: 26px; line-height: 32px; }
+
+  .matrix { border-spacing: 14px 0; margin: 0 -14px; width: calc(100% + 28px); font-size: 16px; line-height: 22px; }
+  .matrix thead th { font-size: 18px; line-height: 24px; }
+  .matrix thead th:first-child { width: 34%; font-size: 32px; line-height: 38px; }
+  .matrix .group { padding: 36px 0 10px; font-size: 19px; line-height: 25px; }
+  .name { font-size: 20px; line-height: 26px; }
+  .status { min-height: 56px; font-size: 16px; line-height: 20px; }
+
+  .title { font-size: 32px; line-height: 38px; }
+  .title + p { margin-bottom: 40px; }
+  .engine { grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1.25fr) 48px minmax(0, 1.35fr) 48px minmax(0, 1.1fr); gap: 0; height: 416px; }
+  .registers { grid-template: repeat(3, 128px) / minmax(0, 1fr); gap: 16px; }
+  .box { padding: 8px 14px; font-size: 15px; line-height: 21px; }
+  .engine > .box:first-child { align-self: center; min-height: 130px; }
+  .engine > .arrow { display: none; }
+  .fan { display: block; width: 48px; height: 416px; }
+  .last { grid-template-rows: minmax(0, 1fr) 28px minmax(0, 1fr); }
+}
