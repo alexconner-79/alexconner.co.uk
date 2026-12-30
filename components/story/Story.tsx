@@ -162,9 +162,9 @@ export function Drawing({ background, inline, title, children }: { background: s
   );
 }
 
-/** A sheet of screens with a white background, on grey so it has an edge. */
-export function Sheet({ children }: { children: ReactNode }) {
-  return <div className={styles.sheet}>{children}</div>;
+/** Padding around an image. Give it the image's own background colour, or it looks like a box inside a box. */
+export function Sheet({ color, children }: { color?: string; children: ReactNode }) {
+  return <div className={styles.sheet} style={{ background: color }}>{children}</div>;
 }
 
 /** Short points as white cards inside a Drawing. */

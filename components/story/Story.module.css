@@ -38,6 +38,7 @@
 .numbers { display: grid; gap: 20px; }
 .numbers > div { padding-top: 16px; border-top: 1px solid var(--line); }
 .numbers dd { margin: 0 0 4px -3px; font-size: 72px; line-height: 74px; }
+.numbers[data-long] dd { font-size: min(72px, 18vw); line-height: 1.03; }
 
 .rows > div { display: grid; gap: 2px; padding: 14px 0; border-top: 1px solid var(--line); }
 .rows dt { font-weight: 700; }

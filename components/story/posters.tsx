@@ -31,6 +31,23 @@ export function Shipped() {
   );
 }
 
+/** The rings behind Super's screens. */
+const rings = (
+  <svg viewBox="0 0 1200 680" fill="none" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <circle cx="1040" cy="60" r="190" stroke="#ffae00" strokeWidth="86" />
+    <circle cx="700" cy="-30" r="150" stroke="#f6420c" strokeWidth="70" />
+    <circle cx="1040" cy="60" r="66" fill="#1e2a2a" />
+  </svg>
+);
+
+export function FourMonths() {
+  return <Poster inline background="#ff8a1f" color="#1e2a2a" text="The MVP launched within 4 months." more="A super fast turnaround from the initial research." art={rings} />;
+}
+
+export function OneLine() {
+  return <Poster inline background="#ff8a1f" color="#1e2a2a" text="“Just one line of code”" more="All major platforms were included in the MVP." art={rings} />;
+}
+
 /** Xertilox: the face scan, and the colours of its wallets. */
 export function VerifyOnce() {
   return (
