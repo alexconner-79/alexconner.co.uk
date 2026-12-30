@@ -85,3 +85,20 @@ for (const { id, name } of themes) {
     expect(low).toEqual([]);
   });
 }
+
+test('the outline shows for the Tab key, around the outside, and never after a click', async ({ page }) => {
+  await page.goto(page_);
+  const frame = page.locator('iframe');
+  await page.frameLocator('iframe').getByRole('status').waitFor({ state: 'attached' });
+  const radius = () => frame.evaluate((el) => getComputedStyle(el).borderRadius);
+  const rounded = await radius();
+  await page.getByRole('button', { name: 'Thin Ice' }).click();
+  await page.frameLocator('iframe').locator('canvas').click({ position: { x: 20, y: 200 } });
+  await expect(frame).not.toHaveAttribute('data-focus');
+  expect(await frame.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('none');
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(frame).toHaveAttribute('data-focus', '');
+  expect(await frame.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
+  expect(await radius()).toBe(rounded);
+});

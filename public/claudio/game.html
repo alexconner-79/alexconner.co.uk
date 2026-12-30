@@ -11,7 +11,7 @@
   #stage { flex: 1; min-height: 0; position: relative; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   canvas:focus { outline: none; }
-  canvas:focus-visible { outline: 4px solid currentColor; outline-offset: -4px; }
+  canvas.ring { outline: 4px solid currentColor; outline-offset: -4px; }
   #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   button { border: 0; border-radius: 0; color: #fff; background: rgb(255 255 255 / .16); cursor: pointer; touch-action: none; }
   button svg { display: block; margin: auto; fill: currentColor; pointer-events: none; }
@@ -953,6 +953,18 @@ for (const b of document.querySelectorAll('[data-key]')) {
   b.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 addEventListener('blur', () => { letGo(); pause(true); });
+// The focus outline is for people using the Tab key, never after a click. In a frame, the page draws it around the
+// outside, so it follows the frame's corners.
+let tabbed = false;
+function ring() {
+  const on = tabbed && document.activeElement === canvas && document.hasFocus();
+  let frame = null;
+  try { frame = window.frameElement; } catch {}
+  if (frame) frame.toggleAttribute('data-focus', on); else canvas.classList.toggle('ring', on);
+}
+addEventListener('keyup', (e) => { if (e.code === 'Tab' && !e.altKey) { tabbed = true; ring(); } });
+addEventListener('pointerdown', () => { tabbed = false; ring(); }, true);
+for (const type of ['focus', 'blur']) { canvas.addEventListener(type, ring); addEventListener(type, ring); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); void audio?.ctx.suspend(); } });
 addEventListener('resize', fit);
 // Inside another page, scrolling away pauses it.

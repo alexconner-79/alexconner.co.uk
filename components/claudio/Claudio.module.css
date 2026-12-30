@@ -1,5 +1,8 @@
 /* Upright on phones, where the game puts its buttons underneath the level. */
 .game { display: block; width: 100%; height: min(620px, 78svh); border: 0; border-radius: var(--r-media); }
+/* The game says when the Tab key has reached it. */
+.game:focus-visible { outline: none; border-radius: var(--r-media); }
+.game[data-focus] { outline: 3px solid var(--ink); outline-offset: 4px; }
 .themes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .themes button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 5px 14px 5px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); color: var(--ink); font: inherit; font-weight: 500; font-size: 15px; cursor: pointer; }
 .themes button:hover { border-color: var(--ink); }
