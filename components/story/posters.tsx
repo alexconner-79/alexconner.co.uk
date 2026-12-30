@@ -30,3 +30,19 @@ export function Shipped() {
     } />
   );
 }
+
+/** Xertilox: the face scan, and the colours of its wallets. */
+export function VerifyOnce() {
+  return (
+    <Poster inline background="#25f5e4" color="#000" text="Verify once, reuse anywhere." more="The app shipped publicly on both app stores." art={
+      <svg viewBox="0 0 1200 680" fill="none" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+        <circle cx="620" cy="140" r="64" fill="#000" />
+        <path d="M592 142l20 20 38-42" stroke="#fff" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M700 140h90M700 140c60 0 60-84 120-84M700 140c60 0 60 84 120 84" stroke="#000" strokeWidth="5" />
+        <circle cx="872" cy="56" r="44" fill="#f0a93b" /><circle cx="846" cy="140" r="44" fill="#fff" /><circle cx="872" cy="224" r="44" fill="#8f8fd8" />
+        <circle cx="1040" cy="140" r="96" stroke="#000" strokeWidth="8" strokeDasharray="4 20" strokeLinecap="round" />
+        <circle cx="1040" cy="140" r="60" fill="#e4f05a" />
+      </svg>
+    } />
+  );
+}
