@@ -44,10 +44,6 @@ export function FourMonths() {
   return <Poster inline background="#ff8a1f" color="#1e2a2a" text="The MVP launched within 4 months." more="A super fast turnaround from the initial research." art={rings} />;
 }
 
-export function OneLine() {
-  return <Poster inline background="#ff8a1f" color="#1e2a2a" text="“Just one line of code”" more="All major platforms were included in the MVP." art={rings} />;
-}
-
 /** Xertilox: the face scan, and the colours of its wallets. */
 export function VerifyOnce() {
   return (
