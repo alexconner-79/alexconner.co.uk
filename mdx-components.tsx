@@ -6,7 +6,9 @@ import { Animation } from '@/components/Animation';
 import { Code } from '@/components/Code';
 import { Picture } from '@/components/Picture';
 import { Video } from '@/components/Video';
-import { CaseStudy, Chapter, Inset, Lead, Numbers, Rows, Text, Wide } from '@/components/story/Story';
+import {
+  BeforeAfter, Cards, CaseStudy, Chapter, Chips, Drawing, Flow, Inset, Lead, Numbers, Rows, Sheet, Text, Wide,
+} from '@/components/story/Story';
 
 /** Everything a page written in MDX can use without importing it. */
 export function useMDXComponents(): MDXComponents {
@@ -16,6 +18,6 @@ export function useMDXComponents(): MDXComponents {
     pre: Code,
     Animation, Article, Columns, Compare, Diagram, Frame, Heading, Media, Panel, Picture, Pills, Quote, Section, Split,
     Stats, Subtitle, Video,
-    CaseStudy, Chapter, Inset, Lead, Numbers, Rows, Text, Wide,
+    BeforeAfter, Cards, CaseStudy, Chapter, Chips, Drawing, Flow, Inset, Lead, Numbers, Rows, Sheet, Text, Wide,
   };
 }

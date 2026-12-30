@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { isValidElement, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import type { MediaName } from '@/lib/media';
 import { BackLink } from '../BackLink';
 import { HeroTransition } from '../HeroTransition';
@@ -9,13 +9,17 @@ import styles from './Story.module.css';
 type CaseStudyProps = {
   title: string;
   summary: string;
-  hero: { name: MediaName; alt: string };
+  /** A second line under the summary. */
+  intro?: string;
+  /** A button under the title, such as a prototype. Opens in a new tab, so people keep their place in the story. */
+  action?: { label: string; href: string };
+  hero: { name: MediaName; alt: string } | ReactElement;
   facts: { label: string; value: string }[];
   children: ReactNode;
 };
 
 /** A case study: title, lead image and facts, then the story in chapters. */
-export function CaseStudy({ title, summary, hero, facts, children }: CaseStudyProps) {
+export function CaseStudy({ title, summary, intro, action, hero, facts, children }: CaseStudyProps) {
   return (
     <div className={styles.page}>
       <main id="main" tabIndex={-1}>
@@ -23,8 +27,10 @@ export function CaseStudy({ title, summary, hero, facts, children }: CaseStudyPr
         <header className={styles.top}>
           <h1>{title}</h1>
           <p>{summary}</p>
+          {intro && <p>{intro}</p>}
+          {action && <a className={styles.action} href={action.href} target="_blank" rel="noopener">{action.label}<span className="sr-only"> (opens in a new tab)</span></a>}
         </header>
-        <HeroTransition><Picture {...hero} priority radius="var(--r-media)" /></HeroTransition>
+        <HeroTransition>{isValidElement(hero) ? hero : <Picture {...(hero as { name: MediaName; alt: string })} priority radius="var(--r-media)" />}</HeroTransition>
         <dl className={styles.facts}>
           {facts.map(({ label, value }) => (
             <div key={label}>
@@ -95,10 +101,10 @@ export function Inset(props: ShownProps) {
   return <Shown {...props} className={`${styles.wide} ${styles.inset}`} />;
 }
 
-/** Results, across the page. */
+/** Results, across the page. Long ones, such as 500,000+, are set smaller so three still fit in a row. */
 export function Numbers({ items }: { items: { value: string; label: string }[] }) {
   return (
-    <dl className={styles.numbers}>
+    <dl className={styles.numbers} data-long={items.some(({ value }) => value.length > 5) || undefined}>
       {items.map(({ value, label }) => (
         <div key={label}>
           <dt>{label}</dt>
@@ -152,6 +158,56 @@ export function Drawing({ background, inline, title, children }: { background: s
     <div className={`${styles.drawing} ${inline ? styles.inline : ''}`} style={{ background }}>
       {title && <h3>{title}</h3>}
       {children}
+    </div>
+  );
+}
+
+/** A sheet of screens with a white background, on grey so it has an edge. */
+export function Sheet({ children }: { children: ReactNode }) {
+  return <div className={styles.sheet}>{children}</div>;
+}
+
+/** Short points as white cards inside a Drawing. */
+export function Cards({ items, one }: { items: { title?: string; text?: string }[]; one?: boolean }) {
+  return (
+    <ul className={`${styles.points} ${one ? styles.one : ''}`}>
+      {items.map(({ title, text }) => (
+        <li key={title ?? text}>
+          {title && <strong>{title}</strong>}
+          {text && <span>{text}</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A sequence inside a Drawing, read left to right. The last step stands out. */
+export function Flow({ items, accent, ink }: { items: { title: string; text?: string }[]; accent: string; ink: string }) {
+  return (
+    <ol className={styles.flow} style={{ '--n': items.length, '--accent': accent, '--accent-ink': ink } as CSSProperties}>
+      {items.map(({ title, text }) => (
+        <li key={title}>
+          <strong>{title}</strong>
+          {text && <span>{text}</span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Names inside a Drawing. */
+export function Chips({ items }: { items: string[] }) {
+  return <ul className={styles.chips}>{items.map((name) => <li key={name}>{name}</li>)}</ul>;
+}
+
+type Shot = { name: MediaName; alt: string };
+
+/** A wireframe beside the design it became. */
+export function BeforeAfter({ before, after }: { before: Shot; after: Shot }) {
+  return (
+    <div className={styles.pair}>
+      <figure><Picture {...before} sizes="280px" radius="var(--r-inset)" /><figcaption>Wireframe</figcaption></figure>
+      <figure><Picture {...after} sizes="280px" radius="var(--r-inset)" /><figcaption>Revised design</figcaption></figure>
     </div>
   );
 }
