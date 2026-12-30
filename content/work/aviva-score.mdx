@@ -1,32 +1,40 @@
+import { OneDashboard, QuestionSet, SavingsPots } from '@/components/story/aviva';
+
 export const metadata = {
   title: 'Aviva Score',
   description: 'Taking a web proof of concept for money and health scores into the MyAviva app',
 };
 
-<Article
+<CaseStudy
   title={metadata.title}
-  summary="Taking a web proof of concept for money and health scores into the MyAviva app"
+  summary="Taking a web proof of concept for money and health scores into the MyAviva app."
   hero={{
     name: 'aviva-score/01.webp',
     alt: 'Three Aviva Score screens: the introduction, a score of 722, and a question about your home',
   }}
   facts={[
     { label: 'Client', value: 'Aviva' },
-    { label: 'My Role', value: 'Principal Product Designer' },
-    { label: 'Contribution', value: 'UX Design\nUI Design\nDesign System' },
     { label: 'Date', value: 'Q1–3 2025' },
+    { label: 'Contribution', value: 'UX Design\nUI Design\nDesign System' },
+    { label: 'My Role', value: 'Principal Product Designer' },
   ]}
 >
 
-<Section variant="story">
+<Chapter title="Background">
 
-## Background
+<Text>
 
-Aviva Score is a free tool in the MyAviva app. You answer questions about your money and your health, and it gives you a score that shows where you're well covered and where you're exposed. Goals and tasks then help you improve it. It's live in the MyAviva app on iOS and Android.
+<Lead>
 
-Score started life as a proof of concept built as a responsive website. My job was the native app: rework the structure for iOS and Android, redesign every screen for phone and tablet on Aviva's ION design system, and design the parts a proof of concept never has to deal with.
+Aviva Score is a free tool in the MyAviva app. You answer questions about your money and your health, and it gives you a score that shows where you’re well covered and where you’re exposed. Goals and tasks then help you improve it. It’s live in the MyAviva app on iOS and Android.
 
-<Stats
+</Lead>
+
+Score started life as a proof of concept built as a responsive website. My job was the native app: rework the structure for iOS and Android, redesign every screen for phone and tablet on Aviva’s ION design system, and design the parts a proof of concept never has to deal with.
+
+</Text>
+
+<Numbers
   items={[
     { value: '1M+', label: 'MyAviva downloads on Google Play store' },
     { value: '4.6', label: 'Average from 52k Apple App Store ratings' },
@@ -34,57 +42,47 @@ Score started life as a proof of concept built as a responsive website. My job w
   ]}
 />
 
-</Section>
+<Wide>
+  <Picture name="aviva-score/02.webp" alt="A woman by a window, the Aviva logo, and close-ups of the Aviva Score app" radius="var(--r-media)" />
+</Wide>
 
-<Section variant="story">
+</Chapter>
 
-<Media width={1280}>
-  <Picture
-    name="aviva-score/02.webp"
-    alt="A woman by a window, the Aviva logo, and close-ups of the Aviva Score app"
-    radius="var(--r-media)"
-    sizes="(min-width: 1360px) 1280px, 100vw"
-  />
-</Media>
+<Chapter title="Approach">
 
-</Section>
+<Text>
 
-<Section variant="story">
+The proof of concept was organised like a website. Its second level had ten items: separate dashboards and goal pages for Money, Health and Home, plus Tasks, a Health landing page and an explainer. That reads fine in a browser menu. In an app it’s a list of dead ends.
 
-## Approach
+<OneDashboard />
 
-The proof of concept was organised like a website. Its second level had ten items: separate dashboards and goal pages for Money, Health and Home, plus Tasks, a Health landing page and an explainer. That reads fine in a browser menu. In an app it's a list of dead ends.
+I rebuilt the structure around one global dashboard with three tabs: Money, Health and Home. Goals, tasks and tools now sit inside the tab they belong to, so people stay in context instead of jumping between top-level pages. The explainer, “What does this mean”, stays one tap from the score, because a number on its own tells you very little.
 
-I rebuilt the structure around one global dashboard with three tabs: Money, Health and Home. Goals, tasks and tools now sit inside the tab they belong to, so people stay in context instead of jumping between top-level pages. The explainer, "What does this mean", stays one tap from the score, because a number on its own tells you very little.
+</Text>
 
-</Section>
+<Wide about="Level 1 is the global dashboard, My Score. Level 2 is the Money, Health and Home tabs, What does this mean, and Settings. Money holds the Budget Calculator (monthly outgoings breakdown, essential and non-essential household expenses), the Savings Pots landing page (how to create a Savings Pot, related articles), Savings Pots (emergency, short term and long term), Financial Foundations (The Basics, Smart Savings, Financial Future), Money goals (setting and editing goals) and Tasks (available, started and complete). Health holds The Body Coach, Health goals and Tasks. Settings holds Terms of use, the Privacy and Cookie Notice, and Delete my Score account.">
+  <Picture name="aviva-score/03.webp" alt="App structure: one global dashboard leading to Money, Health and Home tabs, What does this mean, and Settings" radius="var(--r-media)" />
+</Wide>
 
-<Section variant="story">
-
-<Media width={1280}>
-  <Picture
-    name="aviva-score/03.webp"
-    alt="App structure: one global dashboard leading to Money, Health and Home tabs, What does this mean, and Settings"
-    radius="var(--r-media)"
-    sizes="(min-width: 1360px) 1280px, 100vw"
-  />
-</Media>
-
-</Section>
-
-<Section variant="story">
+<Text>
 
 ### The question set
 
 The score is only as good as the answers behind it, and the money questions ask about things people rarely think about in one sitting: dependants, mortgage or rent, life cover, income protection, when they expect to draw their pension.
 
-I rebuilt the money question set for phone and tablet. It opens with three triage questions, then works through sections on you, your financial health, household costs, home payments, dependants, life cover and income protection. Every screen has its default, filled and error states, and the terms people are least likely to know have a tooltip that explains them without leaving the question. The last step asks which money goals matter most to you, and that choice decides the goals and tasks you see next.
+I rebuilt the money question set for phone and tablet.
 
-</Section>
+</Text>
 
-<Section variant="story">
+<Wide><QuestionSet /></Wide>
 
-<Media width={1280}>
+<Text>
+
+Every screen has its default, filled and error states, and the terms people are least likely to know have a tooltip that explains them without leaving the question. The last step asks which money goals matter most to you, and that choice decides the goals and tasks you see next.
+
+</Text>
+
+<Wide>
   <Video
     name="aviva-score/video-1.mp4"
     poster="aviva-score/video-1.webp"
@@ -92,23 +90,17 @@ I rebuilt the money question set for phone and tablet. It opens with three triag
     description="Someone answers questions about their dependants, home and costs, one at a time, until the section is finished."
     radius="var(--r-media)"
   />
-</Media>
+</Wide>
 
-</Section>
-
-<Section variant="story">
+<Text>
 
 ### Goals and tasks
 
-Score turns your answers into goals, and each goal comes with tasks. I designed the native flows for seven money goals, from keeping your family home if you weren't around to building an education fund for your child, plus creating a savings goal. Each one covers the empty state, adding and removing tasks, tasks in progress and the point where there's nothing left to add.
+Score turns your answers into goals, and each goal comes with tasks. I designed the native flows for seven money goals, from keeping your family home if you weren’t around to building an education fund for your child, plus creating a savings goal. Each one covers the empty state, adding and removing tasks, tasks in progress and the point where there’s nothing left to add.
 
-Some tasks point to an Aviva product, like income protection or mortgage protection. Others ask you to do something yourself, like setting up a back-up fund. For that one I designed a card that suggests a target from your take-home pay, so "build a back-up fund" becomes a number you can aim for.
+</Text>
 
-</Section>
-
-<Section variant="story">
-
-<Media width={1280}>
+<Wide>
   <Video
     name="aviva-score/video-2.mp4"
     poster="aviva-score/video-2.webp"
@@ -116,44 +108,33 @@ Some tasks point to an Aviva product, like income protection or mortgage protect
     description="Someone explores a mortgage protection task from the Money dashboard and marks it as complete."
     radius="var(--r-media)"
   />
-</Media>
+</Wide>
 
-</Section>
+<Text>
 
-<Section variant="story">
+Some tasks point to an Aviva product, like income protection or mortgage protection. Others ask you to do something yourself, like setting up a back-up fund. For that one I designed a card that suggests a target from your take-home pay, so “build a back-up fund” becomes a number you can aim for.
 
 ### The Money dashboard
 
 I designed the native Money dashboard and the score chart for phone and tablet. Score launched with Money first, so the dashboard had to work with Health and Home marked as coming soon and still give a score that made sense on its own. The Score header that sits across it is a custom component I designed for the app.
 
-</Section>
+</Text>
 
-<Section variant="story">
+<Wide about="Five versions of the score chart: very low, 0 to 200; low, 201 to 400; moderate, 401 to 600; high, 601 to 800; very high, 801 to 1000. Below are three content carousels that sit under the money goals: Money talks, with videos; Savings and investments, with products; and Top picks for you, with articles.">
+  <Picture name="aviva-score/04.webp" alt="Score chart in five bands from very low to very high, and carousels of videos, products and articles" radius="var(--r-media)" />
+</Wide>
 
-<Media width={1280}>
-  <Picture
-    name="aviva-score/04.webp"
-    alt="Score chart in five bands from very low to very high, and carousels of videos, products and articles"
-    radius="var(--r-media)"
-    sizes="(min-width: 1360px) 1280px, 100vw"
-  />
-</Media>
-
-</Section>
-
-<Section variant="story">
+<Text>
 
 ### Savings Pots and the Budget Calculator
 
-Savings Pots has three types: an emergency pot, a pot for a specific target and a long-term pot. Each has its own flow, because saving for a boiler that might break and saving for retirement ask very different things of you. Around them sit a landing page and Money dashboard states for people with and without pots.
+<SavingsPots />
 
-The Budget Calculator takes you through three steps: monthly outgoings, essential household expenses and non-essential ones. You can name your own expenses, save and come back later, skip a step, and edit everything afterwards. The result shows what's left each month, with tooltips that explain how each line is worked out.
+Each has its own flow, because saving for a boiler that might break and saving for retirement ask very different things of you. Around them sit a landing page and Money dashboard states for people with and without pots.
 
-</Section>
+</Text>
 
-<Section variant="story">
-
-<Media width={1280}>
+<Wide>
   <Video
     name="aviva-score/video-3.mp4"
     poster="aviva-score/video-3.webp"
@@ -161,45 +142,40 @@ The Budget Calculator takes you through three steps: monthly outgoings, essentia
     description="Someone opens a savings pot from the Money dashboard, looks through its targets and goes back to their score."
     radius="var(--r-media)"
   />
-</Media>
+</Wide>
 
-</Section>
+<Text>
 
-<Section variant="story">
+The Budget Calculator takes you through three steps: monthly outgoings, essential household expenses and non-essential ones. You can name your own expenses, save and come back later, skip a step, and edit everything afterwards. The result shows what’s left each month, with tooltips that explain how each line is worked out.
 
 ### Working within ION6
 
-Score needed components that Aviva's ION6 library didn't have. The first audit listed gaps including a React Native top app bar, tabs and bottom navigation, and those went to the ION team as spec sheets for V6. Designing the native screens turned up more, such as a form counter, a modal and an investment selection card, which I added to the audit. Where something couldn't wait for the library, I built custom cards from Tigris atoms.
+Score needed components that Aviva’s ION6 library didn’t have. The first audit listed gaps including a React Native top app bar, tabs and bottom navigation, and those went to the ION team as spec sheets for V6. Designing the native screens turned up more, such as a form counter, a modal and an investment selection card, which I added to the audit. Where something couldn’t wait for the library, I built custom cards from Tigris atoms.
 
-</Section>
+</Text>
 
-<Section variant="story">
+<Wide about="Already in ION6, 15: buttons, sticky button bar, floating action button, generic cards, tile cards, vehicle details card, promo card, content card, investment holding card, expansion panel, accordion, contextual list, loading state, snackbar and modal. Needs a spec, 17: top app bar, application timeline, progress steps, primary tabs, secondary tabs, combobox, carousel controls, dialogs, dropdown, text input, multi-line text input, selection cards, bottom navigation, data layout, transaction summary, chips and selection controls. New to ION6, 3: heading section, modal with image and list. Flagged by the Score team, 4: form counter, top bar, investment selection and modal.">
+  <Picture name="aviva-score/05.webp" alt="ION6 component audit: 15 components ready to use, 17 needing a spec, 3 new to ION6 and 4 flagged by the Score team" radius="var(--r-media)" />
+</Wide>
 
-<Media width={1280}>
-  <Picture
-    name="aviva-score/05.webp"
-    alt="ION6 component audit: 15 components ready to use, 17 needing a spec, 3 new to ION6 and 4 flagged by the Score team"
-    radius="var(--r-media)"
-    sizes="(min-width: 1360px) 1280px, 100vw"
-  />
-</Media>
-
-</Section>
-
-<Section variant="story">
+<Text>
 
 ### The parts a proof of concept skips
 
-I also designed what a website demo never needs: settings, terms of use, the privacy notice, deleting your Score account, error and maintenance pages, and how Aviva's web articles display in the app, including which parts to leave out. Every flow sat in the file as a user story beside its screens.
+I also designed what a website demo never needs: settings, terms of use, the privacy notice, deleting your Score account, error and maintenance pages, and how Aviva’s web articles display in the app, including which parts to leave out. Every flow sat in the file as a user story beside its screens.
 
-</Section>
+</Text>
 
-<Section variant="story">
+</Chapter>
 
-## Outcome
+<Chapter title="Outcome">
 
-Aviva Score went live in the MyAviva app, which has over a million downloads on Google Play and a 4.6 average from 52,000 App Store ratings. My designs shipped in three releases: the score with its goals and tasks first, then Savings Pots, then the Budget Calculator. Two other parts of Score aren't my work: the Financial Foundations modules, which arrived in the same release as the Budget Calculator, and the Health section, which Aviva added later.
+<Text>
 
-</Section>
+Aviva Score went live in the MyAviva app, which has over a million downloads on Google Play and a 4.6 average from 52,000 App Store ratings. My designs shipped in three releases: the score with its goals and tasks first, then Savings Pots, then the Budget Calculator. Two other parts of Score aren’t my work: the Financial Foundations modules, which arrived in the same release as the Budget Calculator, and the Health section, which Aviva added later.
 
-</Article>
+</Text>
+
+</Chapter>
+
+</CaseStudy>

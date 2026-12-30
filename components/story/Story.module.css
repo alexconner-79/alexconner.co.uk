@@ -1,0 +1,163 @@
+/* The case study layout. Letter spacing is 0 everywhere, on purpose. */
+.page { display: flex; flex-direction: column; gap: 88px; max-width: calc(var(--width-page) + 2 * var(--gutter)); margin: 0 auto; padding: 20px var(--gutter) 28px; }
+/* Regular weight, and DM Sans picks the right cut for each size. */
+.page > main { font-size: 17px; line-height: 26px; font-weight: 400; font-optical-sizing: auto; font-variation-settings: normal; }
+.top { padding: 12px 0 28px; }
+.top h1 { margin-left: -2px; font-size: 44px; line-height: 48px; font-weight: 600; text-wrap: balance; }
+.top p { margin-top: 12px; font-size: 18px; line-height: 27px; }
+
+.facts { padding-top: 28px; }
+.facts > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.facts dt { font-weight: 700; }
+.facts dd { color: var(--muted); white-space: pre-line; }
+
+.chapter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px 0; margin-top: 64px; }
+.chapter[data-line] { padding-top: 22px; border-top: 1px solid var(--line); }
+.chapter > h2 { align-self: start; font-size: 34px; line-height: 38px; font-weight: 700; font-variation-settings: 'opsz' 14; text-wrap: balance; }
+.chapter > h2 + .text { margin-top: -36px; }
+.chapter > .wide + h2 { margin-top: -20px; }
+
+.text > * + * { margin-top: 26px; }
+.text > * + h3 { margin-top: 24px; }
+.text h3 { font-size: 20px; line-height: 26px; text-wrap: balance; }
+.text > h3 + * { margin-top: 12px; }
+.text > ul { padding: 0; list-style: none; }
+.text > ul > li { padding: 14px 0; border-top: 1px solid var(--line); }
+.lead { font-size: 20px; line-height: 29px; text-wrap: pretty; }
+.wide { min-width: 0; margin: 0; }
+/* Anything inside already arrives with the block. */
+.wide [data-reveal] { animation: none; }
+/* Two pictures in a row sit closer together. */
+.wide + .wide { margin-top: -36px; }
+/* A second ring, so focus shows on dark recordings too. */
+.wide button:focus-visible { outline-offset: 3px; box-shadow: 0 0 0 3px #fff, 0 0 0 9px #fff; }
+
+.numbers > div { display: flex; flex-direction: column; }
+.numbers dt { color: var(--muted); text-wrap: balance; }
+.numbers dd { order: -1; font-weight: 600; }
+.numbers { display: grid; gap: 20px; }
+.numbers > div { padding-top: 16px; border-top: 1px solid var(--line); }
+.numbers dd { margin: 0 0 4px -3px; font-size: 72px; line-height: 74px; }
+
+.rows > div { display: grid; gap: 2px; padding: 14px 0; border-top: 1px solid var(--line); }
+.rows dt { font-weight: 700; }
+
+.poster { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 500px; padding: 22px; border-radius: var(--r-media); overflow: hidden; }
+.poster > svg { position: absolute; inset: 0; width: 100%; height: 44%; }
+.poster > p { position: relative; }
+.say { margin-left: -2px; font-size: 41px; line-height: 1.05; font-weight: 600; font-variation-settings: 'opsz' 40; text-wrap: balance; }
+.more { max-width: 700px; margin-top: 16px; font-size: 18px; line-height: 26px; font-weight: 500; text-wrap: balance; }
+
+.drawing { padding: 26px 18px; border-radius: var(--r-media); color: #fff; }
+.drawing h3 { margin-bottom: 18px; font-size: 24px; line-height: 29px; font-weight: 600; text-wrap: balance; }
+.inline, .text .inset { margin-block: 32px; }
+.inline h3 { font-size: 22px; line-height: 28px; }
+.svg { width: 100%; height: auto; }
+.svgWide { display: none; }
+
+/* White cards inside a drawing. */
+.cards { display: grid; gap: 10px; padding: 0; list-style: none; }
+.cards li { display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 16px; background: #fff; color: var(--card-ink, var(--ink)); font-size: 16.5px; line-height: 23px; font-weight: 500; }
+.cards svg { flex: none; width: 26px; height: 26px; }
+.three li { align-items: center; gap: 16px; font-size: 18px; line-height: 24px; }
+.three svg { width: 44px; height: 44px; }
+.steps { display: grid; gap: 10px; }
+.steps > svg { justify-self: center; width: 22px; height: 22px; transform: rotate(90deg); }
+.step { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 20px; border-radius: 16px; background: #fff; font-size: 20px; line-height: 26px; font-weight: 500; }
+.step b { margin-left: -4px; font-size: 68px; line-height: 54px; font-weight: 600; }
+.count { display: flex; align-items: flex-end; gap: 18px; }
+.step ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.step li { padding: 8px 14px; border-radius: 99px; background: #e0e1f5; font-size: 16px; line-height: 22px; }
+.last { justify-content: flex-end; text-wrap: balance; }
+
+.back { margin-top: 64px; }
+.back > div { max-width: none; margin-inline: 0; }
+
+/* A block that ends a chapter leaves the space after it to the chapter. */
+.text .inline:last-child { margin-bottom: 0; }
+.text .inline:first-child { margin-top: 0; }
+
+@media (--tablet) {
+  .page { gap: 152px; padding-block: 40px; }
+  .top { padding: 20px 0 60px; }
+  .top p { font-size: 20px; line-height: 36px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding-top: 44px; }
+  .facts > div { display: block; padding: 20px 0 0; }
+  .chapter { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 60px 28px; margin-top: 84px; }
+  .chapter[data-line] { padding-top: 28px; }
+  .chapter > h2 { grid-column: 1; }
+  .text { grid-column: 2 / -1; padding-top: 6px; }
+  .chapter > h2 + .text, .chapter > .wide + h2 { margin-top: 0; }
+  .text > * + h3, .text > .lead + *, .text > .rows, .text > * + .rows { margin-top: 28px; }
+  .text > h3 + * { margin-top: 12px; }
+  .lead { font-size: 22px; line-height: 31px; }
+  .wide, .numbers { grid-column: 1 / -1; }
+  .wide + .wide { margin-top: -28px; }
+
+  .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
+  .numbers > div { padding-top: 24px; }
+  .numbers dt { max-width: 300px; }
+  .numbers dd { margin: 0 0 10px -4px; font-size: 76px; line-height: 78px; }
+
+  .rows > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+
+  .poster { min-height: 480px; padding: 36px; }
+  .poster > svg { height: 100%; }
+  .say { margin-left: -4px; font-size: 60px; }
+  .more { margin-top: 28px; font-size: 22px; line-height: 31px; }
+
+  .drawing { padding: 36px; }
+  .drawing h3 { margin-bottom: 28px; font-size: 25px; line-height: 31px; }
+  .text .inset { margin-block: 40px; }
+  .text .inline { margin-block: 40px; padding: 32px 28px; }
+  .poster.inline { min-height: 400px; }
+  /* Keeps the pattern in proportion, so it stays clear of the words. */
+  .poster.inline > svg { height: auto; aspect-ratio: 1200 / 680; }
+  .inline .say { font-size: 48px; }
+  .inline .more { margin-top: 20px; }
+  .drawing.inline h3 { margin-bottom: 22px; font-size: 24px; line-height: 30px; }
+  .svgWide { display: block; }
+  .svgPhone { display: none; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .cards li { flex-direction: column; gap: 24px; padding: 22px; font-size: 19px; line-height: 26px; text-wrap: balance; }
+  .cards svg { width: 40px; height: 40px; }
+  .inline .cards:not(.three) { gap: 10px; }
+  .inline .cards:not(.three) li { gap: 20px; padding: 16px; font-size: 17px; line-height: 23px; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .three li { align-items: flex-start; gap: 28px; padding: 16px; font-size: 17px; line-height: 22px; }
+  .three svg { width: 56px; height: 56px; }
+  .steps { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1.9fr) 20px minmax(0, 1fr); gap: 0 8px; }
+  .steps > svg { align-self: center; width: 20px; height: 20px; transform: none; }
+  .step { gap: 28px; font-size: 18px; line-height: 24px; }
+  .step li { padding: 7px 13px; font-size: 15px; line-height: 21px; }
+  .back { margin-top: 84px; }
+}
+
+@media (--desktop) {
+  .top h1 { margin-left: -4px; font-size: 64px; line-height: 68px; }
+  .chapter { column-gap: 40px; }
+  .chapter > h2 { font-size: 44px; line-height: 48px; }
+  .lead { font-size: 26px; line-height: 36px; }
+  .numbers { gap: 0 40px; }
+  .numbers dd { margin-left: -5px; font-size: 104px; line-height: 104px; }
+
+  .poster { min-height: 680px; padding: 56px; }
+  .say { font-size: 90px; }
+  .more { font-size: 30px; line-height: 40px; }
+  .drawing { padding: 64px; }
+  .drawing h3 { font-size: 32px; line-height: 38px; }
+  .text .inline { padding: 44px 40px; }
+  .poster.inline { min-height: 480px; }
+  .inline .say { font-size: 64px; }
+  .inline .more { font-size: 24px; line-height: 34px; }
+  .cards li { gap: 36px; padding: 28px; font-size: 24px; line-height: 31px; }
+  .inline .cards:not(.three) { gap: 14px; }
+  .inline .cards:not(.three) li { gap: 32px; padding: 22px; font-size: 20px; line-height: 27px; }
+  .three { gap: 14px; }
+  .three li { gap: 44px; padding: 22px; font-size: 22px; line-height: 28px; }
+  .steps { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 2.1fr) 28px minmax(0, 1fr); gap: 0 16px; }
+  .steps > svg { width: 28px; height: 28px; }
+  .step { padding: 28px; font-size: 24px; line-height: 31px; }
+  .step b { font-size: 96px; line-height: 76px; }
+  .step li { padding: 9px 18px; font-size: 19px; line-height: 26px; }
+}
